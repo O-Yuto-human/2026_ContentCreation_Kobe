@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
                 case HumanStates.Hidden:
                     if (objectTag == "HiddenHuman")
                     {
-                        humanStates[i] = HumanStates.Flee;
+                        humanStates[i] = HumanStates.Flee; // ‚Â‚Ü‚èƒ^ƒO‚Å‚Í‚È‚­AŠù‚ÉFindTarget()‚Åæ“¾‚µ‚Ä‚éGameObject‚ğ‚à‚ç‚¦‚ê‚Îˆê”Ô
                     }
                     break;
 
