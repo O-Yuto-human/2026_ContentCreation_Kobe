@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
 
+    string objectTag = null;
+
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
 
@@ -38,7 +40,7 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    public void PlayerMovement() //GameManagerから呼び出し
+    public string PlayerMovement() //GameManagerから呼び出し
     {
         if (isFreeze == false)
         {
@@ -47,16 +49,13 @@ public class PlayerController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Space) && currentTarget != null)
             {
-                Surprised();
+               objectTag = Surprised();
             }
         }
 
         //if (Gamepad.current.aButton.wasPressedThisFrame && currentTarget != null)
         //{
-        if (Input.GetKeyDown(KeyCode.Space) && currentTarget != null)
-        {
-            Surprised();
-        }
+        return objectTag;
     }
 
     void Move()
@@ -147,12 +146,12 @@ public class PlayerController : MonoBehaviour
 
 
     //驚かせる処理
-    void Surprised()
+    string Surprised()
     {
         // currentTargetがnullの場合は処理を中断する
         if (currentTarget == null)
         {
-            return;
+            return null;
         }
 
         p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position); //プレイヤーと敵の距離を取得
@@ -178,7 +177,7 @@ public class PlayerController : MonoBehaviour
                     break;
             }
         }
-
+        return currentTarget.tag;
         //calcManager.addScere(addScore);
     }
 
