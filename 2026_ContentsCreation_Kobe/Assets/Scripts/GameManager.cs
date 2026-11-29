@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     bool[] isPatrolling;
     bool isSpawned; // テスト用
     bool[] isDespawned;
+    string objectTag;
 
     [SerializeField] HumanAI[] humanAI = null;
     [SerializeField] GameObject cameraObject = null;
@@ -70,7 +71,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        playerController.PlayerMovement();
+        objectTag = playerController.PlayerMovement();
         playerLookingController.PlayerLooking();
         wayPointMove.ParentMove();
         parentOutLook.CheckSight();
@@ -86,18 +87,22 @@ public class GameManager : MonoBehaviour
             switch (humanStates[i])
             {
                 case HumanStates.Hidden:
-                // if(見つかったら)
-                // humanStates[i] = HumanStates.Flee;
-                break;
+                    if (objectTag == "HiddenHuman")
+                    {
+                        humanStates[i] = HumanStates.Flee;
+                    }
+                    break;
 
                 case HumanStates.Patrol:
                     if (!isPatrolling[i] && humanAI[i].HumanMoveSystem() != -1)
-                        {
-                            StartCoroutine(PatrolRoutine(i));
-                            isPatrolling[i] = true;
-                        }                        
-                        // if(見つかったら)
-                        // humanStates[i] = HumanStates.Flee;
+                    {
+                        StartCoroutine(PatrolRoutine(i));
+                        isPatrolling[i] = true;
+                    }                        
+                    if (objectTag == "Human")
+                    {
+                        humanStates[i] = HumanStates.Flee; // これだとタグついてるやつ全員移行してしまう
+                    }
                     break;
 
                 case HumanStates.Flee:
