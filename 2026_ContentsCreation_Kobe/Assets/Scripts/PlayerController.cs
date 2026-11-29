@@ -38,6 +38,10 @@ public class PlayerController : MonoBehaviour
         }*/
 
     }
+    private void Update()
+    {
+        PlayerMovement();        
+    }
 
 
     public string PlayerMovement() //GameManagerから呼び出し
@@ -60,12 +64,19 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        // キーボード(WASD)とゲームパッド(左スティック)の入力をまとめて取得
-        float inputX = Input.GetAxisRaw("Horizontal");      //A/Dキー または 左スティックの左右
-        float inputZ = Input.GetAxisRaw("Vertical");        //W / Sキー または 左スティックの上下
+        Vector2 stick = Vector2.zero;
+
+        if (Gamepad.current != null)
+        {
+            stick = Gamepad.current.leftStick.ReadValue();
+        }
+
+        float inputX = stick.x;
+        float inputZ = stick.y;
 
         Vector3 moveVec = new Vector3(inputX, 0f, inputZ);
-        
+
+
         // 斜め移動量の正規化（スティックを斜めに倒したときに速くなりすぎないようにする）
         if (moveVec.magnitude > 1f)
         {

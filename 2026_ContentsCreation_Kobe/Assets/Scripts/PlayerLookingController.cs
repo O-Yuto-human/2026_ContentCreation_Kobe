@@ -5,7 +5,7 @@ public class PlayerLookingController : MonoBehaviour
 {
     [SerializeField] private Transform player; // プレイヤーのオブジェクトを指定
     const float DISTANCE = 5.0f; // プレイヤーからの距離
-    const float SENSITIVITY = 1000f; // 視点感度
+    const float SENSITIVITY = 0.3f; // 視点感度
 
     private float yRotation = 0.0f;   // 左右の回転角度
 
