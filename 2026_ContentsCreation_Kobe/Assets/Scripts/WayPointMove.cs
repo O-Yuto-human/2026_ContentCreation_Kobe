@@ -22,7 +22,7 @@ public class WayPointMove : MonoBehaviour
     
     public void ParentMove()
     {
-        Debug.Log("ParentMove実行");
+        
 
         if (CheckPoints.Length == 0)//配列が空であれば
             return;
@@ -36,6 +36,8 @@ public class WayPointMove : MonoBehaviour
 
         if (Vector3.Distance(transform.position, CheckPoints[CurrentPoint].position) < 0.1f)//2点間の距離を測り、現在の位置と目的地への距離感が0.1より小さかったら
         {
+
+
             CurrentPoint++;
 
             //最終チェックポイントまで到着したら初期チェックポイントへ戻り、再び循環
@@ -44,6 +46,12 @@ public class WayPointMove : MonoBehaviour
                 CurrentPoint = 0;
             }
         }
+
+        Debug.DrawLine(
+            transform.position,
+         CheckPoints[CurrentPoint].position,
+         Color.red
+        );
     }
    
 }

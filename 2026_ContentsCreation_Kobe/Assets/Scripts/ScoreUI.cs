@@ -6,8 +6,8 @@ public class ScoreUI : MonoBehaviour
     [SerializeField]
     private TMP_Text scoreUI;
 
-    public void UpdateCount(int count)
+    public void UpdateCount(int _score)
     {
-        scoreUI.text = "î≠å©âÒêî : " + count;
+        scoreUI.text = "Score:" + _score;
     }
 }
