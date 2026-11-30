@@ -3268,6 +3268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParentOutLook
   wayPointMove: {fileID: 1194480257}
+  scoreUI: {fileID: 0}
   player: {fileID: 1281100124}
   SIGHT_ANGLE: 60
   SIGHT_DISTANCE: 6.5
@@ -3317,8 +3318,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0

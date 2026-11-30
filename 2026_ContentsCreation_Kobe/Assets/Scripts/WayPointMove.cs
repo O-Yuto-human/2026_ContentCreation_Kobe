@@ -22,7 +22,7 @@ public class WayPointMove : MonoBehaviour
     
     public void ParentMove()
     {
-        Debug.Log("ParentMoveÀs");
+       
 
         if (CheckPoints.Length == 0)//”z—ñ‚ª‹ó‚Å‚ ‚ê‚Î
             return;
