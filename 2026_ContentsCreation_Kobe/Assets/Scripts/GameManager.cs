@@ -191,8 +191,6 @@ public class GameManager : MonoBehaviour
         if (found_count == 1 || found_count == 2)
         {
             playerController.WasFound(found_count);
-
-            scoreUI.UpdateCount(found_count);
         }
         else if (found_count == 3)
         {
