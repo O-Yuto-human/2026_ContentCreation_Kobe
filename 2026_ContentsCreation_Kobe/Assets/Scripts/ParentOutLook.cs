@@ -10,7 +10,7 @@ public class ParentOutLook : MonoBehaviour
 
     [SerializeField]
 
-    private WayPointMove wayPointMove;//親お化けを停止・再開させるため
+    private NavMeshRoute navMeshRoute;//親お化けを停止・再開させるため
 
     [SerializeField]
     private ScoreUI scoreUI;
@@ -26,7 +26,7 @@ public class ParentOutLook : MonoBehaviour
     [Header("視野距離")]
     [SerializeField] private float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
 
-    [SerializeField]
+    
     private float StopTime = 1.0f;//初回止まる時間
 
     private bool hasDetected = false;   // 一度検知したか
@@ -41,21 +41,26 @@ public class ParentOutLook : MonoBehaviour
 
     public event Action<int> OnPlayerFound;
 
-    public bool playerVisible = false;
+    public bool playerVisible = false;//現在プレイヤーが見えているか否か？
 
     void Start()
 
     {
 
-        wayPointMove = GetComponent<WayPointMove>();
+        navMeshRoute = GetComponent<NavMeshRoute>();
 
-        originSpeed = wayPointMove.PLAYER_SPEED;
+        originSpeed = navMeshRoute.speed;
 
        
 
     }
 
-  
+    private void Update()
+    {
+        CheckSight();
+        navMeshRoute.ParentMove();
+    }
+
     public void CheckSight()
     {
 
@@ -114,7 +119,6 @@ public class ParentOutLook : MonoBehaviour
         {
 
             if (hit.transform == player)
-
             {
                 playerVisible = true;
                 IsPlayerFound = true;
@@ -129,12 +133,13 @@ public class ParentOutLook : MonoBehaviour
                     OnPlayerFound?.Invoke(foundCount);
 
                     //親お化け自身の停止処理
-                    wayPointMove.PLAYER_SPEED = 0.0f;
+                    navMeshRoute.speed = 0.0f;
                     isStopping = true;
                     Timer = 0.0f;
                 }
 
             }
+            
 
         }
 
@@ -147,7 +152,7 @@ public class ParentOutLook : MonoBehaviour
 
             {
 
-                wayPointMove.PLAYER_SPEED = originSpeed;
+                navMeshRoute.speed = originSpeed;
 
                 isStopping = false;
 
@@ -155,7 +160,7 @@ public class ParentOutLook : MonoBehaviour
 
         }
 
-        if (!playerVisible)
+        if (!playerVisible)//プレイヤーは見えていない
 
         {
 

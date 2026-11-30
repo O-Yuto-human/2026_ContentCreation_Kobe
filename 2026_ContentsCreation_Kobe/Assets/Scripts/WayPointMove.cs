@@ -4,18 +4,14 @@ using UnityEngine.AI;
 public class WayPointMove : MonoBehaviour
 {
 
-    //�`���b�N�|�C���g
     [SerializeField]
-    public Transform[] CheckPoints;//�`�F�b�N�|�C���g�̏���z��ŕۊ�(���W�A��]�A�傫��)
-    //�����4����̂ŁA�C���X�y�N�^�[��Őݒ肷��
+    public Transform[] CheckPoints;
 
-    //�ړ����x
     [SerializeField]
-    public float PLAYER_SPEED = 2.0f;//�e�S�[�X�g�̈ړ����x
-
+    public float speed = 2.0f;
    
-    //���̃`�F�b�N�|�C���g
-    private int CurrentPoint = 0;//���ݐi�s���Ă���`�F�b�N�|�C���g
+   
+    private int currentPoint = 0;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,34 +21,25 @@ public class WayPointMove : MonoBehaviour
        
         
 
-        if (CheckPoints.Length == 0)//�z�񂪋�ł����
+        if (CheckPoints.Length == 0)
             return;
 
-        //���݂̖ړI�n�ֈړ�
-        transform.position = Vector3.MoveTowards(
-            transform.position,//���݈ʒu
-            CheckPoints[CurrentPoint].position,//�ړI�n
-            PLAYER_SPEED * Time.deltaTime//�ړ���
-            );
+        
+        
 
-        if (Vector3.Distance(transform.position, CheckPoints[CurrentPoint].position) < 0.1f)//2�_�Ԃ̋����𑪂�A���݂̈ʒu�ƖړI�n�ւ̋�������0.1��菬����������
+        if (Vector3.Distance(transform.position, CheckPoints[currentPoint].position) < 0.1f)
         {
 
 
-            CurrentPoint++;
+            currentPoint++;
 
-            //�ŏI�`�F�b�N�|�C���g�܂œ��������珉���`�F�b�N�|�C���g�֖߂�A�Ăяz��
-            if (CurrentPoint >= CheckPoints.Length)
+            
+            if (currentPoint >= CheckPoints.Length)
             {
-                CurrentPoint = 0;
+                currentPoint = 0;
             }
         }
 
-        Debug.DrawLine(
-            transform.position,
-         CheckPoints[CurrentPoint].position,
-         Color.red
-        );
     }
    
 }
