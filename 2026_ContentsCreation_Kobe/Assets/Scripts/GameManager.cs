@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
     int minutes = 0;
     int seconds = 0;
+    int life = 3;
     float[] respawnTime;
     bool[] isFleeing;
     bool[] isPatrolling;
@@ -29,6 +30,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TimerUI timerUI = null;
     [SerializeField] ParentOutLook parentOutLook = null;
     [SerializeField] WayPointMove wayPointMove = null;
+    [SerializeField] LifeUI lifeUI = null;
 
     TimerManager timerManager;
     SpawnSystem spawnSystem;
@@ -44,6 +46,7 @@ public class GameManager : MonoBehaviour
         respawnTime = new float[humanAI.Length];
         isDespawned = new bool[humanAI.Length];
         parentOutLook.OnPlayerFound += OnPlayerFound; // ä÷êîÇªÇÃÇ‡ÇÃÇÃìoò^
+        lifeUI.Life(life);
 
         /*if (cameraObject == null)
         {
@@ -189,5 +192,7 @@ public class GameManager : MonoBehaviour
         {
             sceneController.ChangeScene();
         }
+        life--;
+        lifeUI.Life(life);
     }
 }
