@@ -59,7 +59,7 @@ public class HumanAI : MonoBehaviour
 
         navMeshAgent.isStopped = false;
 
-        num = Random.Range(0, destinations.Length);
+        // num = Random.Range(0, destinations.Length);
         SetRandomDestination();
     }
 
