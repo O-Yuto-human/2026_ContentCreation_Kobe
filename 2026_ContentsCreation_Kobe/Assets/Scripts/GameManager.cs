@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
                 case HumanStates.Hidden:
                     if (objectTag == "HiddenHuman")
                     {
+                        // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
                         humanStates[i] = HumanStates.Flee; // つまりタグではなく、既にFindTarget()で取得してるGameObjectをもらえれば一番
                     }
                     break;
@@ -106,6 +107,7 @@ public class GameManager : MonoBehaviour
                     }                        
                     if (objectTag == "Human")
                     {
+                        // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
                         humanStates[i] = HumanStates.Flee; // これだとタグついてるやつ全員移行してしまう
                     }
                     break;
