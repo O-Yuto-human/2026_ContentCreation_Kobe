@@ -4,43 +4,44 @@ using UnityEngine.AI;
 public class WayPointMove : MonoBehaviour
 {
 
-    //ƒ`ƒƒƒbƒNƒ|ƒCƒ“ƒg
+    //ï¿½`ï¿½ï¿½ï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½g
     [SerializeField]
-    public Transform[] CheckPoints;//ƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg‚Ìî•ñ‚ğ”z—ñ‚Å•ÛŠÇ(À•WA‰ñ“]A‘å‚«‚³)
-    //¡‰ñ‚Í4‚Â‚ ‚é‚Ì‚ÅAƒCƒ“ƒXƒyƒNƒ^[ã‚Åİ’è‚·‚é
+    public Transform[] CheckPoints;//ï¿½`ï¿½Fï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½gï¿½Ìï¿½ï¿½ï¿½zï¿½ï¿½Å•ÛŠï¿½(ï¿½ï¿½ï¿½Wï¿½Aï¿½ï¿½]ï¿½Aï¿½å‚«ï¿½ï¿½)
+    //ï¿½ï¿½ï¿½ï¿½ï¿½4ï¿½Â‚ï¿½ï¿½ï¿½Ì‚ÅAï¿½Cï¿½ï¿½ï¿½Xï¿½yï¿½Nï¿½^ï¿½[ï¿½ï¿½Åİ’è‚·ï¿½ï¿½
 
-    //ˆÚ“®‘¬“x
+    //ï¿½Ú“ï¿½ï¿½ï¿½ï¿½x
     [SerializeField]
-    public float PLAYER_SPEED = 2.0f;//eƒS[ƒXƒg‚ÌˆÚ“®‘¬“x
+    public float PLAYER_SPEED = 2.0f;//ï¿½eï¿½Sï¿½[ï¿½Xï¿½gï¿½ÌˆÚ“ï¿½ï¿½ï¿½ï¿½x
 
    
-    //Ÿ‚Ìƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg
-    private int CurrentPoint = 0;//Œ»İis‚µ‚Ä‚¢‚éƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg
+    //ï¿½ï¿½ï¿½Ìƒ`ï¿½Fï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½g
+    private int CurrentPoint = 0;//ï¿½ï¿½ï¿½İiï¿½sï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½`ï¿½Fï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½g
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     public void ParentMove()
     {
+       
         
 
-        if (CheckPoints.Length == 0)//”z—ñ‚ª‹ó‚Å‚ ‚ê‚Î
+        if (CheckPoints.Length == 0)//ï¿½zï¿½ñ‚ª‹ï¿½Å‚ï¿½ï¿½ï¿½ï¿½
             return;
 
-        //Œ»İ‚Ì–Ú“I’n‚ÖˆÚ“®
+        //ï¿½ï¿½ï¿½İ‚Ì–Ú“Iï¿½nï¿½ÖˆÚ“ï¿½
         transform.position = Vector3.MoveTowards(
-            transform.position,//Œ»İˆÊ’u
-            CheckPoints[CurrentPoint].position,//–Ú“I’n
-            PLAYER_SPEED * Time.deltaTime//ˆÚ“®—Ê
+            transform.position,//ï¿½ï¿½ï¿½İˆÊ’u
+            CheckPoints[CurrentPoint].position,//ï¿½Ú“Iï¿½n
+            PLAYER_SPEED * Time.deltaTime//ï¿½Ú“ï¿½ï¿½ï¿½
             );
 
-        if (Vector3.Distance(transform.position, CheckPoints[CurrentPoint].position) < 0.1f)//2“_ŠÔ‚Ì‹——£‚ğ‘ª‚èAŒ»İ‚ÌˆÊ’u‚Æ–Ú“I’n‚Ö‚Ì‹——£Š´‚ª0.1‚æ‚è¬‚³‚©‚Á‚½‚ç
+        if (Vector3.Distance(transform.position, CheckPoints[CurrentPoint].position) < 0.1f)//2ï¿½_ï¿½Ô‚Ì‹ï¿½ï¿½ï¿½ï¿½ğ‘ª‚ï¿½Aï¿½ï¿½ï¿½İ‚ÌˆÊ’uï¿½Æ–Ú“Iï¿½nï¿½Ö‚Ì‹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0.1ï¿½ï¿½è¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         {
 
 
             CurrentPoint++;
 
-            //ÅIƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg‚Ü‚Å“’…‚µ‚½‚ç‰Šúƒ`ƒFƒbƒNƒ|ƒCƒ“ƒg‚Ö–ß‚èAÄ‚ÑzŠÂ
+            //ï¿½ÅIï¿½`ï¿½Fï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½gï¿½Ü‚Å“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ç‰ï¿½ï¿½ï¿½`ï¿½Fï¿½bï¿½Nï¿½|ï¿½Cï¿½ï¿½ï¿½gï¿½Ö–ß‚ï¿½Aï¿½Ä‚Ñzï¿½ï¿½
             if (CurrentPoint >= CheckPoints.Length)
             {
                 CurrentPoint = 0;

@@ -27,7 +27,7 @@ public class ParentOutLook : MonoBehaviour
     [SerializeField] private float SIGHT_DISTANCE = 6.5f;//e‚¨‰»‚¯‚Ì‹–ì‹——£”»’è‚ğŠ“¾‚·‚é‚½‚ß
 
     [SerializeField]
-    private float StopTime = 5.0f;//‰‰ñ~‚Ü‚éŠÔ
+    private float StopTime = 1.0f;//‰‰ñ~‚Ü‚éŠÔ
 
     private bool hasDetected = false;   // ˆê“xŒŸ’m‚µ‚½‚©
     private bool isStopping = false;    // ’â~’†‚©
@@ -121,7 +121,7 @@ public class ParentOutLook : MonoBehaviour
                 if (!hasDetected)
                 {
                     hasDetected = true;
-                    Debug.Log("Œ©‚Â‚©‚Á‚½");
+    
                     //”­Œ©‰ñ”‚¾‚¯‘‚â‚·
                     foundCount++;
 
