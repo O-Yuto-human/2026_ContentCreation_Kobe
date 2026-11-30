@@ -9,7 +9,7 @@ public class HumanAI : MonoBehaviour
     float escapeSpeed = 6.0f;
     float normalSpeed = 1.0f;
 
-    [SerializeField] Vector3[] destinations; // 目的地
+    [SerializeField] Transform[] destinations; // 目的地
     [SerializeField] Vector3[] exitPoints;
     [SerializeField] NavMeshAgent navMeshAgent;
 
@@ -47,7 +47,7 @@ public class HumanAI : MonoBehaviour
     {
         num = Random.Range(0, destinations.Length);
         // NavMeshAgentに、指定した座標まで移動する目的地を設定する
-        navMeshAgent.SetDestination(destinations[num]);
+        navMeshAgent.SetDestination(destinations[num].position);
     }
 
     // 巡回中の待機処理

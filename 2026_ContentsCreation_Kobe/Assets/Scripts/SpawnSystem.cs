@@ -8,9 +8,9 @@ public class SpawnSystem : MonoBehaviour
     bool[] isUsed4H;
     bool[] isUsed4HH;
 
-    [SerializeField] Vector3[] spawnPos4H;
-    [SerializeField] Vector3[] spawnPos4HH;
-    [SerializeField] Vector3[] respawnPos;
+    [SerializeField] Transform[] spawnPos4H;
+    [SerializeField] Transform[] spawnPos4HH;
+    [SerializeField] Transform[] respawnPos;
     [SerializeField] GameObject[] human;
 
     private void Start()
@@ -37,7 +37,7 @@ public class SpawnSystem : MonoBehaviour
                 }
                 while (isUsed4H[spawnNum[i]] == true); // falseのところに値が入れれるまで繰り返す
                 isUsed4H[spawnNum[i]] = true;
-                human[i].transform.position = spawnPos4H[spawnNum[i]]; // 位置更新
+                human[i].transform.position = spawnPos4H[spawnNum[i]].position; // 位置更新
             }
             else if(human[i].CompareTag("HiddenHuman"))
             {
@@ -47,7 +47,7 @@ public class SpawnSystem : MonoBehaviour
                 }
                 while (isUsed4HH[spawnNum[i]] == true);
                 isUsed4HH[spawnNum[i]] = true;
-                human[i].transform.position = spawnPos4HH[spawnNum[i]];
+                human[i].transform.position = spawnPos4HH[spawnNum[i]].position;
             }
         }
     }
@@ -62,11 +62,11 @@ public class SpawnSystem : MonoBehaviour
     {
         if (human[_num].CompareTag("Human"))
         {
-            human[_num].transform.position = respawnPos[Random.Range(0, respawnPos.Length)];
+            human[_num].transform.position = respawnPos[Random.Range(0, respawnPos.Length)].position;
         }
         else if (human[_num].CompareTag("HiddenHuman"))
         {
-            human[_num].transform.position = spawnPos4HH[Random.Range(0,spawnPos4HH.Length)];
+            human[_num].transform.position = spawnPos4HH[Random.Range(0,spawnPos4HH.Length)].position;
         }
         respawnTimer[_num] = 3.0f;
     }
