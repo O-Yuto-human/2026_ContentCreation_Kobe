@@ -3466,7 +3466,7 @@ MonoBehaviour:
   player: {fileID: 1281100124}
   SIGHT_ANGLE: 60
   SIGHT_DISTANCE: 6.5
-  StopTime: 5
+  StopTime: 1
   playerVisible: 0
 --- !u!114 &1194480257
 MonoBehaviour:
@@ -4605,7 +4605,7 @@ MonoBehaviour:
   playerController: {fileID: 1281100120}
   playerLookingController: {fileID: 1468969314}
   timerUI: {fileID: 2101374301}
-  scoreUI: {fileID: 0}
+  scoreUI: {fileID: 1467809303}
   parentOutLook: {fileID: 1194480256}
   wayPointMove: {fileID: 1194480257}
   lifeUI: {fileID: 197079263}
