@@ -10,7 +10,7 @@ public class HumanAI : MonoBehaviour
     float normalSpeed = 1.0f;
 
     [SerializeField] Transform[] destinations; // –Ú“I’n
-    [SerializeField] Vector3[] exitPoints;
+    [SerializeField] Transform[] exitPoints;
     [SerializeField] NavMeshAgent navMeshAgent;
 
     private void Start()
@@ -75,7 +75,7 @@ public class HumanAI : MonoBehaviour
         navMeshAgent.speed = escapeSpeed;
 
         exitNum = Random.Range(0, exitPoints.Length);
-        navMeshAgent.SetDestination(exitPoints[exitNum]);
+        navMeshAgent.SetDestination(exitPoints[exitNum].position);
     }
 
     // ”­Œ©‚³‚ê‚½‚Æ‚«
