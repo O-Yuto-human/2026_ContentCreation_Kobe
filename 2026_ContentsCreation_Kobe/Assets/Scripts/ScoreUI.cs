@@ -4,25 +4,10 @@ using UnityEngine;
 public class ScoreUI : MonoBehaviour
 {
     [SerializeField]
-    private TMP_Text scoreText;
+    private TMP_Text scoreUI;
 
-    [SerializeField]
-    private ScoreManager scoreManager;
-
-    void Update()
+    public void UpdateCount(int count)
     {
-        if (scoreManager == null)
-        {
-            Debug.LogError("scoreManager‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
-            return;
-        }
-
-        if (scoreText == null)
-        {
-            Debug.LogError("scoreText‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
-            return;
-        }
-
-        scoreText.text = "Score : " + scoreManager.GetScore();
+        scoreUI.text = "”­Œ©‰ñ” : " + count;
     }
 }

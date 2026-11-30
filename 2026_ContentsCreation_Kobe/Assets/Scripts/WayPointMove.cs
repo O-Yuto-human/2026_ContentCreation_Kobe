@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class WayPointMove : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class WayPointMove : MonoBehaviour
     [SerializeField]
     public float PLAYER_SPEED = 2.0f;//親ゴーストの移動速度
 
+   
     //次のチェックポイント
     private int CurrentPoint = 0;//現在進行しているチェックポイント
 
@@ -20,6 +22,8 @@ public class WayPointMove : MonoBehaviour
     
     public void ParentMove()
     {
+        Debug.Log("ParentMove実行");
+
         if (CheckPoints.Length == 0)//配列が空であれば
             return;
 

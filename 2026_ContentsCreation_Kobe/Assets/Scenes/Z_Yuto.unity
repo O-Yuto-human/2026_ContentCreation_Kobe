@@ -1851,8 +1851,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d02048235468ea40986f3ecadabf6ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParentOutLook
-  wayPointMove: {fileID: 0}
-  player: {fileID: 0}
+  wayPointMove: {fileID: 1194480257}
+  player: {fileID: 1281100124}
   SIGHT_ANGLE: 60
   SIGHT_DISTANCE: 6.5
   StopTime: 5
@@ -2517,6 +2517,7 @@ MonoBehaviour:
   playerController: {fileID: 1281100120}
   playerLookingController: {fileID: 1281100119}
   timerUI: {fileID: 2101374301}
+  scoreUI: {fileID: 0}
   parentOutLook: {fileID: 1194480256}
   wayPointMove: {fileID: 1194480257}
 --- !u!4 &1594237805
