@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TimerUI timerUI = null;
     [SerializeField] ScoreUI scoreUI = null;
     [SerializeField] ParentOutLook parentOutLook = null;
-    [SerializeField] WayPointMove wayPointMove = null;
+    [SerializeField] NavMeshRoute navMeshRoute = null;
     [SerializeField] LifeUI lifeUI = null;
 
     TimerManager timerManager;
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
     {
         objectTag = playerController.PlayerMovement();
         playerLookingController.PlayerLooking();
-        wayPointMove.ParentMove();
+        navMeshRoute.ParentMove();
         parentOutLook.CheckSight();
 
         if (isSpawned == false)
