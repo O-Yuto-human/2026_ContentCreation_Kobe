@@ -4215,6 +4215,7 @@ MonoBehaviour:
   playerController: {fileID: 1281100120}
   playerLookingController: {fileID: 1468969314}
   timerUI: {fileID: 2101374301}
+  scoreUI: {fileID: 0}
   parentOutLook: {fileID: 1194480256}
   wayPointMove: {fileID: 1194480257}
 --- !u!4 &1594237805

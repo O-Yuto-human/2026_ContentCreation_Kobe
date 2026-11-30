@@ -12,6 +12,9 @@ public class ParentOutLook : MonoBehaviour
 
     private WayPointMove wayPointMove;//親お化けを停止・再開させるため
 
+    [SerializeField]
+    private ScoreUI scoreUI;
+
     [Header("プレイヤー")]
 
     [SerializeField] private Transform player;//プレイヤーの位置情報を所得するため
@@ -54,8 +57,9 @@ public class ParentOutLook : MonoBehaviour
 
   
     public void CheckSight()
-
     {
+
+
 
         IsPlayerFound = false;
 
@@ -114,11 +118,10 @@ public class ParentOutLook : MonoBehaviour
             {
                 playerVisible = true;
                 IsPlayerFound = true;
-
                 if (!hasDetected)
                 {
                     hasDetected = true;
-
+                    Debug.Log("見つかった");
                     //発見回数だけ増やす
                     foundCount++;
 

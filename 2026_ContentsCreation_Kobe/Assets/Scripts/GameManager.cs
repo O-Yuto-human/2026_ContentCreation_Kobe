@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] PlayerController playerController = null;
     [SerializeField] PlayerLookingController playerLookingController = null;
     [SerializeField] TimerUI timerUI = null;
+    [SerializeField] ScoreUI scoreUI = null;
     [SerializeField] ParentOutLook parentOutLook = null;
     [SerializeField] WayPointMove wayPointMove = null;
 
@@ -68,6 +69,7 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
 
     private void Update()
     {
@@ -184,6 +186,8 @@ public class GameManager : MonoBehaviour
         if (found_count == 1 || found_count == 2)
         {
             playerController.WasFound(found_count);
+
+            scoreUI.UpdateCount(found_count);
         }
         else if (found_count == 3)
         {
