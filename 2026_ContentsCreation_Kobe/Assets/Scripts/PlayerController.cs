@@ -18,8 +18,7 @@ public class PlayerController : MonoBehaviour
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
-
-    string objectTag = null;
+    GameObject targetHuman = null;
 
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
@@ -38,13 +37,12 @@ public class PlayerController : MonoBehaviour
         }*/
 
     }
-    private void Update()
+    /*private void Update()
     {
         PlayerMovement();        
-    }
+    }*/
 
-
-    public string PlayerMovement() //GameManagerから呼び出し
+    public void PlayerMovement() //GameManagerから呼び出し
     {
         if (isFreeze == false)
         {
@@ -53,13 +51,12 @@ public class PlayerController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Space) && currentTarget != null)
             {
-               objectTag = Surprised();
+                Surprised();
             }
         }
 
         //if (Gamepad.current.aButton.wasPressedThisFrame && currentTarget != null)
         //{
-        return objectTag;
     }
 
     void Move()
@@ -157,13 +154,13 @@ public class PlayerController : MonoBehaviour
 
 
     //驚かせる処理
-    string Surprised()
+    public void Surprised()
     {
-        // currentTargetがnullの場合は処理を中断する
+        /* currentTargetがnullの場合は処理を中断する
         if (currentTarget == null)
         {
             return null;
-        }
+        }*/
 
         p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position); //プレイヤーと敵の距離を取得
         if (p2eDistance <= 3.0f) //距離が3m以内なら
@@ -188,8 +185,18 @@ public class PlayerController : MonoBehaviour
                     break;
             }
         }
-        return currentTarget.tag;
+        targetHuman = currentTarget;
         //calcManager.addScere(addScore);
+    }
+
+    public GameObject GetTargetHuman()
+    {
+        return targetHuman;
+    }
+
+    public void ResetTargetHuman()
+    {
+        targetHuman = null;
     }
 
     //エラーが発生した場合や、致命的な問題が発生した場合にゲームを終了する関数  
