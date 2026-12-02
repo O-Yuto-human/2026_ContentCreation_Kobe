@@ -21,7 +21,6 @@ public class GameManager : MonoBehaviour
     bool[] isPatrolling;
     bool isSpawned; // テスト用
     bool[] isDespawned;
-    string objectTag;
 
     [SerializeField] HumanAI[] humanAI = null;
     [SerializeField] GameObject cameraObject = null;
@@ -76,7 +75,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        objectTag = playerController.PlayerMovement();
+        playerController.PlayerMovement();
         playerLookingController.PlayerLooking();
         navMeshRoute.ParentMove();
         parentOutLook.CheckSight();
@@ -92,10 +91,11 @@ public class GameManager : MonoBehaviour
             switch (humanStates[i])
             {
                 case HumanStates.Hidden:
-                    if (objectTag == "HiddenHuman")
+                    if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
                         // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
-                        humanStates[i] = HumanStates.Flee; // つまりタグではなく、既にFindTarget()で取得してるGameObjectをもらえれば一番
+                        humanStates[i] = HumanStates.Flee;
+                        playerController.ResetTargetHuman();
                     }
                     break;
 
@@ -105,10 +105,11 @@ public class GameManager : MonoBehaviour
                         StartCoroutine(PatrolRoutine(i));
                         isPatrolling[i] = true;
                     }                        
-                    if (objectTag == "Human")
+                    if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
                         // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
-                        humanStates[i] = HumanStates.Flee; // これだとタグついてるやつ全員移行してしまう
+                        humanStates[i] = HumanStates.Flee;
+                        playerController.ResetTargetHuman();
                     }
                     break;
 
