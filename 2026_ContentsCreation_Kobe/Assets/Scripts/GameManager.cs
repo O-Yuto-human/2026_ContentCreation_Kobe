@@ -187,13 +187,15 @@ public class GameManager : MonoBehaviour
     }
 
     // プレイヤーが見つかった時に呼び出す関数
-    private void OnPlayerFound(int found_count)
+    private void OnPlayerFound(int life_count)
     {
-        if (found_count == 1 || found_count == 2)
+        if (life_count == 1 || life_count == 2)
+        // 残機に変更後→if (life_count == 2 || life_count == 1)
         {
-            playerController.WasFound(found_count);
+            playerController.WasFound(life_count);
         }
-        else if (found_count == 3)
+        else if (life_count == 3)
+        // 残機に変更後→if (life_count == 0)
         {
             sceneController.ChangeScene();
         }
