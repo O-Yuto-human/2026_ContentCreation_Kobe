@@ -20,11 +20,14 @@ public class PlayerController : MonoBehaviour
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;
 
+    GameManager gameManager;
+
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
 
     private void Start()
     {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
@@ -51,7 +54,7 @@ public class PlayerController : MonoBehaviour
 
             if(currentTarget != null)
             {
-                if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.aButton.wasPressedThisFrame))
+                if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.bButton.wasPressedThisFrame)
                 {
                     Surprised();
                 }
@@ -176,16 +179,18 @@ public class PlayerController : MonoBehaviour
                 case "Human":
                     Debug.Log("人間を驚かせた");
                     addScore = 100; //スコア加算
-                    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    gameManager.GetScore(addScore);
                     break;
                 case "HiddenHuman":
                     Debug.Log("隠れている人間を驚かせた");
                     addScore = 200; //スコア加算
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    gameManager.GetScore(addScore);
                     break;
                 case "Trap":
                     Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
+                    gameManager.GetScore(addScore);
                     break;
             }
         }
