@@ -8,6 +8,7 @@ public class HumanAI : MonoBehaviour
     int exitNum = 0;
     float escapeSpeed = 6.0f;
     float normalSpeed = 1.0f;
+    bool isInvincible = false;
 
     [SerializeField] Transform[] destinations; // –Ú“I’n
     [SerializeField] Transform[] exitPoints;
@@ -92,5 +93,10 @@ public class HumanAI : MonoBehaviour
         }
 
         return false;
+    }
+
+    public bool ReturnInvincible()
+    {
+        return isInvincible;
     }
 }
