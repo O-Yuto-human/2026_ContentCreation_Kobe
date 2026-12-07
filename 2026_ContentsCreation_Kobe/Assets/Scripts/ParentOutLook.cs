@@ -173,6 +173,7 @@ public class ParentOutLook : MonoBehaviour
                 if(invinsibleTimer > 5.0f)
                 {
                     playerInvincible = false;
+                    invinsibleTimer = 0.0f;
                 }
 
             }
