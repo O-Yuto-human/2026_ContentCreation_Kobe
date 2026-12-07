@@ -153,7 +153,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-\
+    // 一定時間プレイヤーを硬直させるコルーチン
+    private IEnumerator FreezeCoroutine(float duration)
+    {
+        isFreeze = true;
+        yield return new WaitForSeconds(duration);
+        isFreeze = false;
+    }
+
 
     //驚かせる処理
     public void Surprised()
