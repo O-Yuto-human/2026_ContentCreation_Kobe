@@ -16,6 +16,8 @@ public class PlayerController : MonoBehaviour
     int addScore = 0; //スコア加算用の変数
 
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
+
+    bool invinsibleTime = false;
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;
@@ -234,9 +236,9 @@ public class PlayerController : MonoBehaviour
         #endif
     }
 
-    public float InvinsibleTime()
+    public bool InvinsibleTime()
     {
-        float invinsibleTime = 5.0f;
+        invinsibleTime = true;
         return invinsibleTime;
     }
 
