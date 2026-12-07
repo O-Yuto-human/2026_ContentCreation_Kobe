@@ -101,6 +101,7 @@ public class GameManager : MonoBehaviour
                     {
                         humanStates[i] = HumanStates.Flee;
                         playerController.ResetTargetHuman();
+                        humanAI[i].ChangeInvincibleMode();
                     }
                     break;
 
@@ -115,6 +116,7 @@ public class GameManager : MonoBehaviour
                         //isInvincible[i] = true;
                         humanStates[i] = HumanStates.Flee;
                         playerController.ResetTargetHuman();
+                        humanAI[i].ChangeInvincibleMode();
                     }
                     break;
 
@@ -134,13 +136,13 @@ public class GameManager : MonoBehaviour
                 case HumanStates.Escaped:
                     if (isDespawned[i] == true)
                     {
-                        //isInvincible[i] = false;
                         humanAI[i].gameObject.SetActive(false);
                         respawnTime[i] = spawnSystem.RespawnTimer(i);
 
                         if (respawnTime[i] <= 0)
                         { 
                             spawnSystem.Respawn(i);
+                            humanAI[i].ChangeInvincibleMode();
                             humanAI[i].gameObject.SetActive(true);
                             isDespawned[i] = false;
 
