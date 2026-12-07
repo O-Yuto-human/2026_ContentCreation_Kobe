@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     int minutes = 0;
     int seconds = 0;
     int life = 3;
+    int totalScore = 0;
     float[] respawnTime;
     bool[] isFleeing;
     bool[] isPatrolling;
@@ -201,5 +202,12 @@ public class GameManager : MonoBehaviour
         }
         life--;
         lifeUI.Life(life);
+    }
+
+    public void GetCurrentScore(int add_score)
+    {
+        // playercontroller‚ÌƒXƒRƒA‚ðŽó‚¯Žæ‚é
+        totalScore += add_score;
+        scoreUI.UpdateCount(totalScore);
     }
 }
