@@ -39,7 +39,7 @@ public class ParentOutLook : MonoBehaviour
 
     private int playerLife = 3;
 
-    private float InvinsibleTimer = 0f;
+    private float invinsibleTimer = 0f;
 
     public bool isinvisible = false;
 
@@ -150,7 +150,7 @@ public class ParentOutLook : MonoBehaviour
                     IsPlayerFound = true;
                     hasDetected = true;
 
-                    IsInvisible();
+                    //IsInvisible();
 
                     playerLife--;
 
@@ -166,10 +166,17 @@ public class ParentOutLook : MonoBehaviour
                     Timer = 0.0f;
 
                     OnPlayerFound?.Invoke(playerLife);
+                    playerInvincible = true;
+                }
+
+                invinsibleTimer += Time.deltaTime;
+                if(invinsibleTimer > 5.0f)
+                {
+                    playerInvincible = false;
                 }
 
             }
-            
+
 
         }
 
@@ -179,7 +186,6 @@ public class ParentOutLook : MonoBehaviour
             Timer += Time.deltaTime;
 
             if (Timer >= freezeTime)
-
             {
                 navMeshRoute.ResumeMove();
                 isStopping = false;
