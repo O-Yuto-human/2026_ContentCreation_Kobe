@@ -9,7 +9,7 @@ public class TrapManager : MonoBehaviour
 
     GameManager gameManager;
 
-    [SerializeField] private int addScore = 50;
+    private int addScore = 50;
 
     bool isCoolingDown = false; // クールタイム中かどうかのフラグ
 
