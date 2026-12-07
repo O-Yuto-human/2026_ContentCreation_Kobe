@@ -179,18 +179,18 @@ public class PlayerController : MonoBehaviour
                 case "Human":
                     Debug.Log("人間を驚かせた");
                     addScore = 100; //スコア加算
-                    gameManager.GetScore(addScore);
+                    gameManager.GetCurrentScore(addScore);
                     break;
                 case "HiddenHuman":
                     Debug.Log("隠れている人間を驚かせた");
                     addScore = 200; //スコア加算
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
-                    gameManager.GetScore(addScore);
+                    gameManager.GetCurrentScore(addScore);
                     break;
                 case "Trap":
                     Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
-                    gameManager.GetScore(addScore);
+                    gameManager.GetCurrentScore(addScore);
                     break;
             }
         }
