@@ -39,6 +39,8 @@ public class ParentOutLook : MonoBehaviour
 
     private int playerLife = 3;
 
+    private float InvinsibleTimer = 0f;
+
     public bool IsPlayerFound { get; private set; }
 
     public event Action<int> OnPlayerFound;
@@ -68,7 +70,7 @@ public class ParentOutLook : MonoBehaviour
         }
     }
 
-    /*public float OnGhostFound(int life)
+    public float OnGhostFound(int life)
     {
         if (life <= 0)
         {
@@ -88,12 +90,7 @@ public class ParentOutLook : MonoBehaviour
         return 0.0f;
     }
 
-    private IEnumerator FreezeCoroutine(float duration)
-    {
-        isFreeze = true;
-        yield return new WaitForSeconds(duration);
-        isFreeze = false;
-    }*/
+    
 
     public void CheckSight()
     {
@@ -150,6 +147,12 @@ public class ParentOutLook : MonoBehaviour
                 {
                     IsPlayerFound = true;
                     hasDetected = true;
+
+                    InvinsibleTimer += Time.deltaTime;
+                    if (InvinsibleTimer >= playerController.InvinsibleTime())
+                    {
+                        playerInvincible = true;
+                    }
 
                     playerLife--;
 
