@@ -27,7 +27,7 @@ public class ParentOutLook : MonoBehaviour
     [SerializeField] private float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
 
     
-    private float StopTime = 1.0f;//初回止まる時間
+    private float StopTime = 5.0f;//初回止まる時間
 
     private bool hasDetected = false;   // 一度検知したか
     private bool isStopping = false;    // 停止中か
@@ -35,7 +35,7 @@ public class ParentOutLook : MonoBehaviour
 
     private float originSpeed;//元のスピード
 
-    private int foundCount = 0;
+    private int playerLife = 3;
 
    
 
@@ -125,10 +125,10 @@ public class ParentOutLook : MonoBehaviour
                     isStopping = true;
                     Timer = 0.0f;
                     //発見回数だけ増やす
-                    foundCount++;
+                    playerLife--;
 
                     //GameManagerへ通知
-                    OnPlayerFound?.Invoke(foundCount);  
+                    OnPlayerFound?.Invoke(playerLife);  
                 }
 
             }
