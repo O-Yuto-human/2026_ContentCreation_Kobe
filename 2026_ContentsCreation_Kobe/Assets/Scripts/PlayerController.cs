@@ -165,45 +165,51 @@ public class PlayerController : MonoBehaviour
     //驚かせる処理
     public void Surprised()
     {
-        /* currentTargetがnullの場合は処理を中断する
+        // ターゲットが存在しない場合は処理を中断
         if (currentTarget == null)
         {
-            return null;
-        }*/
+            return;
+        }
 
-        p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position); //プレイヤーと敵の距離を取得
-        if (p2eDistance <= 3.0f) //距離が3m以内なら
+        // プレイヤーと敵の距離を取得
+        p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position);
+
+        if (p2eDistance <= 3.0f)
         {
-            //GetComponent<イベントスクリプト>().イベント呼び出し関数(currentTarget.tag);
-            if(currentTarget.GetComponent<HumanAI>().ReturnInvincible() == false || currentTarget.tag == "Trap")
-            {
-                switch (currentTarget.tag)
-                {
-                    case "Human":
-                        Debug.Log("人間を驚かせた");
-                        addScore = 100; //スコア加算
-                        gameManager.GetCurrentScore(addScore);
-                        break;
-                    case "HiddenHuman":
-                        Debug.Log("隠れている人間を驚かせた");
-                        addScore = 200; //スコア加算
-                        currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
-                        gameManager.GetCurrentScore(addScore);
-                        break;
-                    case "Trap":
-                        Debug.Log("トラップを起動した");
-                        addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
-                        gameManager.GetCurrentScore(addScore);
-                        break;
-                }
-                targetHuman = currentTarget;
-            }
-            else
+            // HumanAIを取得
+            HumanAI human = currentTarget.GetComponent<HumanAI>();
+
+            // 無敵状態なら処理を中断
+            if (human != null && human.ReturnInvincible())
             {
                 Debug.Log("もう驚かしている");
-            }     
+                return;
+            }
+
+            switch (currentTarget.tag)
+            {
+                case "Human":
+                    Debug.Log("人間を驚かせた");
+                    addScore = 100;
+                    gameManager.GetCurrentScore(addScore);
+                    break;
+
+                case "HiddenHuman":
+                    Debug.Log("隠れている人間を驚かせた");
+                    addScore = 200;
+                    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    gameManager.GetCurrentScore(addScore);
+                    break;
+
+                case "Trap":
+                    Debug.Log("トラップを起動した");
+                    addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
+                    gameManager.GetCurrentScore(addScore);
+                    break;
+            }
+
+            targetHuman = currentTarget;
         }
-        //calcManager.addScere(addScore);
     }
 
     public GameObject GetTargetHuman()
