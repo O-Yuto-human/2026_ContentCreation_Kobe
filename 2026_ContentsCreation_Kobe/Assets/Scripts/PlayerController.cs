@@ -24,6 +24,8 @@ public class PlayerController : MonoBehaviour
 
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
+    bool isCoolingDown = false; // クールタイム中かどうかのフラグ
+
 
     private void Start()
     {
@@ -131,15 +133,15 @@ public class PlayerController : MonoBehaviour
         currentTarget = nearest; //最も近いオブジェクトを現在のターゲットとして設定
     }
 
-    public void WasFound(int found_count)
+    public void WasFound(int life)
     {
         float freezeTime = 0.0f;
 
-        if (found_count == 1)
+        if (life == 2)
         {
             freezeTime = 5.0f;
         }
-        else if (found_count == 2)
+        else if (life == 1)
         {
             freezeTime = 10.0f;
         }
@@ -177,15 +179,29 @@ public class PlayerController : MonoBehaviour
             switch (currentTarget.tag)
             {
                 case "Human":
-                    Debug.Log("人間を驚かせた");
-                    addScore = 100; //スコア加算
-                    gameManager.GetCurrentScore(addScore);
+                    if (gameManager.IsInvincible(currentTarget) == true)
+                    {
+                        Debug.Log("もう驚かしている");
+                    }
+                    else
+                    {
+                        Debug.Log("人間を驚かせた");
+                        addScore = 100; //スコア加算
+                        gameManager.GetCurrentScore(addScore);
+                    }
                     break;
                 case "HiddenHuman":
-                    Debug.Log("隠れている人間を驚かせた");
-                    addScore = 200; //スコア加算
-                    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
-                    gameManager.GetCurrentScore(addScore);
+                    if ()
+                    {
+                        Debug.Log("もう驚かしている");
+                    }
+                    else
+                    {
+                        Debug.Log("隠れている人間を驚かせた");
+                        addScore = 200; //スコア加算
+                        currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                        gameManager.GetCurrentScore(addScore);
+                    }
                     break;
                 case "Trap":
                     Debug.Log("トラップを起動した");
