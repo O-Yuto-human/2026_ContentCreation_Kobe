@@ -234,4 +234,10 @@ public class PlayerController : MonoBehaviour
         #endif
     }
 
+    public float InvinsibleTime()
+    {
+        float invinsibleTime = 5.0f;
+        return invinsibleTime;
+    }
+
 }
