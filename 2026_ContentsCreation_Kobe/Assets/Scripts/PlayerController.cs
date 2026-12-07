@@ -20,11 +20,14 @@ public class PlayerController : MonoBehaviour
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;
 
+    GameManager gameManager;
+
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
 
     private void Start()
     {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
@@ -37,10 +40,10 @@ public class PlayerController : MonoBehaviour
         }*/
 
     }
-    /*private void Update()
+    private void Update()
     {
         PlayerMovement();        
-    }*/
+    }
 
     public void PlayerMovement() //GameManagerから呼び出し
     {
@@ -49,10 +52,14 @@ public class PlayerController : MonoBehaviour
             Move();
             FindTarget();
 
-            if (Input.GetKeyDown(KeyCode.Space) && currentTarget != null)
+            if(currentTarget != null)
             {
-                Surprised();
+                if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.bButton.wasPressedThisFrame)
+                {
+                    Surprised();
+                }
             }
+            
         }
 
         //if (Gamepad.current.aButton.wasPressedThisFrame && currentTarget != null)
@@ -172,16 +179,18 @@ public class PlayerController : MonoBehaviour
                 case "Human":
                     Debug.Log("人間を驚かせた");
                     addScore = 100; //スコア加算
-                    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    gameManager.GetCurrentScore(addScore);
                     break;
                 case "HiddenHuman":
                     Debug.Log("隠れている人間を驚かせた");
                     addScore = 200; //スコア加算
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    gameManager.GetCurrentScore(addScore);
                     break;
                 case "Trap":
                     Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
+                    gameManager.GetCurrentScore(addScore);
                     break;
             }
         }
