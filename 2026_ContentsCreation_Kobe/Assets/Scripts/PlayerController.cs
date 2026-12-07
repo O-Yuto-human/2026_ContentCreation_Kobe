@@ -175,7 +175,7 @@ public class PlayerController : MonoBehaviour
         if (p2eDistance <= 3.0f) //距離が3m以内なら
         {
             //GetComponent<イベントスクリプト>().イベント呼び出し関数(currentTarget.tag);
-            if(currentTarget.GetComponent<HumanAI>().ReturnInvincible() == false)
+            if(currentTarget.GetComponent<HumanAI>().ReturnInvincible() == false || currentTarget.tag == "Trap")
             {
                 switch (currentTarget.tag)
                 {
