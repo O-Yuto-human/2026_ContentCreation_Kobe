@@ -39,6 +39,7 @@ public class NavMeshRoute : MonoBehaviour
     public void StopMove()
     {
         agent.isStopped = true;
+
     }
 
     public void ResumeMove()
