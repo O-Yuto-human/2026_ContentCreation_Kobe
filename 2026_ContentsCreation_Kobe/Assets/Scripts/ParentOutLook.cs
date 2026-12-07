@@ -5,12 +5,14 @@ using System.Collections;
 using UnityEngine;
 
 public class ParentOutLook : MonoBehaviour
-
 {
+    
 
     [SerializeField]
-
     private NavMeshRoute navMeshRoute;//親お化けを停止・再開させるため
+
+    [SerializeField] 
+    PlayerController playerController = null;
 
     [SerializeField]
     private ScoreUI scoreUI;
@@ -26,8 +28,8 @@ public class ParentOutLook : MonoBehaviour
     [Header("視野距離")]
     [SerializeField] private float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
 
-    
-    private float StopTime = 5.0f;//初回止まる時間
+
+    private float freezeTime = 1.0f;//初回止まる時間
 
     private bool hasDetected = false;   // 一度検知したか
     private bool isStopping = false;    // 停止中か
@@ -37,7 +39,7 @@ public class ParentOutLook : MonoBehaviour
 
     private int playerLife = 3;
 
-   
+    public bool IsPlayerFound { get; private set; }
 
     public event Action<int> OnPlayerFound;
 
@@ -53,7 +55,7 @@ public class ParentOutLook : MonoBehaviour
 
         originSpeed = navMeshRoute.speed;
 
-       
+        playerController = GetComponent<PlayerController>();
 
     }
 
@@ -66,8 +68,38 @@ public class ParentOutLook : MonoBehaviour
         }
     }
 
+    /*public float OnGhostFound(int life)
+    {
+        if (life <= 0)
+        {
+            return 0.0f;
+        }
+
+        if (life == 2)
+        {
+            return 5.0f;
+        }
+
+        if (life == 1)
+        {
+            return 10.0f;
+        }
+
+        return 0.0f;
+    }
+
+    private IEnumerator FreezeCoroutine(float duration)
+    {
+        isFreeze = true;
+        yield return new WaitForSeconds(duration);
+        isFreeze = false;
+    }*/
+
     public void CheckSight()
     {
+
+        IsPlayerFound = false;
+
         if (player == null)
 
             return;
@@ -82,7 +114,7 @@ public class ParentOutLook : MonoBehaviour
         {
 
             hasDetected = false;
-
+            IsPlayerFound = true;
             return;
 
         }
@@ -93,7 +125,7 @@ public class ParentOutLook : MonoBehaviour
 
         if (angle > SIGHT_ANGLE * 0.5f)
         {
-
+            IsPlayerFound = true;
             hasDetected = false;
             return;
 
@@ -116,19 +148,23 @@ public class ParentOutLook : MonoBehaviour
                
                 if (!hasDetected)
                 {
+                    IsPlayerFound = true;
                     hasDetected = true;
 
-                    //playerInvincible = 関数名();
+                    playerLife--;
 
-                    //親お化け自身の停止処理
+                    if (playerLife <= 0)
+                    {
+                        OnPlayerFound?.Invoke(playerLife);
+                        return;
+                    }
+
+                    // 親お化け停止
                     navMeshRoute.StopMove();
                     isStopping = true;
                     Timer = 0.0f;
-                    //発見回数だけ増やす
-                    playerLife--;
 
-                    //GameManagerへ通知
-                    OnPlayerFound?.Invoke(playerLife);  
+                    OnPlayerFound?.Invoke(playerLife);
                 }
 
             }
@@ -141,7 +177,7 @@ public class ParentOutLook : MonoBehaviour
 
             Timer += Time.deltaTime;
 
-            if (Timer >= StopTime)
+            if (Timer >= freezeTime)
 
             {
                 navMeshRoute.ResumeMove();
@@ -153,7 +189,7 @@ public class ParentOutLook : MonoBehaviour
         if (!playerVisible)//プレイヤーは見えていない
 
         {
-
+            
             hasDetected = false;
             
 
