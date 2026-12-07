@@ -37,10 +37,10 @@ public class PlayerController : MonoBehaviour
         }*/
 
     }
-    /*private void Update()
+    private void Update()
     {
         PlayerMovement();        
-    }*/
+    }
 
     public void PlayerMovement() //GameManagerÇ©ÇÁåƒÇ—èoÇµ
     {
@@ -49,10 +49,14 @@ public class PlayerController : MonoBehaviour
             Move();
             FindTarget();
 
-            if (Input.GetKeyDown(KeyCode.Space) && currentTarget != null)
+            if(currentTarget != null)
             {
-                Surprised();
+                if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.aButton.wasPressedThisFrame))
+                {
+                    Surprised();
+                }
             }
+            
         }
 
         //if (Gamepad.current.aButton.wasPressedThisFrame && currentTarget != null)
