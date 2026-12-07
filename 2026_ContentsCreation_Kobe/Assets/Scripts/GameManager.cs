@@ -224,4 +224,20 @@ public class GameManager : MonoBehaviour
     {
         return num;
     }
+
+    public void Flee(GameObject target) // トラップ用
+    {
+        for (int i = 0; i < humanAI.Length; i++)
+        {
+            if (humanAI[i].gameObject == target)
+            {
+                if (humanStates[i] == HumanStates.Patrol || humanStates[i] == HumanStates.Hidden)
+                {
+                    humanStates[i] = HumanStates.Flee;
+                    humanAI[i].ChangeInvincibleMode();
+                }
+                return;
+            }
+        }
+    }
 }
