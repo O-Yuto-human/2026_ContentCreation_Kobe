@@ -175,47 +175,34 @@ public class PlayerController : MonoBehaviour
         if (p2eDistance <= 3.0f) //距離が3m以内なら
         {
             //GetComponent<イベントスクリプト>().イベント呼び出し関数(currentTarget.tag);
-
-            switch (currentTarget.tag)
+            if(currentTarget.GetComponent<HumanAI>().ReturnInvincible() == false)
             {
-                case "Human":
-                    Debug.Log("人間を驚かせた");
+                switch (currentTarget.tag)
+                {
+                    case "Human":
+                        Debug.Log("人間を驚かせた");
                         addScore = 100; //スコア加算
                         gameManager.GetCurrentScore(addScore);
-                    //if (gameManager.IsInvincible(currentTarget) == true)
-                    //{
-                    //    Debug.Log("もう驚かしている");
-                    //}
-                    //else
-                    //{
-                    //    Debug.Log("人間を驚かせた");
-                    //    addScore = 100; //スコア加算
-                    //    gameManager.GetCurrentScore(addScore);
-                    //}
-                    break;
-                case "HiddenHuman":
-                    Debug.Log("隠れている人間を驚かせた");
+                        break;
+                    case "HiddenHuman":
+                        Debug.Log("隠れている人間を驚かせた");
                         addScore = 200; //スコア加算
                         currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
                         gameManager.GetCurrentScore(addScore);
-                    //if ()
-                    //{
-                    //    Debug.Log("もう驚かしている");
-                    //}
-                    //else
-                    //{
-                    //    Debug.Log("隠れている人間を驚かせた");
-                    //    addScore = 200; //スコア加算
-                    //    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
-                    //    gameManager.GetCurrentScore(addScore);
-                    //}
-                    break;
-                case "Trap":
-                    Debug.Log("トラップを起動した");
-                    addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
-                    gameManager.GetCurrentScore(addScore);
-                    break;
+                        break;
+                    case "Trap":
+                        Debug.Log("トラップを起動した");
+                        addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name); //トラップ起動
+                        gameManager.GetCurrentScore(addScore);
+                        break;
+                }
             }
+            else
+            {
+                Debug.Log("もう驚かしている");
+            }
+
+                
         }
         targetHuman = currentTarget;
         //calcManager.addScere(addScore);
