@@ -41,6 +41,8 @@ public class ParentOutLook : MonoBehaviour
 
     private float InvinsibleTimer = 0f;
 
+    public bool isinvisible = false;
+
     public bool IsPlayerFound { get; private set; }
 
     public event Action<int> OnPlayerFound;
@@ -148,11 +150,7 @@ public class ParentOutLook : MonoBehaviour
                     IsPlayerFound = true;
                     hasDetected = true;
 
-                    InvinsibleTimer += Time.deltaTime;
-                    if (InvinsibleTimer >= playerController.InvinsibleTime())
-                    {
-                        playerInvincible = true;
-                    }
+                    IsInvisible();
 
                     playerLife--;
 
@@ -190,14 +188,19 @@ public class ParentOutLook : MonoBehaviour
         }
 
         if (!playerVisible)//ÉvÉåÉCÉÑÅ[ÇÕå©Ç¶ÇƒÇ¢Ç»Ç¢
-
         {
-            
             hasDetected = false;
-            
-
         }
 
     }
+
+    public void IsInvisible()
+    {
+        if (playerController.InvinsibleTime())
+        {
+            playerInvincible = true;
+        }
+    }
+     
 
 }
