@@ -37,11 +37,13 @@ public class ParentOutLook : MonoBehaviour
 
     private int foundCount = 0;
 
-    public bool IsPlayerFound { get; private set; }
+   
 
     public event Action<int> OnPlayerFound;
 
     public bool playerVisible = false;//現在プレイヤーが見えているか否か？
+
+    public bool playerInvincible = false;//現在プレイヤーが無敵状態か否か？
 
     void Start()
 
@@ -58,16 +60,14 @@ public class ParentOutLook : MonoBehaviour
     private void Update()
     {
         CheckSight();
-        navMeshRoute.ParentMove();
+        if (!isStopping)
+        {
+            navMeshRoute.ParentMove();
+        }
     }
 
     public void CheckSight()
     {
-
-
-
-        IsPlayerFound = false;
-
         if (player == null)
 
             return;
@@ -79,12 +79,9 @@ public class ParentOutLook : MonoBehaviour
         // 距離判定
 
         if (direction.magnitude > SIGHT_DISTANCE)
-
         {
 
             hasDetected = false;
-
-            IsPlayerFound = false;
 
             return;
 
@@ -95,47 +92,43 @@ public class ParentOutLook : MonoBehaviour
         float angle = Vector3.Angle(transform.forward, direction);
 
         if (angle > SIGHT_ANGLE * 0.5f)
-
         {
 
             hasDetected = false;
-
-            IsPlayerFound = false;
-
             return;
 
         }
 
 
 
-        // Rayを飛ばして壁があるか判定
+        // Rayを飛ばして壁があるかや無敵になっていいかの判定
 
         RaycastHit hit;
 
         playerVisible = false;
 
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
-
         {
 
-            if (hit.transform == player)
+            if (hit.transform == player && playerInvincible == false)
             {
-                playerVisible = true;
-                IsPlayerFound = true;
+                playerVisible = true;//現在プレイヤーが見えているか否か？
+               
                 if (!hasDetected)
                 {
                     hasDetected = true;
-    
+
+                    //playerInvincible = 関数名();
+
+                    //親お化け自身の停止処理
+                    navMeshRoute.StopMove();
+                    isStopping = true;
+                    Timer = 0.0f;
                     //発見回数だけ増やす
                     foundCount++;
 
                     //GameManagerへ通知
-                    OnPlayerFound?.Invoke(foundCount);
-
-                    //親お化け自身の停止処理
-                    navMeshRoute.speed = 0.0f;
-                    isStopping = true;
-                    Timer = 0.0f;
+                    OnPlayerFound?.Invoke(foundCount);  
                 }
 
             }
@@ -151,11 +144,8 @@ public class ParentOutLook : MonoBehaviour
             if (Timer >= StopTime)
 
             {
-
-                navMeshRoute.speed = originSpeed;
-
+                navMeshRoute.ResumeMove();
                 isStopping = false;
-
             }
 
         }
@@ -165,7 +155,7 @@ public class ParentOutLook : MonoBehaviour
         {
 
             hasDetected = false;
-            IsPlayerFound = false;
+            
 
         }
 
