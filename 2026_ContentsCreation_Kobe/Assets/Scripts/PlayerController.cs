@@ -196,15 +196,13 @@ public class PlayerController : MonoBehaviour
                         gameManager.GetCurrentScore(addScore);
                         break;
                 }
+                targetHuman = currentTarget;
             }
             else
             {
                 Debug.Log("‚à‚¤‹Á‚©‚µ‚Ä‚¢‚é");
-            }
-
-                
+            }     
         }
-        targetHuman = currentTarget;
         //calcManager.addScere(addScore);
     }
 
