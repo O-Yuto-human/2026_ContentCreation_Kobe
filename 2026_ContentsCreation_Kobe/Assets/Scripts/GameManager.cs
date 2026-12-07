@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -17,11 +18,13 @@ public class GameManager : MonoBehaviour
     int seconds = 0;
     int life = 3;
     int totalScore = 0;
+    int num = 0;
     float[] respawnTime;
     bool[] isFleeing;
     bool[] isPatrolling;
     bool isSpawned; // テスト用
     bool[] isDespawned;
+    bool[] isInvincible = { false };
 
     [SerializeField] HumanAI[] humanAI = null;
     [SerializeField] GameObject cameraObject = null;
@@ -48,6 +51,7 @@ public class GameManager : MonoBehaviour
         isDespawned = new bool[humanAI.Length];
         parentOutLook.OnPlayerFound += OnPlayerFound; // 関数そのものの登録
         lifeUI.Life(life);
+        scoreUI.UpdateCount(totalScore);
 
         /*if (cameraObject == null)
         {
@@ -70,6 +74,7 @@ public class GameManager : MonoBehaviour
             {
                 humanStates[i] = HumanStates.Hidden;
             }
+            // 無敵かどうかの情報を持たせる
         }
     }
 
@@ -94,9 +99,9 @@ public class GameManager : MonoBehaviour
                 case HumanStates.Hidden:
                     if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
-                        // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
                         humanStates[i] = HumanStates.Flee;
                         playerController.ResetTargetHuman();
+                        humanAI[i].ChangeInvincibleMode();
                     }
                     break;
 
@@ -108,9 +113,10 @@ public class GameManager : MonoBehaviour
                     }                        
                     if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
-                        // scoreUI.UpdateCount(); ()内はreturnでもらったaddCount
+                        //isInvincible[i] = true;
                         humanStates[i] = HumanStates.Flee;
                         playerController.ResetTargetHuman();
+                        humanAI[i].ChangeInvincibleMode();
                     }
                     break;
 
@@ -136,6 +142,7 @@ public class GameManager : MonoBehaviour
                         if (respawnTime[i] <= 0)
                         { 
                             spawnSystem.Respawn(i);
+                            humanAI[i].ChangeInvincibleMode();
                             humanAI[i].gameObject.SetActive(true);
                             isDespawned[i] = false;
 
@@ -190,13 +197,11 @@ public class GameManager : MonoBehaviour
     // プレイヤーが見つかった時に呼び出す関数
     private void OnPlayerFound(int life_count)
     {
-        if (life_count == 1 || life_count == 2)
-        // 残機に変更後→if (life_count == 2 || life_count == 1)
+        if (life_count == 2 || life_count == 1)
         {
             playerController.WasFound(life_count);
         }
-        else if (life_count == 3)
-        // 残機に変更後→if (life_count == 0)
+        if (life_count == 0)
         {
             sceneController.ChangeScene();
         }
@@ -206,8 +211,33 @@ public class GameManager : MonoBehaviour
 
     public void GetCurrentScore(int add_score)
     {
-        // playercontrollerのスコアを受け取る
         totalScore += add_score;
         scoreUI.UpdateCount(totalScore);
+    }
+
+    public bool IsInvincible()
+    {
+        return isInvincible[num];
+    }
+
+    public int InvincibleNum()
+    {
+        return num;
+    }
+
+    public void Flee(GameObject target) // トラップ用
+    {
+        for (int i = 0; i < humanAI.Length; i++)
+        {
+            if (humanAI[i].gameObject == target)
+            {
+                if (humanStates[i] == HumanStates.Patrol || humanStates[i] == HumanStates.Hidden)
+                {
+                    humanStates[i] = HumanStates.Flee;
+                    humanAI[i].ChangeInvincibleMode();
+                }
+                return;
+            }
+        }
     }
 }

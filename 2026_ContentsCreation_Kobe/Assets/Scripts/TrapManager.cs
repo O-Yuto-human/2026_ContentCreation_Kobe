@@ -7,7 +7,9 @@ public class TrapManager : MonoBehaviour
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
     const float EFFECTIVE_RANGE = 5.0f;     //効果範囲
 
-    [SerializeField] private int addScore = 50;
+    [SerializeField] GameManager gameManager;
+
+    private int addScore = 50;
 
     bool isCoolingDown = false; // クールタイム中かどうかのフラグ
 
@@ -60,6 +62,8 @@ public class TrapManager : MonoBehaviour
             {
                 humanReaction.GetTag(target.tag);
             }
+
+            gameManager.Flee(target);
         }
 
         // クールタイムを開始
