@@ -16,7 +16,7 @@ public class NavMeshRoute : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
 
         agent.speed = speed;
-        agent.stoppingDistance = 0.2f;
+        agent.stoppingDistance = 0.1f;
         agent.autoBraking = false;
 
         agent.SetDestination(checkPoints[currentPoint].position);
@@ -25,7 +25,7 @@ public class NavMeshRoute : MonoBehaviour
     public void ParentMove()
     {
         if (!agent.pathPending &&
-            agent.remainingDistance <= 0.2f)
+            agent.remainingDistance <= 0.1f)
         {
             currentPoint++;
 
@@ -34,5 +34,15 @@ public class NavMeshRoute : MonoBehaviour
 
             agent.SetDestination(checkPoints[currentPoint].position);
         }
+    }
+
+    public void StopMove()
+    {
+        agent.isStopped = true;
+    }
+
+    public void ResumeMove()
+    {
+        agent.isStopped = false;
     }
 }
