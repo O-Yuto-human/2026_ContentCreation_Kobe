@@ -63,7 +63,7 @@ public class TrapManager : MonoBehaviour
                 humanReaction.GetTag(target.tag);
             }
 
-            gameManager.Free(target);
+            gameManager.Flee(target);
         }
 
         // クールタイムを開始
