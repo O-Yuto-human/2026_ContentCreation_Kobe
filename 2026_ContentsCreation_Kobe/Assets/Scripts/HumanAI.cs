@@ -99,4 +99,16 @@ public class HumanAI : MonoBehaviour
     {
         return isInvincible;
     }
+
+    public void ChangeInvincibleMode()
+    {
+        if (isInvincible)
+        {
+            isInvincible = false;
+        }
+        else
+        {
+            isInvincible = true;
+        }
+    }
 }
