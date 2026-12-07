@@ -179,29 +179,36 @@ public class PlayerController : MonoBehaviour
             switch (currentTarget.tag)
             {
                 case "Human":
-                    if (gameManager.IsInvincible(currentTarget) == true)
-                    {
-                        Debug.Log("もう驚かしている");
-                    }
-                    else
-                    {
-                        Debug.Log("人間を驚かせた");
+                    Debug.Log("人間を驚かせた");
                         addScore = 100; //スコア加算
                         gameManager.GetCurrentScore(addScore);
-                    }
+                    //if (gameManager.IsInvincible(currentTarget) == true)
+                    //{
+                    //    Debug.Log("もう驚かしている");
+                    //}
+                    //else
+                    //{
+                    //    Debug.Log("人間を驚かせた");
+                    //    addScore = 100; //スコア加算
+                    //    gameManager.GetCurrentScore(addScore);
+                    //}
                     break;
                 case "HiddenHuman":
-                    if ()
-                    {
-                        Debug.Log("もう驚かしている");
-                    }
-                    else
-                    {
-                        Debug.Log("隠れている人間を驚かせた");
+                    Debug.Log("隠れている人間を驚かせた");
                         addScore = 200; //スコア加算
                         currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
                         gameManager.GetCurrentScore(addScore);
-                    }
+                    //if ()
+                    //{
+                    //    Debug.Log("もう驚かしている");
+                    //}
+                    //else
+                    //{
+                    //    Debug.Log("隠れている人間を驚かせた");
+                    //    addScore = 200; //スコア加算
+                    //    currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    //    gameManager.GetCurrentScore(addScore);
+                    //}
                     break;
                 case "Trap":
                     Debug.Log("トラップを起動した");
