@@ -200,6 +200,11 @@ public class GameManager : MonoBehaviour
         if (life_count == 2 || life_count == 1)
         {
             playerController.WasFound(life_count);
+            /* int count = 0;
+             * count = playerController.WasFound(life_count);
+             * ’|‘q‚ªì‚Á‚½ŠÖ”IsInvincible(count)
+             * 
+             */
         }
         if (life_count == 0)
         {

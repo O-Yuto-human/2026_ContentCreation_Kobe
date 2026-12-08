@@ -11,13 +11,15 @@ public class PlayerController : MonoBehaviour
 
     const float INTERACT_DISTANCE = 3.0f; //インタラクト可能な距離
 
+    const float INVINCIBLE_TIME = 5.0f;
+
     //-------変数宣言-------
     [SerializeField] private GameObject cameraObject = null;    // 視点移動用のカメラオブジェクト取得用
     int addScore = 0; //スコア加算用の変数
 
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
 
-    bool invinsibleTime = false;
+
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;
@@ -25,6 +27,8 @@ public class PlayerController : MonoBehaviour
     GameManager gameManager;
 
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
+
+    bool isInvincible = false;
 
     bool isCoolingDown = false; // クールタイム中かどうかのフラグ
 
@@ -152,6 +156,7 @@ public class PlayerController : MonoBehaviour
         if (freezeTime > 0.0f)      
         {
             StartCoroutine(FreezeCoroutine(freezeTime));
+            Invincible(freezeTime + INVINCIBLE_TIME);
         }
     }
 
@@ -163,6 +168,25 @@ public class PlayerController : MonoBehaviour
         isFreeze = false;
     }
 
+    public void Invincible(float invincible_time)
+    {
+        if (invincible_time > 0.0f && !IsInvincible()) // 重複防止
+        {
+            StartCoroutine(InvincibleCoroutine(invincible_time));
+        }
+    }
+
+    private IEnumerator InvincibleCoroutine(float time)
+    {
+        isInvincible = true;
+        yield return new WaitForSeconds(time);
+        isInvincible = false;
+    }
+
+    public bool IsInvincible()
+    {
+        return isInvincible;
+    }
 
     //驚かせる処理
     public void Surprised()
@@ -235,11 +259,4 @@ public class PlayerController : MonoBehaviour
             UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
-
-    public bool InvinsibleTime()
-    {
-        invinsibleTime = true;
-        return invinsibleTime;
-    }
-
 }
