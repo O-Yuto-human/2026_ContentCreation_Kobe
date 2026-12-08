@@ -39,8 +39,6 @@ public class ParentOutLook : MonoBehaviour
 
     private int playerLife = 3;
 
-    
-    public bool IsPlayerFound { get; private set; }
 
     public event Action<int> OnPlayerFound;
 
@@ -75,24 +73,23 @@ public class ParentOutLook : MonoBehaviour
         {
             return 0.0f;
         }
+
         if (life == 2)
         {
-            return 5.0f;
+            return 1.0f;
         }
+
         if (life == 1)
         {
-            return 10.0f;
+            return 1.0f;
         }
+
         return 0.0f;
     }
-
-    
+ 
 
     public void CheckSight()
     {
-
-        IsPlayerFound = false;
-
         if (player == null)
 
             return;
@@ -107,7 +104,6 @@ public class ParentOutLook : MonoBehaviour
         {
 
             hasDetected = false;
-            IsPlayerFound = true;
             return;
         }
 
@@ -117,7 +113,7 @@ public class ParentOutLook : MonoBehaviour
 
         if (angle > SIGHT_ANGLE * 0.5f)
         {
-            IsPlayerFound = true;
+     
             hasDetected = false;
             return;
 
@@ -135,7 +131,7 @@ public class ParentOutLook : MonoBehaviour
                 playerVisible = true;//現在プレイヤーが見えているか否か？
                 if (!hasDetected)
                 {
-                    IsPlayerFound = true;
+                   
                     hasDetected = true;
 
                     //IsInvisible();
