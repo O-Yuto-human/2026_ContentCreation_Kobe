@@ -67,6 +67,15 @@ public class ParentOutLook : MonoBehaviour
         }
     }
 
+    public void ParentUpdate()
+    {
+        CheckSight();
+        if (!isStopping)
+        {
+            navMeshRoute.ParentMove();
+        }
+    }
+
     public float OnGhostFound(int life)
     {
         if (life <= 0)
