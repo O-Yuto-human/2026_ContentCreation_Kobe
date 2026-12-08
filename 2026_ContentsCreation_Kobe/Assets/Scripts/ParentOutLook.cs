@@ -39,17 +39,14 @@ public class ParentOutLook : MonoBehaviour
 
     private int playerLife = 3;
 
-    private float invinsibleTimer = 0f;
-
-    public bool isinvisible = false;
-
+    
     public bool IsPlayerFound { get; private set; }
 
     public event Action<int> OnPlayerFound;
 
     public bool playerVisible = false;//現在プレイヤーが見えているか否か？
 
-    public bool playerInvincible = false;//現在プレイヤーが無敵状態か否か？
+    
 
     void Start()
 
@@ -59,7 +56,7 @@ public class ParentOutLook : MonoBehaviour
 
         originSpeed = navMeshRoute.speed;
 
-        playerController = GetComponent<PlayerController>();
+        playerController = player.GetComponent<PlayerController>();
 
     }
 
@@ -78,17 +75,14 @@ public class ParentOutLook : MonoBehaviour
         {
             return 0.0f;
         }
-
         if (life == 2)
         {
             return 5.0f;
         }
-
         if (life == 1)
         {
             return 10.0f;
         }
-
         return 0.0f;
     }
 
@@ -115,7 +109,6 @@ public class ParentOutLook : MonoBehaviour
             hasDetected = false;
             IsPlayerFound = true;
             return;
-
         }
 
         // 角度判定
@@ -129,11 +122,7 @@ public class ParentOutLook : MonoBehaviour
             return;
 
         }
-
-
-
         // Rayを飛ばして壁があるかや無敵になっていいかの判定
-
         RaycastHit hit;
 
         playerVisible = false;
@@ -141,10 +130,9 @@ public class ParentOutLook : MonoBehaviour
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
         {
 
-            if (hit.transform == player && playerInvincible == false)
+            if (hit.transform == player && !playerController.IsInvincible())
             {
                 playerVisible = true;//現在プレイヤーが見えているか否か？
-               
                 if (!hasDetected)
                 {
                     IsPlayerFound = true;
@@ -166,24 +154,12 @@ public class ParentOutLook : MonoBehaviour
                     Timer = 0.0f;
 
                     OnPlayerFound?.Invoke(playerLife);
-                    playerInvincible = true;
-                }
 
-                invinsibleTimer += Time.deltaTime;
-                if(invinsibleTimer > 5.0f)
-                {
-                    playerInvincible = false;
-                    invinsibleTimer = 0.0f;
                 }
-
             }
-
-
         }
-
         if (isStopping)
         {
-
             Timer += Time.deltaTime;
 
             if (Timer >= freezeTime)
@@ -191,7 +167,6 @@ public class ParentOutLook : MonoBehaviour
                 navMeshRoute.ResumeMove();
                 isStopping = false;
             }
-
         }
 
         if (!playerVisible)//プレイヤーは見えていない
@@ -200,14 +175,4 @@ public class ParentOutLook : MonoBehaviour
         }
 
     }
-
-    public void IsInvisible()
-    {
-        if (playerController.InvinsibleTime())
-        {
-            playerInvincible = true;
-        }
-    }
-     
-
 }
