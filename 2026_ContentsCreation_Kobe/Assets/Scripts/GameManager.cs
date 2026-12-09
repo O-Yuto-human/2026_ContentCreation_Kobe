@@ -35,10 +35,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] ParentOutLook parentOutLook = null;
     [SerializeField] NavMeshRoute navMeshRoute = null;
     [SerializeField] LifeUI lifeUI = null;
+    [SerializeField] SEManager seManager = null;
 
     TimerManager timerManager;
     SpawnSystem spawnSystem;
     SceneController sceneController;
+
+    AudioSource[] source;
+
 
     private void Start()
     {
@@ -52,7 +56,7 @@ public class GameManager : MonoBehaviour
         parentOutLook.OnPlayerFound += OnPlayerFound; // 関数そのものの登録
         lifeUI.Life(life);
         scoreUI.UpdateCount(totalScore);
-
+        source = new AudioSource[humanAI.Length];
         /*if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
@@ -66,6 +70,8 @@ public class GameManager : MonoBehaviour
 
         for (int i = 0; i < humanAI.Length; i++)
         {
+            source[i] = humanAI[i].GetComponent<AudioSource>();
+
             if (humanAI[i].CompareTag("Human"))
             {
                 humanStates[i] = HumanStates.Patrol;
@@ -97,6 +103,8 @@ public class GameManager : MonoBehaviour
             switch (humanStates[i])
             {
                 case HumanStates.Hidden:
+                    seManager.PlayHiddenHuman(source[i]);
+
                     if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
                         humanStates[i] = HumanStates.Flee;
@@ -106,6 +114,8 @@ public class GameManager : MonoBehaviour
                     break;
 
                 case HumanStates.Patrol:
+                    seManager.PlayWalkHuman(source[i]);
+
                     if (!isPatrolling[i] && humanAI[i].HumanMoveSystem() != -1)
                     {
                         StartCoroutine(PatrolRoutine(i));
@@ -113,18 +123,20 @@ public class GameManager : MonoBehaviour
                     }                        
                     if (humanAI[i].gameObject == playerController.GetTargetHuman())
                     {
-                        //isInvincible[i] = true;
                         humanStates[i] = HumanStates.Flee;
                         playerController.ResetTargetHuman();
                         humanAI[i].ChangeInvincibleMode();
+                        humanStates[i] = HumanStates.Flee;
                     }
                     break;
 
                 case HumanStates.Flee:
                     if (!isFleeing[i])
                     {
+                        seManager.PlayHumanReaction(source[i]);
                         humanAI[i].StartCoroutine(humanAI[i].FleeCoroutine()); // コルーチンを含んだ逃走処理開始
                         isFleeing[i] = true;
+                        seManager.PlayEscapeHuman(source[i]);
                     }
                     if (humanAI[i].IsEscaped())
                     {
@@ -210,6 +222,7 @@ public class GameManager : MonoBehaviour
         {
             sceneController.ChangeScene();
         }
+        seManager.PlayDetected();
         life--;
         lifeUI.Life(life);
     }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 public class SEManager : MonoBehaviour
 {
@@ -16,50 +17,93 @@ public class SEManager : MonoBehaviour
     [SerializeField] AudioClip event3;            // カトラリーポルターガイスト
     [SerializeField] AudioClip timeElapsed;       // 一定時間経過
     [SerializeField] AudioClip timeWarning;       // 残り時間僅か
-    [SerializeField] AudioClip cooltime;          // クールタイム中のアクション
+    [SerializeField] AudioClip coolTime;          // クールタイム中のアクション
 
-    private void Start()
-    {
-        detected = new AudioClip[2];
-        startle = new AudioClip[3];
-        humanReaction = new AudioClip[4];
-    }
+    // それぞれのオブジェクトから鳴らすときのみ、それぞれのAudioSourceを引数としてもらう
+    // ループさせるときのみ、loop = true,Play()　それ以外はPlayOneShot();
 
     public void PlayDetected()
     {
         audioSource.PlayOneShot(detected[Random.Range(0,detected.Length)]);
     }
+
     public void PlayParentApproach()
     {
         audioSource.PlayOneShot(parentApproach);
     }
-    public void PlayWalkHuman()
+
+    public void PlayWalkHuman(AudioSource _source)
     {
-        audioSource.PlayOneShot(walkHuman);
+        // 毎フレーム呼びだすので、ちゃんとループするように 
+        if (_source.clip == walkHuman && _source.isPlaying)
+        {
+            return;
+        }
+
+        _source.clip = walkHuman;
+        _source.loop = true;
+        _source.Play();
     }
 
-    public void PlayStartle()
+    public void PlayStartle(AudioSource _source)
     {
-        audioSource.PlayOneShot(startle[Random.Range(0, startle.Length)]);
+        _source.PlayOneShot(startle[Random.Range(0, startle.Length)]);
     }
 
-    public void PlayHumanReaction()
+    public void PlayHumanReaction(AudioSource _source)
     {
-        audioSource.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
+        _source.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
     }
-    public void PlayEscapeHuman()
+
+    public void PlayEscapeHuman(AudioSource _source)
     {
-        audioSource.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
+        _source.clip = escapeHuman;
+        _source.loop = true;
+        _source.Play();
+    }
+
+    public void PlayHiddenHuman(AudioSource _source)
+    {
+        if (_source.clip == hiddenHuman && _source.isPlaying)
+        {
+            return;
+        }
+
+        _source.clip = hiddenHuman;
+        _source.loop = true;
+        _source.Play();
+    }
+
+    public void PlayFreezePlayer()
+    {
+        audioSource.PlayOneShot(freezePlayer);
+    }
+
+    public void PlayTimeElapsed()
+    {
+        audioSource.PlayOneShot(timeElapsed);
+    }
+
+    public void PlayTimeWarning()
+    {
+        audioSource.PlayOneShot(timeWarning);
+    }
+
+    public void PlayCoolTime()
+    {
+        audioSource.PlayOneShot(coolTime);
     }
 
     public void PlayEvent1()
     {
         audioSource.PlayOneShot(event1);
     }
+
     public void PlayEvent2()
     {
         audioSource.PlayOneShot(event2);
     }
+
     public void PlayEvent3()
     {
         audioSource.PlayOneShot(event3);

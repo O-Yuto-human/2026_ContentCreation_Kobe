@@ -5,6 +5,10 @@ public class TimerManager : MonoBehaviour
     int minutes = 0;
     int seconds = 0;
     float timer = 300.0f;
+    bool hasPlayedTimeElapsed = false;
+    bool hasPlayedTimeWarning = false;
+
+    SEManager seManager;
 
     public (int,int) TimerCalc() // ƒ^ƒvƒ‹(2ŒÂ’l‚ð•Ô‚·)
     {
@@ -16,6 +20,19 @@ public class TimerManager : MonoBehaviour
         {
             timer = 0;
         }
+
+        if (timer <= 150 && !hasPlayedTimeElapsed)
+        {
+            seManager.PlayTimeElapsed();
+            hasPlayedTimeElapsed = true;
+        }
+
+        if (timer <= 60 && !hasPlayedTimeWarning)
+        {
+            seManager.PlayTimeWarning();
+            hasPlayedTimeWarning = true;
+        }
+
         minutes = Mathf.FloorToInt(timer / 60);
         seconds = Mathf.FloorToInt(timer % 60);
 

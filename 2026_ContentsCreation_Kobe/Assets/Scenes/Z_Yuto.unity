@@ -721,9 +721,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1199,9 +1199,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1512,9 +1512,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -2637,20 +2637,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   audioSource: {fileID: 485894900}
-  detected: []
-  parentApproach: {fileID: 0}
-  walkHuman: {fileID: 0}
-  startle: []
-  humanReaction: []
-  escapeHuman: {fileID: 0}
-  hiddenHuman: {fileID: 0}
+  detected:
+  - {fileID: 8300000, guid: a7fb35f243c277e4d917ead152ca4904, type: 3}
+  - {fileID: 8300000, guid: b88d3ebd440c4db4a9f554d2a200bbac, type: 3}
+  parentApproach: {fileID: 8300000, guid: 3787ada3d0609f7469410d2f44f45f3a, type: 3}
+  walkHuman: {fileID: 8300000, guid: a7e1e556484765d478f6f4fe73b6b0ed, type: 3}
+  startle:
+  - {fileID: 8300000, guid: 13a454f0d3dc8794dba22e8c3ecb0d85, type: 3}
+  - {fileID: 8300000, guid: e660c8b3bcb8194458188f0499d490f3, type: 3}
+  - {fileID: 8300000, guid: bb0bfdcd96f2fc04ebd6009f5c0bfc09, type: 3}
+  humanReaction:
+  - {fileID: 8300000, guid: e02859a54dce10f49a04c491084e03d7, type: 3}
+  - {fileID: 8300000, guid: 6f93f07231ce72440a9bbd6fadcf90c0, type: 3}
+  - {fileID: 8300000, guid: ee62c49fda9d14a43b831a1cd325b2a6, type: 3}
+  - {fileID: 8300000, guid: 713c7ed08bbf0ff4db5418c7147c5ef0, type: 3}
+  escapeHuman: {fileID: 8300000, guid: a1eaf2db80b792a4db645b4476596e9c, type: 3}
+  hiddenHuman: {fileID: 8300000, guid: 77fa1d364b426944190820cd8d8e1ad1, type: 3}
   freezePlayer: {fileID: 0}
-  event1: {fileID: 0}
-  event2: {fileID: 0}
-  event3: {fileID: 0}
-  timeElapsed: {fileID: 0}
-  timeWarning: {fileID: 0}
-  cooltime: {fileID: 0}
+  event1: {fileID: 8300000, guid: 2eb10d600797a4b46b258c2d4e19ccec, type: 3}
+  event2: {fileID: 8300000, guid: 68bd8fe826fe7a64e878dfca1d877912, type: 3}
+  event3: {fileID: 8300000, guid: bcfefaa8c883b5248a76e24b5cbe3f0f, type: 3}
+  timeElapsed: {fileID: 8300000, guid: d553844e9b1ab6f4295e502ace94fb04, type: 3}
+  timeWarning: {fileID: 8300000, guid: 8486c52072af4144aab22b5bc2c52da2, type: 3}
+  coolTime: {fileID: 8300000, guid: 7ad66fdc4e0f423458ff7e7bf815dff3, type: 3}
 --- !u!114 &485894903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3328,9 +3337,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -4086,9 +4095,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -5677,6 +5686,7 @@ MonoBehaviour:
   parentOutLook: {fileID: 1083319683}
   navMeshRoute: {fileID: 1083319678}
   lifeUI: {fileID: 197079263}
+  seManager: {fileID: 485894902}
 --- !u!4 &1594237805
 Transform:
   m_ObjectHideFlags: 0
@@ -6019,9 +6029,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
