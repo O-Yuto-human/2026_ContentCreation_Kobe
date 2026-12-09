@@ -7,7 +7,6 @@ public class PlayerController : MonoBehaviour
 {
 
     //-------定数宣言-------
-    const float MOVE_SPEED = 7.0f;   //移動速度
 
     const float INTERACT_DISTANCE = 3.0f; //インタラクト可能な距離
 
@@ -18,6 +17,8 @@ public class PlayerController : MonoBehaviour
     int addScore = 0; //スコア加算用の変数
 
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
+
+    [SerializeField] private float MOVE_SPEED = 7.0f;   //移動速度
 
 
     Vector3 enemyPos = Vector3.zero;    //敵の座標
@@ -110,7 +111,7 @@ public class PlayerController : MonoBehaviour
             Vector3 moveDir = cameraForward * moveVec.z + cameraObject.transform.right * moveVec.x;
 
             // 最終的な移動の実行(進む方向＊速度＊毎フレーム時間)
-            transform.position += moveDir.normalized * MOVE_SPEED * Time.deltaTime;
+            transform.Translate(moveDir.normalized * MOVE_SPEED * Time.deltaTime);
             transform.forward = moveDir.normalized; // 進行方向に向きを変える
         }
     }
