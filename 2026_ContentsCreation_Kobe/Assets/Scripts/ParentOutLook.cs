@@ -39,7 +39,7 @@ public class ParentOutLook : MonoBehaviour
 
     public event Action<int> OnPlayerFound;//「プレイヤーを見つけた」ことを他のスクリプトへ通知するイベントのようなもの
 
-    public bool playerVisible = false;//現在プレイヤーが見えているか否か？
+    
 
     
 
@@ -55,14 +55,11 @@ public class ParentOutLook : MonoBehaviour
 
     }
 
-    private void Update()
+    /*private void Update()
     {
         CheckSight();//プレイヤーが視界にいるか判定し、見つけた場合は停止やライフ減少を行う
-        if (!isStopping)//停止していない
-        {
-            navMeshRoute.ParentMove();
-        }
-    }
+        
+    }*/
 
    
 
@@ -120,14 +117,14 @@ public class ParentOutLook : MonoBehaviour
         // Rayを飛ばして壁があるかや無敵になっていいかの判定
         RaycastHit hit;
 
-        playerVisible = false;
+        
 
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
         {
 
             if (hit.transform == player && !playerController.IsInvincible())
             {
-                playerVisible = true;//現在プレイヤーが見えているか否か？
+               
                 if (!hasDetected)
                 {
                    
@@ -146,7 +143,7 @@ public class ParentOutLook : MonoBehaviour
                     // 親お化け停止
                     navMeshRoute.StopMove();
                     isStopping = true;
-                    timer = 0.0f;
+                    
 
                     OnPlayerFound?.Invoke(playerLife);
 
@@ -163,11 +160,5 @@ public class ParentOutLook : MonoBehaviour
                 isStopping = false;
             }
         }
-
-        if (!playerVisible)//プレイヤーは見えていない
-        {
-            hasDetected = false;
-        }
-
     }
 }
