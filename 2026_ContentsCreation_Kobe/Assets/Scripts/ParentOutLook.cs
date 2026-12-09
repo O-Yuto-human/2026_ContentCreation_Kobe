@@ -122,10 +122,11 @@ public class ParentOutLook : MonoBehaviour
 
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
         {
-
+            Debug.DrawRay(transform.position, direction * SIGHT_DISTANCE, Color.red);
 
             if (hit.transform == player && !playerController.IsInvincible())
             {
+                Debug.DrawRay(transform.position, direction * SIGHT_DISTANCE, Color.green);
                 // êeÇ®âªÇØí‚é~
                 navMeshRoute.StopMove();
                 isStopping = true;
