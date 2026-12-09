@@ -87,14 +87,14 @@ public class ParentOutLook : MonoBehaviour
     public void CheckSight()
     {
         if (player == null)
-
+        {
             return;
+        }
+            
 
-        // ゴーストからプレイヤーへの方向
+        
 
-        Vector3 direction = player.position - transform.position;
-
-        // 距離判定
+        /* 距離判定
 
         if (direction.magnitude > SIGHT_DISTANCE)
         {
@@ -113,41 +113,38 @@ public class ParentOutLook : MonoBehaviour
             hasDetected = false;
             return;
 
-        }
+        }*/
+
         // Rayを飛ばして壁があるかや無敵になっていいかの判定
         RaycastHit hit;
 
-        
+        Vector3 direction = player.position - transform.position;
 
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
         {
 
+
             if (hit.transform == player && !playerController.IsInvincible())
             {
-               
-                if (!hasDetected)
+                // 親お化け停止
+                navMeshRoute.StopMove();
+                isStopping = true;
+
+                hasDetected = true;
+
+                //IsInvisible();
+
+                playerLife--;
+
+                /*if (playerLife <= 0)
                 {
-                   
-                    hasDetected = true;
+                     OnPlayerFound?.Invoke(playerLife);
+                     return;
+                }*/
+    
 
-                    //IsInvisible();
+                OnPlayerFound?.Invoke(playerLife);
 
-                    playerLife--;
-
-                    if (playerLife <= 0)
-                    {
-                        OnPlayerFound?.Invoke(playerLife);
-                        return;
-                    }
-
-                    // 親お化け停止
-                    navMeshRoute.StopMove();
-                    isStopping = true;
-                    
-
-                    OnPlayerFound?.Invoke(playerLife);
-
-                }
             }
         }
         if (isStopping)
@@ -158,7 +155,31 @@ public class ParentOutLook : MonoBehaviour
             {
                 navMeshRoute.ResumeMove();
                 isStopping = false;
+                timer = 0.0f;
             }
+        }
+
+        
+
+        // 距離判定
+
+        if (direction.magnitude > SIGHT_DISTANCE)
+        {
+
+            hasDetected = false;
+            return;
+        }
+
+        // 角度判定
+
+        float angle = Vector3.Angle(transform.forward, direction);
+
+        if (angle > SIGHT_ANGLE * 0.5f)
+        {
+
+            hasDetected = false;
+            return;
+
         }
     }
 }
