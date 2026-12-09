@@ -84,8 +84,7 @@ public class GameManager : MonoBehaviour
         playerController.PlayerMovement();
         playerLookingController.PlayerLooking();
         navMeshRoute.ParentMove();
-        parentOutLook.ParentUpdate();
-        parentOutLook.OnGhostFound(life);
+        parentOutLook.CheckSight();
 
         if (isSpawned == false)
         {

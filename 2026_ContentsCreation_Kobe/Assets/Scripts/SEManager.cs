@@ -29,6 +29,14 @@ public class SEManager : MonoBehaviour
     {
         audioSource.PlayOneShot(detected[Random.Range(0,detected.Length)]);
     }
+    public void PlayParentApproach()
+    {
+        audioSource.PlayOneShot(parentApproach);
+    }
+    public void PlayWalkHuman()
+    {
+        audioSource.PlayOneShot(walkHuman);
+    }
 
     public void PlayStartle()
     {
@@ -39,6 +47,10 @@ public class SEManager : MonoBehaviour
     {
         audioSource.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
     }
+    public void PlayEscapeHuman()
+    {
+        audioSource.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
+    }
 
     public void PlayEvent1()
     {
@@ -46,11 +58,11 @@ public class SEManager : MonoBehaviour
     }
     public void PlayEvent2()
     {
-        audioSource.PlayOneShot(event1);
+        audioSource.PlayOneShot(event2);
     }
     public void PlayEvent3()
     {
-        audioSource.PlayOneShot(event1);
+        audioSource.PlayOneShot(event3);
     }
 }
 
