@@ -86,68 +86,6 @@ public class ParentOutLook : MonoBehaviour
 
     public void CheckSight()
     {
-        if (player == null)
-        {
-            return;
-        }
-            
-
-        
-
-        /* ãóó£îªíË
-
-        if (direction.magnitude > SIGHT_DISTANCE)
-        {
-
-            hasDetected = false;
-            return;
-        }
-
-        // äpìxîªíË
-
-        float angle = Vector3.Angle(transform.forward, direction);
-
-        if (angle > SIGHT_ANGLE * 0.5f)
-        {
-     
-            hasDetected = false;
-            return;
-
-        }*/
-
-        // RayÇîÚÇŒÇµÇƒï«Ç™Ç†ÇÈÇ©Ç‚ñ≥ìGÇ…Ç»Ç¡ÇƒÇ¢Ç¢Ç©ÇÃîªíË
-        RaycastHit hit;
-
-        Vector3 direction = player.position - transform.position;
-
-        if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
-        {
-            Debug.DrawRay(transform.position, direction * SIGHT_DISTANCE, Color.red);
-
-            if (hit.transform == player && !playerController.IsInvincible())
-            {
-                Debug.DrawRay(transform.position, direction * SIGHT_DISTANCE, Color.green);
-                // êeÇ®âªÇØí‚é~
-                navMeshRoute.StopMove();
-                isStopping = true;
-
-                hasDetected = true;
-
-                //IsInvisible();
-
-                playerLife--;
-
-                /*if (playerLife <= 0)
-                {
-                     OnPlayerFound?.Invoke(playerLife);
-                     return;
-                }*/
-    
-
-                OnPlayerFound?.Invoke(playerLife);
-
-            }
-        }
         if (isStopping)
         {
             timer += Time.deltaTime;
@@ -160,7 +98,13 @@ public class ParentOutLook : MonoBehaviour
             }
         }
 
-        
+        if (player == null)
+        {
+            return;
+        }
+
+        Vector3 direction = player.position - transform.position;
+
 
         // ãóó£îªíË
 
@@ -181,6 +125,41 @@ public class ParentOutLook : MonoBehaviour
             hasDetected = false;
             return;
 
+        }
+
+        // RayÇîÚÇŒÇµÇƒï«Ç™Ç†ÇÈÇ©Ç‚ñ≥ìGÇ…Ç»Ç¡ÇƒÇ¢Ç¢Ç©ÇÃîªíË
+        RaycastHit hit;
+
+        
+        Debug.DrawRay(transform.position, direction.normalized * SIGHT_DISTANCE, Color.red);
+
+        if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
+        {
+            
+
+            if (hit.transform == player && !playerController.IsInvincible())
+            {
+               
+                // êeÇ®âªÇØí‚é~
+                navMeshRoute.StopMove();
+                isStopping = true;
+
+                hasDetected = true;
+
+                //IsInvisible();
+
+                playerLife--;
+
+                /*if (playerLife <= 0)
+                {
+                     OnPlayerFound?.Invoke(playerLife);
+                     return;
+                }*/
+    
+
+                OnPlayerFound?.Invoke(playerLife);
+
+            }
         }
     }
 }
