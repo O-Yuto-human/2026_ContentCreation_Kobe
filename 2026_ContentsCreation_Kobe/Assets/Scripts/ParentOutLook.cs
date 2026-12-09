@@ -86,13 +86,25 @@ public class ParentOutLook : MonoBehaviour
 
     public void CheckSight()
     {
+        if (isStopping)
+        {
+            timer += Time.deltaTime;
+
+            if (timer >= freezeTime)
+            {
+                navMeshRoute.ResumeMove();
+                isStopping = false;
+                timer = 0.0f;
+            }
+        }
+
         if (player == null)
-
+        {
             return;
-
-        // ゴーストからプレイヤーへの方向
+        }
 
         Vector3 direction = player.position - transform.position;
+
 
         // 距離判定
 
@@ -109,55 +121,44 @@ public class ParentOutLook : MonoBehaviour
 
         if (angle > SIGHT_ANGLE * 0.5f)
         {
-     
+
             hasDetected = false;
             return;
 
         }
+
         // Rayを飛ばして壁があるかや無敵になっていいかの判定
         RaycastHit hit;
 
         
+        Debug.DrawRay(transform.position, direction.normalized * SIGHT_DISTANCE, Color.red);
 
         if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
         {
+            
 
             if (hit.transform == player && !playerController.IsInvincible())
             {
                
-                if (!hasDetected)
+                // 親お化け停止
+                navMeshRoute.StopMove();
+                isStopping = true;
+
+                hasDetected = true;
+
+                //IsInvisible();
+
+                playerLife--;
+
+                /*if (playerLife <= 0)
                 {
-                   
-                    hasDetected = true;
+                     OnPlayerFound?.Invoke(playerLife);
+                     return;
+                }*/
+    
 
-                    //IsInvisible();
+                OnPlayerFound?.Invoke(playerLife);
 
-                    playerLife--;
-
-                    if (playerLife <= 0)
-                    {
-                        OnPlayerFound?.Invoke(playerLife);
-                        return;
-                    }
-
-                    // 親お化け停止
-                    navMeshRoute.StopMove();
-                    isStopping = true;
-                    
-
-                    OnPlayerFound?.Invoke(playerLife);
-
-                }
-            }
-        }
-        if (isStopping)
-        {
-            timer += Time.deltaTime;
-
-            if (timer >= freezeTime)
-            {
-                navMeshRoute.ResumeMove();
-                isStopping = false;
             }
         }
     }
