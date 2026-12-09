@@ -112,7 +112,7 @@ public class PlayerController : MonoBehaviour
 
             // 最終的な移動の実行(進む方向＊速度＊毎フレーム時間)
             transform.Translate(moveDir.normalized * MOVE_SPEED * Time.deltaTime);
-            transform.forward = moveDir.normalized; // 進行方向に向きを変える
+            //transform.forward = moveDir.normalized; // 進行方向に向きを変える
         }
     }
 
