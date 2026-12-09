@@ -9,38 +9,35 @@ public class ParentOutLook : MonoBehaviour
     
 
     [SerializeField]
-    private NavMeshRoute navMeshRoute;//親お化けを停止・再開させるため
+    private NavMeshRoute navMeshRoute;//親お化けの移動を管理＆移動・停止・再開を行う
 
     [SerializeField] 
     PlayerController playerController = null;
 
-    [SerializeField]
-    private ScoreUI scoreUI;
-
+   
     [Header("プレイヤー")]
 
     [SerializeField] private Transform player;//プレイヤーの位置情報を所得するため
 
-    [Header("視野角")]
-    [Range(0, 60)]
-    [SerializeField] private float SIGHT_ANGLE = 60f;//親お化けの視野角判定を所得するため
+    
+    private const float SIGHT_ANGLE = 60f;//親お化けの視野角判定を所得するため
 
-    [Header("視野距離")]
-    [SerializeField] private float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
+    
+    private const float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
 
 
     private float freezeTime = 1.0f;//初回止まる時間
 
-    private bool hasDetected = false;   // 一度検知したか
-    private bool isStopping = false;    // 停止中か
-    private float Timer = 0.0f;
+    private bool hasDetected = false;   // 一度検知したか(毎フレームライフが減ることを防ぐため)
+    private bool isStopping = false;    // 現在停止中か
+    private float timer = 0.0f;
 
-    private float originSpeed;//元のスピード
+    //private float originSpeed;//元のスピード
 
-    private int playerLife = 3;
+    private int playerLife = 3;//プレイヤーの残りライフ
 
 
-    public event Action<int> OnPlayerFound;
+    public event Action<int> OnPlayerFound;//「プレイヤーを見つけた」ことを他のスクリプトへ通知するイベントのようなもの
 
     public bool playerVisible = false;//現在プレイヤーが見えているか否か？
 
@@ -50,51 +47,44 @@ public class ParentOutLook : MonoBehaviour
 
     {
 
-        navMeshRoute = GetComponent<NavMeshRoute>();
+        navMeshRoute = GetComponent<NavMeshRoute>();//NavMeshRouteを取得
 
-        originSpeed = navMeshRoute.speed;
+        //originSpeed = navMeshRoute.speed;//速度を保存
 
-        playerController = player.GetComponent<PlayerController>();
+        playerController = player.GetComponent<PlayerController>();//PlayerControllerを取得
 
     }
 
     private void Update()
     {
-        CheckSight();
-        if (!isStopping)
+        CheckSight();//プレイヤーが視界にいるか判定し、見つけた場合は停止やライフ減少を行う
+        if (!isStopping)//停止していない
         {
             navMeshRoute.ParentMove();
         }
     }
 
-    public void ParentUpdate()
-    {
-        CheckSight();
-        if (!isStopping)
-        {
-            navMeshRoute.ParentMove();
-        }
-    }
+   
 
-    public float OnGhostFound(int life)
+    /*public float OnGhostFound(int _life)//ライフ数によって停止時間などを返す関数
     {
-        if (life <= 0)
+        if (_life <= 0)
         {
             return 0.0f;
         }
 
-        if (life == 2)
+        if (_life == 2)
         {
             return 1.0f;
         }
 
-        if (life == 1)
+        if (_life == 1)
         {
             return 1.0f;
         }
 
         return 0.0f;
-    }
+    }*/
  
 
     public void CheckSight()
@@ -156,7 +146,7 @@ public class ParentOutLook : MonoBehaviour
                     // 親お化け停止
                     navMeshRoute.StopMove();
                     isStopping = true;
-                    Timer = 0.0f;
+                    timer = 0.0f;
 
                     OnPlayerFound?.Invoke(playerLife);
 
@@ -165,9 +155,9 @@ public class ParentOutLook : MonoBehaviour
         }
         if (isStopping)
         {
-            Timer += Time.deltaTime;
+            timer += Time.deltaTime;
 
-            if (Timer >= freezeTime)
+            if (timer >= freezeTime)
             {
                 navMeshRoute.ResumeMove();
                 isStopping = false;
