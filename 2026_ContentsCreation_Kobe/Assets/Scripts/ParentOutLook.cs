@@ -28,7 +28,6 @@ public class ParentOutLook : MonoBehaviour
 
     private float freezeTime = 1.0f;//初回止まる時間
 
-    private bool hasDetected = false;   // 一度検知したか(毎フレームライフが減ることを防ぐため)
     private bool isStopping = false;    // 現在停止中か
     private float timer = 0.0f;
 
@@ -55,34 +54,7 @@ public class ParentOutLook : MonoBehaviour
 
     }
 
-    /*private void Update()
-    {
-        CheckSight();//プレイヤーが視界にいるか判定し、見つけた場合は停止やライフ減少を行う
-        
-    }*/
-
-   
-
-    /*public float OnGhostFound(int _life)//ライフ数によって停止時間などを返す関数
-    {
-        if (_life <= 0)
-        {
-            return 0.0f;
-        }
-
-        if (_life == 2)
-        {
-            return 1.0f;
-        }
-
-        if (_life == 1)
-        {
-            return 1.0f;
-        }
-
-        return 0.0f;
-    }*/
- 
+    
 
     public void CheckSight()
     {
@@ -111,7 +83,7 @@ public class ParentOutLook : MonoBehaviour
         if (direction.magnitude > SIGHT_DISTANCE)
         {
 
-            hasDetected = false;
+            
             return;
         }
 
@@ -122,7 +94,7 @@ public class ParentOutLook : MonoBehaviour
         if (angle > SIGHT_ANGLE * 0.5f)
         {
 
-            hasDetected = false;
+            
             return;
 
         }
@@ -143,20 +115,9 @@ public class ParentOutLook : MonoBehaviour
                 // 親お化け停止
                 navMeshRoute.StopMove();
                 isStopping = true;
-
-                hasDetected = true;
-
-                //IsInvisible();
+                
 
                 playerLife--;
-
-                /*if (playerLife <= 0)
-                {
-                     OnPlayerFound?.Invoke(playerLife);
-                     return;
-                }*/
-    
-
                 OnPlayerFound?.Invoke(playerLife);
 
             }
