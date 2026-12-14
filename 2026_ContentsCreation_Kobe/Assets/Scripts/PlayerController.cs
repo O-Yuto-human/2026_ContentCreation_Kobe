@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
 
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
 
-    [SerializeField] private float MOVE_SPEED = 7.0f;   //移動速度
+    private float MOVE_SPEED = 7.0f;   //移動速度
 
 
     Vector3 enemyPos = Vector3.zero;    //敵の座標
@@ -76,6 +76,8 @@ public class PlayerController : MonoBehaviour
     }
 
 
+
+
     void Move()
     {
         Vector2 stick = Vector2.zero;
@@ -85,54 +87,37 @@ public class PlayerController : MonoBehaviour
             stick = Gamepad.current.leftStick.ReadValue();
         }
 
-        float inputX = stick.x;
-        float inputZ = stick.y;
-
-        Vector3 moveVec = new Vector3(inputX, 0f, inputZ);
-
-        // 斜め移動の正規化
-        if (moveVec.magnitude > 1f)
-        {
-            moveVec.Normalize();
-        }
+        Vector3 moveVec = new Vector3(stick.x, 0f, stick.y);
+        moveVec = Vector3.ClampMagnitude(moveVec, 1f);
 
         if (moveVec.sqrMagnitude > 0.01f)
         {
-            if (cameraObject == null)
-            {
-                Debug.Log("カメラオブジェクトが見つかりませんでした");
-                return;
-            }
+            if (cameraObject == null) return;
 
-            // カメラの前方向（Y軸を除外）
-            Vector3 cameraForward = Vector3.Scale(
-                cameraObject.transform.forward,
-                new Vector3(1f, 0f, 1f)
-            ).normalized;
-
-            // カメラの右方向（Y軸を除外）
-            Vector3 cameraRight = Vector3.Scale(
-                cameraObject.transform.right,
-                new Vector3(1f, 0f, 1f)
-            ).normalized;
-
-            // 移動方向を計算
-            Vector3 moveDir =
-                cameraForward * moveVec.z +
-                cameraRight * moveVec.x;
-
-            moveDir.Normalize();
-
-            // ワールド座標で移動
-            transform.Translate(
-                moveDir * MOVE_SPEED * Time.deltaTime,
-                Space.World
+            Quaternion cameraRotation = Quaternion.Euler(
+                0f,
+                cameraObject.transform.eulerAngles.y,
+                0f
             );
 
-            // プレイヤーの正面を移動方向に向ける
+            Vector3 moveDir = cameraRotation * moveVec;
+
+            Vector3 beforePosition = transform.position;
+
+            transform.position += moveDir * MOVE_SPEED * Time.deltaTime;
+
+            float actualDistance = Vector3.Distance(
+                beforePosition,
+                transform.position
+            );
+
+            float actualSpeed = actualDistance / Time.deltaTime;
+
             transform.forward = moveDir;
         }
     }
+
+
 
 
     //最も近いターゲットを探す
