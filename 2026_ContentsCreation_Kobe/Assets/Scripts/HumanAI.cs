@@ -86,34 +86,7 @@ public class HumanAI : MonoBehaviour
             break;
 
         case HumanStates.Escaped:
-                /*if (isDespawned == true)
-                {
-                    gameObject.SetActive(false);
-                    respawnTime = spawnSystem.RespawnTimer();
-
-                    if (respawnTime <= 0)
-                    {
-                        spawnSystem.Respawn();
-                        ChangeInvincibleMode();
-                        gameObject.SetActive(true);
-                        isDespawned = false;
-
-                        if (CompareTag("Human"))
-                        {
-                            SetRandomDestination(); // 再度目的地設定し、コルーチンの影響を無効に
-                            humanStates = HumanStates.Patrol;
-                        }
-                        else if (CompareTag("HiddenHuman"))
-                        {
-                            humanStates = HumanStates.Hidden;
-                        }
-                    }
-                }
-                else
-                {
-                    isDespawned = true;
-                }*/
-                spawnSystem.Respawn(this);
+            spawnSystem.Respawn(this);
             break;
             }
     }
@@ -244,6 +217,23 @@ public class HumanAI : MonoBehaviour
         seManager = se_manager;
         playerController = player_controller;
         spawnSystem = spawn_system;
+    }
+
+    public void ResetState()
+    {
+        isInvincible = false;
+        isFleeing = false;
+        isPatrolling = false;
+
+        if (CompareTag("Human"))
+        {
+            humanStates = HumanStates.Patrol;
+            SetRandomDestination();
+        }
+        else if (CompareTag("HiddenHuman"))
+        {
+            humanStates = HumanStates.Hidden;
+        }
     }
 }
 
