@@ -10,9 +10,9 @@ public class ScoreManager : MonoBehaviour
         return score;
     }
 
-    public void addScore(int addScore)
+    public void AddScore(int add_score)
     {
-        score += addScore;
+        score += add_score;
     }
 
     public void ResetScore()

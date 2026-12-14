@@ -26,13 +26,11 @@ public class PlayerController : MonoBehaviour
     GameObject targetHuman = null;
 
     GameManager gameManager;
+    [SerializeField]ScoreManager scoreManager;
 
     bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
 
     bool isInvincible = false;
-
-    bool isCoolingDown = false; // クールタイム中かどうかのフラグ
-
 
     private void Start()
     {
@@ -104,7 +102,7 @@ public class PlayerController : MonoBehaviour
 
             Vector3 beforePosition = transform.position;
 
-            transform.position += moveDir * MOVE_SPEED * Time.deltaTime;
+            transform.position += moveDir * MOVE_SPEED * Time.deltaTime;    //移動処理
 
             float actualDistance = Vector3.Distance(
                 beforePosition,
@@ -116,9 +114,6 @@ public class PlayerController : MonoBehaviour
             transform.forward = moveDir;
         }
     }
-
-
-
 
     //最も近いターゲットを探す
     void FindTarget()
@@ -222,23 +217,24 @@ public class PlayerController : MonoBehaviour
                 case "Human":
                     Debug.Log("人間を驚かせた");
                     addScore = 100;
-                    gameManager.GetCurrentScore(addScore);
                     break;
 
                 case "HiddenHuman":
                     Debug.Log("隠れている人間を驚かせた");
                     addScore = 200;
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
-                    gameManager.GetCurrentScore(addScore);
                     break;
 
                 case "Trap":
                     Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
-                    gameManager.GetCurrentScore(addScore);
+                    break;
+                default:
+                    Debug.Log("何も起こらなかった");
+                    addScore = 0;
                     break;
             }
-
+            scoreManager.AddScore(addScore);
             targetHuman = currentTarget;
         }
     }
