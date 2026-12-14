@@ -1,5 +1,4 @@
 using UnityEngine;
-using static Unity.VisualScripting.Member;
 
 public class SEManager : MonoBehaviour
 {
@@ -27,10 +26,10 @@ public class SEManager : MonoBehaviour
         audioSource.PlayOneShot(detected[Random.Range(0,detected.Length)]);
     }
 
-    public void PlayParentApproach()
+    /*public void PlayParentApproach()
     {
         audioSource.PlayOneShot(parentApproach);
-    }
+    }*/
 
     public void PlayWalkHuman(AudioSource _source)
     {

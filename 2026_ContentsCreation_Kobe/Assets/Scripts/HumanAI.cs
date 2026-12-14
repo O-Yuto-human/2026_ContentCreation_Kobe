@@ -4,24 +4,129 @@ using System.Collections;
 
 public class HumanAI : MonoBehaviour
 {
+    enum HumanStates
+    {
+        Hidden,
+        Patrol,
+        Flee,
+        Escaped
+    }
+
+    HumanStates humanStates;
+
     int num = 0;
     int exitNum = 0;
     float escapeSpeed = 6.0f;
     float normalSpeed = 1.0f;
+    float respawnTime;
     bool isInvincible = false;
+
+    bool isDespawned;
+    bool isFleeing;
+    bool isPatrolling;
 
     [SerializeField] Transform[] destinations; // 目的地
     [SerializeField] Transform[] exitPoints;
-    [SerializeField] NavMeshAgent navMeshAgent;
+    [SerializeField] SEManager seManager = null;
+    [SerializeField] PlayerController playerController = null;
+    [SerializeField] SpawnSystem spawnSystem = null;
+
+    NavMeshAgent navMeshAgent;
+    AudioSource source;
 
     private void Start()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
+        source = GetComponent<AudioSource>();
 
         if (CompareTag("Human"))
         {
             SetRandomDestination();
+            humanStates = HumanStates.Patrol;
         }
+        else if (CompareTag("HiddenHuman"))
+        {
+            humanStates = HumanStates.Hidden;
+        }
+    }
+
+    private void Update()
+    {
+        switch (humanStates)
+        {
+        case HumanStates.Hidden:
+            seManager.PlayHiddenHuman(source);
+
+            if (gameObject == playerController.GetTargetHuman())
+            {
+                humanStates = HumanStates.Flee;
+                playerController.ResetTargetHuman();
+                ChangeInvincibleMode();
+            }
+            break;
+
+        case HumanStates.Patrol:
+            seManager.PlayWalkHuman(source);
+
+            if (!isPatrolling && HumanMoveSystem() != -1)
+            {
+                StartCoroutine(PatrolRoutine());
+                isPatrolling = true;
+            }
+            if (gameObject == playerController.GetTargetHuman())
+            {
+                humanStates = HumanStates.Flee;
+                playerController.ResetTargetHuman();
+                ChangeInvincibleMode();
+                humanStates = HumanStates.Flee;
+            }
+            break;
+
+        case HumanStates.Flee:
+            if (!isFleeing)
+            {
+                seManager.PlayHumanReaction(source);
+                StartCoroutine(FleeCoroutine()); // コルーチンを含んだ逃走処理開始
+                isFleeing = true;
+                seManager.PlayEscapeHuman(source);
+            }
+            if (IsEscaped())
+            {
+                isFleeing = false;
+                humanStates = HumanStates.Escaped;
+            }
+            break;
+
+        case HumanStates.Escaped:
+            if (isDespawned == true)
+            {
+                gameObject.SetActive(false);
+                respawnTime = spawnSystem.RespawnTimer();
+
+                if (respawnTime <= 0)
+                {
+                    spawnSystem.Respawn();
+                    ChangeInvincibleMode();
+                    gameObject.SetActive(true);
+                    isDespawned = false;
+
+                    if (CompareTag("Human"))
+                    {
+                        SetRandomDestination(); // 再度目的地設定し、コルーチンの影響を無効に
+                        humanStates = HumanStates.Patrol;
+                    }
+                    else if (CompareTag("HiddenHuman"))
+                    {
+                        humanStates = HumanStates.Hidden;
+                    }
+                }
+            }
+            else
+            {
+                isDespawned = true;
+            }
+            break;
+            }
     }
 
     public int HumanMoveSystem()
@@ -111,4 +216,25 @@ public class HumanAI : MonoBehaviour
             isInvincible = true;
         }
     }
+
+    // HumanAI.csで設定したコルーチンを受け取って、終わったかチェック
+
+    private IEnumerator PatrolRoutine()
+    {
+        yield return StartCoroutine(PatrolCoroutine());
+
+        isPatrolling = false;
+    }
+
+    public void Flee() // トラップ用
+    {
+        if (humanStates == HumanStates.Patrol || humanStates == HumanStates.Hidden)
+        {
+            humanStates = HumanStates.Flee;
+            ChangeInvincibleMode();
+        }
+        return;
+    }
+
 }
+

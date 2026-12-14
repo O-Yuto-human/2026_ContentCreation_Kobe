@@ -4,7 +4,7 @@ public class SpawnSystem : MonoBehaviour
 {
     int[] spawnNum;
     int peopleNum = 6;
-    float[] respawnTimer;
+    float respawnTimer;
     bool[] isUsed4H;
     bool[] isUsed4HH;
 
@@ -17,11 +17,10 @@ public class SpawnSystem : MonoBehaviour
     {
         isUsed4H = new bool[spawnPos4H.Length];
         isUsed4HH = new bool[spawnPos4HH.Length];
-        spawnNum = new int[peopleNum];
-        respawnTimer = new float[peopleNum];
+        spawnNum = new int[peopleNum];;
         for (int i = 0; i < peopleNum; i++)
         {
-            respawnTimer[i] = 3.0f;
+            respawnTimer = 3.0f;
         }
     }
 
@@ -39,7 +38,7 @@ public class SpawnSystem : MonoBehaviour
                 isUsed4H[spawnNum[i]] = true;
                 human[i].transform.position = spawnPos4H[spawnNum[i]].position; // ˆÊ’uXV
             }
-            else if(human[i].CompareTag("HiddenHuman"))
+            else if (human[i].CompareTag("HiddenHuman"))
             {
                 do
                 {
@@ -52,23 +51,26 @@ public class SpawnSystem : MonoBehaviour
         }
     }
 
-    public float RespawnTimer(int _num)
+    public float RespawnTimer()
     {
-        respawnTimer[_num] -= Time.deltaTime;
-        return respawnTimer[_num];
+        respawnTimer -= Time.deltaTime;
+        return respawnTimer;
     }
 
-    public void Respawn(int _num)
+    public void Respawn()
     {
-        if (human[_num].CompareTag("Human"))
+        for (int i = 0; i < human.Length; i++)
         {
-            human[_num].transform.position = respawnPos[Random.Range(0, respawnPos.Length)].position;
+            if (human[i].CompareTag("Human"))
+            {
+                human[i].transform.position = respawnPos[Random.Range(0, respawnPos.Length)].position;
+            }
+            else if (human[i].CompareTag("HiddenHuman"))
+            {
+                human[i].transform.position = spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
+            }
+            respawnTimer = 3.0f;
         }
-        else if (human[_num].CompareTag("HiddenHuman"))
-        {
-            human[_num].transform.position = spawnPos4HH[Random.Range(0,spawnPos4HH.Length)].position;
-        }
-        respawnTimer[_num] = 3.0f;
     }
 
 }

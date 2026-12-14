@@ -8,7 +8,18 @@ public class TimerManager : MonoBehaviour
     bool hasPlayedTimeElapsed = false;
     bool hasPlayedTimeWarning = false;
 
-    SEManager seManager;
+    [SerializeField] SEManager seManager;
+    TimerUI timerUI;
+
+    private void Start()
+    {
+        timerUI = GetComponent<TimerUI>();
+    }
+
+    private void Update()
+    {
+        timerUI.Timer(minutes, seconds);
+    }
 
     public (int,int) TimerCalc() // ƒ^ƒvƒ‹(2ŒÂ’l‚ð•Ô‚·)
     {

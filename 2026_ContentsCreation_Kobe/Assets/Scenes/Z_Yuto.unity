@@ -592,7 +592,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &142747486
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -721,7 +723,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 15
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -1070,7 +1072,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &252154642
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1199,7 +1203,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 15
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -1383,7 +1387,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &316446716
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1512,7 +1518,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 10
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -1600,8 +1606,8 @@ GameObject:
   - component: {fileID: 328678298}
   - component: {fileID: 328678297}
   - component: {fileID: 328678296}
-  - component: {fileID: 328678295}
   - component: {fileID: 328678301}
+  - component: {fileID: 328678302}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1609,33 +1615,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!54 &328678295
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 328678294}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 112
-  m_CollisionDetection: 0
 --- !u!114 &328678296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1649,7 +1628,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   cameraObject: {fileID: 1468969309}
-  MOVE_SPEED: 3
 --- !u!136 &328678297
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1843,6 +1821,33 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!54 &328678302
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328678294}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &363006203
 GameObject:
   m_ObjectHideFlags: 0
@@ -2331,7 +2336,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  gameManager: {fileID: 1594237804}
 --- !u!135 &479964340
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2846,7 +2850,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  gameManager: {fileID: 1594237804}
 --- !u!135 &503480209
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3208,7 +3211,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &719945965
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3337,7 +3342,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 15
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -3966,7 +3971,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &1057992219
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -4095,7 +4102,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 10
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -4952,7 +4959,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  gameManager: {fileID: 1594237804}
 --- !u!135 &1390458758
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5637,7 +5643,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1594237805}
   - component: {fileID: 1594237804}
-  - component: {fileID: 1594237803}
   - component: {fileID: 1594237806}
   - component: {fileID: 1594237807}
   m_Layer: 0
@@ -5647,18 +5652,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1594237803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594237802}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be61eb385e6440a4e8e72487af722553, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
 --- !u!114 &1594237804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5671,22 +5664,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf01a9fe12d152748b5dd2a5a97052fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  humanAI:
-  - {fileID: 252154641}
-  - {fileID: 1758764234}
-  - {fileID: 719945964}
-  - {fileID: 142747485}
-  - {fileID: 316446715}
-  - {fileID: 1057992218}
   cameraObject: {fileID: 1468969309}
   playerController: {fileID: 328678296}
   playerLookingController: {fileID: 1468969314}
-  timerUI: {fileID: 2101374301}
   scoreUI: {fileID: 1467809303}
   parentOutLook: {fileID: 1083319683}
   navMeshRoute: {fileID: 1083319678}
   lifeUI: {fileID: 197079263}
   seManager: {fileID: 485894902}
+  timerManager: {fileID: 2101374303}
 --- !u!4 &1594237805
 Transform:
   m_ObjectHideFlags: 0
@@ -5900,7 +5886,9 @@ MonoBehaviour:
   - {fileID: 1721298411}
   - {fileID: 716989004}
   - {fileID: 659899019}
-  navMeshAgent: {fileID: 0}
+  seManager: {fileID: 485894902}
+  playerController: {fileID: 328678296}
+  spawnSystem: {fileID: 1594237806}
 --- !u!195 &1758764235
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -6029,7 +6017,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 15
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -6662,6 +6650,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2101374302}
   - component: {fileID: 2101374301}
+  - component: {fileID: 2101374303}
   m_Layer: 0
   m_Name: TimerUI
   m_TagString: Untagged
@@ -6697,6 +6686,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1028750003}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2101374303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101374300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be61eb385e6440a4e8e72487af722553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  seManager: {fileID: 485894902}
 --- !u!1 &2132768635
 GameObject:
   m_ObjectHideFlags: 0
