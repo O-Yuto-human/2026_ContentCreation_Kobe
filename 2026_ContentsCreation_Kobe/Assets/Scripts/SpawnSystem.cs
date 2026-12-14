@@ -5,7 +5,6 @@ public class SpawnSystem : MonoBehaviour
     int[] spawnNum;
     int peopleNum = 6;
     int normalHumanNum = 4;
-    float respawnTimer;
     bool[] isUsed4H;
     bool[] isUsed4HH;
 
@@ -59,40 +58,29 @@ public class SpawnSystem : MonoBehaviour
         }
     }
 
-    public float RespawnTimer()
+    public void Respawn(HumanAI _human)
     {
-        respawnTimer -= Time.deltaTime;
-        return respawnTimer;
+        StartCoroutine(RespawnCoroutine(_human));
     }
 
-    public void Respawn()
+    private IEnumerator RespawnCoroutine(HumanAI _human)
     {
-        for (int i = 0; i < peopleNum; i++)
-        {
-            if (CompareTag("Human"))
-            {
-                transform.position = respawnPos[Random.Range(0, respawnPos.Length)].position;
-            }
-            else if (CompareTag("HiddenHuman"))
-            {
-                transform.position = spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
-            }
-            respawnTimer = 3.0f;
-        }
-    }
-
-    public void Respawn(HumanAI human)
-    {
-        StartCoroutine(RespawnCoroutine(human));
-    }
-
-    private IEnumerator RespawnCoroutine(HumanAI human)
-    {
-        human.gameObject.SetActive(false);
+        _human.gameObject.SetActive(false);
 
         yield return new WaitForSeconds(3.0f);
 
-        human.gameObject.SetActive(true);
-    }
+        if (_human.CompareTag("Human"))
+        {
+            _human.transform.position =
+                respawnPos[Random.Range(0, respawnPos.Length)].position;
+        }
+        else if (_human.CompareTag("HiddenHuman"))
+        {
+            _human.transform.position =
+                spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
+        }
 
+        _human.gameObject.SetActive(true);
+        _human.ResetState();
+    }
 }
