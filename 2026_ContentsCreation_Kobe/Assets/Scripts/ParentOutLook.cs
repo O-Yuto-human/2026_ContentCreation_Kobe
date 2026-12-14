@@ -31,12 +31,14 @@ public class ParentOutLook : MonoBehaviour
     private bool isStopping = false;    // 現在停止中か
     private float timer = 0.0f;
 
+    bool IsFound = false;
+
     //private float originSpeed;//元のスピード
 
-    private int playerLife = 3;//プレイヤーの残りライフ
 
 
-    public event Action<int> OnPlayerFound;//「プレイヤーを見つけた」ことを他のスクリプトへ通知するイベントのようなもの
+
+    public event Action OnPlayerFound;//「プレイヤーを見つけた」ことを他のスクリプトへ通知するイベントのようなもの
 
     
 
@@ -120,10 +122,10 @@ public class ParentOutLook : MonoBehaviour
                 // 親お化け停止
                 navMeshRoute.StopMove();
                 isStopping = true;
-                
 
-                playerLife--;
-                OnPlayerFound?.Invoke(playerLife);
+
+                
+                OnPlayerFound?.Invoke();
 
             }
         }
