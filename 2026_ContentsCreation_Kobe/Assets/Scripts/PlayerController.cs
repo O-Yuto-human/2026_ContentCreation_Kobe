@@ -113,12 +113,6 @@ public class PlayerController : MonoBehaviour
 
             float actualSpeed = actualDistance / Time.deltaTime;
 
-            Debug.Log(
-                $"Input: {moveVec.magnitude:F3} | " +
-                $"Speed: {actualSpeed:F3} | " +
-                $"FPS: {1f / Time.deltaTime:F1}"
-            );
-
             transform.forward = moveDir;
         }
     }
