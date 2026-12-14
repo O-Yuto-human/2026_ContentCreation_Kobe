@@ -76,6 +76,7 @@ public class PlayerController : MonoBehaviour
     }
 
 
+
     void Move()
     {
         Vector2 stick = Vector2.zero;
@@ -85,16 +86,10 @@ public class PlayerController : MonoBehaviour
             stick = Gamepad.current.leftStick.ReadValue();
         }
 
-        float inputX = stick.x;
-        float inputZ = stick.y;
+        Vector3 moveVec = new Vector3(stick.x, 0f, stick.y);
 
-        Vector3 moveVec = new Vector3(inputX, 0f, inputZ);
-
-        // 斜め移動の正規化
-        if (moveVec.magnitude > 1f)
-        {
-            moveVec.Normalize();
-        }
+        // 入力の大きさを制限
+        moveVec = Vector3.ClampMagnitude(moveVec, 1f);
 
         if (moveVec.sqrMagnitude > 0.01f)
         {
@@ -104,35 +99,24 @@ public class PlayerController : MonoBehaviour
                 return;
             }
 
-            // カメラの前方向（Y軸を除外）
-            Vector3 cameraForward = Vector3.Scale(
-                cameraObject.transform.forward,
-                new Vector3(1f, 0f, 1f)
-            ).normalized;
-
-            // カメラの右方向（Y軸を除外）
-            Vector3 cameraRight = Vector3.Scale(
-                cameraObject.transform.right,
-                new Vector3(1f, 0f, 1f)
-            ).normalized;
-
-            // 移動方向を計算
-            Vector3 moveDir =
-                cameraForward * moveVec.z +
-                cameraRight * moveVec.x;
-
-            moveDir.Normalize();
-
-            // ワールド座標で移動
-            transform.Translate(
-                moveDir * MOVE_SPEED * Time.deltaTime,
-                Space.World
+            // カメラのY軸回転のみ取得
+            Quaternion cameraRotation = Quaternion.Euler(
+                0f,
+                cameraObject.transform.eulerAngles.y,
+                0f
             );
 
-            // プレイヤーの正面を移動方向に向ける
+            // カメラ基準の移動方向
+            Vector3 moveDir = cameraRotation * moveVec;
+
+            // 移動
+            transform.position += moveDir * MOVE_SPEED * Time.deltaTime;
+
+            // プレイヤーの向きを変更
             transform.forward = moveDir;
         }
     }
+
 
 
     //最も近いターゲットを探す
