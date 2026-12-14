@@ -22,6 +22,11 @@ public class NavMeshRoute : MonoBehaviour
         agent.SetDestination(checkPoints[currentPoint].position);
     }
 
+    private void Update()
+    {
+        ParentMove();   
+    }
+
     public void ParentMove()
     {
         if (!agent.pathPending &&

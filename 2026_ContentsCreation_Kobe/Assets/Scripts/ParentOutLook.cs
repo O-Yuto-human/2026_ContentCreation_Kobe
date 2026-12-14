@@ -54,7 +54,12 @@ public class ParentOutLook : MonoBehaviour
 
     }
 
-    
+     void Update()
+    {
+        CheckSight();
+    }
+
+
 
     public void CheckSight()
     {
