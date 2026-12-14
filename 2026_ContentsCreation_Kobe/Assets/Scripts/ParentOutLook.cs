@@ -23,7 +23,7 @@ public class ParentOutLook : MonoBehaviour
     private const float SIGHT_ANGLE = 100f;//e‚¨‰»‚¯‚Ì‹–ìŠp”»’è‚ğŠ“¾‚·‚é‚½‚ß
 
     
-    private const float SIGHT_DISTANCE = 15.0f;//e‚¨‰»‚¯‚Ì‹–ì‹——£”»’è‚ğŠ“¾‚·‚é‚½‚ß
+    private const float SIGHT_DISTANCE = 12.0f;//e‚¨‰»‚¯‚Ì‹–ì‹——£”»’è‚ğŠ“¾‚·‚é‚½‚ß
 
 
     private float freezeTime = 1.0f;//‰‰ñ~‚Ü‚éŠÔ
