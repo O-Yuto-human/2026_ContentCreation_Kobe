@@ -488,6 +488,7 @@ GameObject:
   - component: {fileID: 1944455059}
   - component: {fileID: 1944455058}
   - component: {fileID: 1944455057}
+  - component: {fileID: 1944455061}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -583,12 +584,27 @@ Transform:
   m_GameObject: {fileID: 1944455056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 7, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1944455061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944455056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6fa1f1ab23b21d4f9240a032a9c99b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleManager
+  startButtonPrefab: {fileID: 3620560131282378245, guid: 23f9b3812d52b9b458480b3fee553adc, type: 3}
+  exitButtonPrefab: {fileID: 6908606396609651062, guid: f2f3fc7dee2dd634f923fd4efc01fe2f, type: 3}
+  helpButtonPrefab: {fileID: 4664979452673775157, guid: bdedfbe72ae3d524eb3f25580def1dbc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
