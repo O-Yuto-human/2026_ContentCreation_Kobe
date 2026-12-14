@@ -7,7 +7,7 @@ public class TrapManager : MonoBehaviour
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
     const float EFFECTIVE_RANGE = 5.0f;     //効果範囲
 
-    [SerializeField] HumanAI humanAI;
+
 
     private int addScore = 50;
 
@@ -58,12 +58,16 @@ public class TrapManager : MonoBehaviour
         foreach (GameObject target in affectedHumans)
         {
             HumanReaction humanReaction = target.GetComponent<HumanReaction>();
+            
             if (humanReaction != null)
             {
                 humanReaction.GetTag(target.tag);
             }
 
-            humanAI.Flee(target);
+            HumanAI humanAI = target.GetComponent<HumanAI>();
+            if (humanAI != null) {
+                humanAI.Flee();
+            }
         }
 
         // クールタイムを開始
