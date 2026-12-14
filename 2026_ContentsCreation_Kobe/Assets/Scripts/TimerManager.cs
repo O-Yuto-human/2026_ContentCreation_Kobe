@@ -11,12 +11,12 @@ public class TimerManager : MonoBehaviour
     [SerializeField] SEManager seManager;
     TimerUI timerUI;
 
-    private void Start()
+    void Start()
     {
         timerUI = GetComponent<TimerUI>();
     }
 
-    private void Update()
+    void Update()
     {
         timerUI.Timer(minutes, seconds);
     }
