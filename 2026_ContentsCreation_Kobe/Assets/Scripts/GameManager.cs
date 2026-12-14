@@ -1,63 +1,41 @@
-using System;
-using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
     int minutes = 0;
     int seconds = 0;
-    int life = 3;
-    int totalScore = 0;
-    int num = 0;
-    bool isSpawned; // テスト用
-    bool[] isInvincible = { false };
+    int lifeCount = 3;
 
     [SerializeField] GameObject cameraObject = null;
     [SerializeField] PlayerController playerController = null;
     [SerializeField] PlayerLookingController playerLookingController = null;
-    [SerializeField] ScoreUI scoreUI = null;
     [SerializeField] ParentOutLook parentOutLook = null;
-    [SerializeField] NavMeshRoute navMeshRoute = null;
     [SerializeField] LifeUI lifeUI = null;
     [SerializeField] SEManager seManager = null;
     [SerializeField] TimerManager timerManager = null;
 
-    SpawnSystem spawnSystem;
     SceneController sceneController;
 
-
-    private void Start()
+    void Start()
     {
-        spawnSystem = GetComponent<SpawnSystem>();
-        parentOutLook.OnPlayerFound += OnPlayerFound; // 関数そのものの登録
-        lifeUI.Life(life);
-        scoreUI.UpdateCount(totalScore);
+        sceneController = GetComponent<SceneController>();
+
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
             QuitGame();
         }
-        /*if (Gamepad.current == null)
+        if (Gamepad.current == null)
         {
             Debug.Log("コントローラーが接続されていません");
             QuitGame();
-        }*/
-
+        }
     }
 
-
-    private void Update()
+    void Update()
     {
         playerLookingController.PlayerLooking();
-        navMeshRoute.ParentMove();
-        parentOutLook.CheckSight();
-
-        if (isSpawned == false)
-        {
-            spawnSystem.FirstSpawn();
-            isSpawned = true;
-        }
-
 
         (minutes, seconds) = timerManager.TimerCalc(); // タプルで二個値が返ってきた
 
@@ -67,8 +45,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-
-    private void QuitGame()
+    void QuitGame()
     {
         // アプリを終了
         Application.Quit();
@@ -79,36 +56,29 @@ public class GameManager : MonoBehaviour
         #endif
     }
 
-    // プレイヤーが見つかった時に呼び出す関数
-    private void OnPlayerFound(int life_count)
+    void OnEnable()
     {
-        if (life_count == 2 || life_count == 1)
+        parentOutLook.OnPlayerFound += OnPlayerFound;
+    }
+
+    void OnDisable()
+    {
+        parentOutLook.OnPlayerFound -= OnPlayerFound;
+    }
+
+    // プレイヤーが見つかった時に呼び出す関数(複数参照するので、GameManager管理)
+    void OnPlayerFound()
+    {
+        lifeCount--;
+        if (lifeCount == 2 || lifeCount == 1)
         {
-            playerController.WasFound(life_count);
+            playerController.WasFound(lifeCount);
         }
-        if (life_count == 0)
+        if (lifeCount == 0)
         {
             sceneController.ChangeScene();
         }
         seManager.PlayDetected();
-        life--;
-        lifeUI.Life(life);
+        lifeUI.Life(lifeCount);
     }
-
-    public void GetCurrentScore(int add_score)
-    {
-        totalScore += add_score;
-        scoreUI.UpdateCount(totalScore);
-    }
-
-    public bool IsInvincible()
-    {
-        return isInvincible[num];
-    }
-
-    public int InvincibleNum()
-    {
-        return num;
-    }
-
 }
