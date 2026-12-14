@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
 
     float p2eDistance = 0.0f;            //プレイヤーと敵の距離
 
-    [SerializeField] private float MOVE_SPEED = 7.0f;   //移動速度
+    private float MOVE_SPEED = 7.0f;   //移動速度
 
 
     Vector3 enemyPos = Vector3.zero;    //敵の座標
@@ -77,6 +77,7 @@ public class PlayerController : MonoBehaviour
 
 
 
+
     void Move()
     {
         Vector2 stick = Vector2.zero;
@@ -87,35 +88,41 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 moveVec = new Vector3(stick.x, 0f, stick.y);
-
-        // 入力の大きさを制限
         moveVec = Vector3.ClampMagnitude(moveVec, 1f);
 
         if (moveVec.sqrMagnitude > 0.01f)
         {
-            if (cameraObject == null)
-            {
-                Debug.Log("カメラオブジェクトが見つかりませんでした");
-                return;
-            }
+            if (cameraObject == null) return;
 
-            // カメラのY軸回転のみ取得
             Quaternion cameraRotation = Quaternion.Euler(
                 0f,
                 cameraObject.transform.eulerAngles.y,
                 0f
             );
 
-            // カメラ基準の移動方向
             Vector3 moveDir = cameraRotation * moveVec;
 
-            // 移動
+            Vector3 beforePosition = transform.position;
+
             transform.position += moveDir * MOVE_SPEED * Time.deltaTime;
 
-            // プレイヤーの向きを変更
+            float actualDistance = Vector3.Distance(
+                beforePosition,
+                transform.position
+            );
+
+            float actualSpeed = actualDistance / Time.deltaTime;
+
+            Debug.Log(
+                $"Input: {moveVec.magnitude:F3} | " +
+                $"Speed: {actualSpeed:F3} | " +
+                $"FPS: {1f / Time.deltaTime:F1}"
+            );
+
             transform.forward = moveDir;
         }
     }
+
 
 
 
