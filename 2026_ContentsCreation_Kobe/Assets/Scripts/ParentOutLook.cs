@@ -20,10 +20,10 @@ public class ParentOutLook : MonoBehaviour
     [SerializeField] private Transform player;//プレイヤーの位置情報を所得するため
 
     
-    private const float SIGHT_ANGLE = 60f;//親お化けの視野角判定を所得するため
+    private const float SIGHT_ANGLE = 120f;//親お化けの視野角判定を所得するため
 
     
-    private const float SIGHT_DISTANCE = 6.5f;//親お化けの視野距離判定を所得するため
+    private const float SIGHT_DISTANCE = 17.0f;//親お化けの視野距離判定を所得するため
 
 
     private float freezeTime = 1.0f;//初回止まる時間
