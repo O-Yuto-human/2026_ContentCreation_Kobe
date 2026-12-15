@@ -26,11 +26,6 @@ public class SEManager : MonoBehaviour
         audioSource.PlayOneShot(detected[Random.Range(0,detected.Length)]);
     }
 
-    /*public void PlayParentApproach()
-    {
-        audioSource.PlayOneShot(parentApproach);
-    }*/
-
     public void PlayWalkHuman(AudioSource _source)
     {
         // 毎フレーム呼びだすので、ちゃんとループするように 
