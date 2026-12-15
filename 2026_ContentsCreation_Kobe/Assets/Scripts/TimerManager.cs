@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class TimerManager : MonoBehaviour
@@ -7,6 +8,8 @@ public class TimerManager : MonoBehaviour
     float timer = 300.0f;
     bool hasPlayedTimeElapsed = false;
     bool hasPlayedTimeWarning = false;
+
+    public event Action OnTimeUp;
 
     [SerializeField] SEManager seManager;
     TimerUI timerUI;
@@ -18,18 +21,20 @@ public class TimerManager : MonoBehaviour
 
     void Update()
     {
+        TimerCalc();
         timerUI.Timer(minutes, seconds);
     }
 
-    public (int,int) TimerCalc() // タプル(2個値を返す)
+    void TimerCalc() // タプル(2個値を返す)
     {
         if (timer > 0)
         {
             timer -= Time.deltaTime;
         }
-        else
+        else if (timer <= 0)
         {
             timer = 0;
+            OnTimeUp?.Invoke(); // null条件演算子 左辺がif(!null)→右辺実行
         }
 
         if (timer <= 150 && !hasPlayedTimeElapsed)
@@ -46,7 +51,5 @@ public class TimerManager : MonoBehaviour
 
         minutes = Mathf.FloorToInt(timer / 60);
         seconds = Mathf.FloorToInt(timer % 60);
-
-        return (minutes,seconds);
     }
 }
