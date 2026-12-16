@@ -6,6 +6,7 @@ public class ScoreUI : MonoBehaviour
     [SerializeField]
     private TMP_Text scoreUI;
 
+    [SerializeField]
     ScoreManager scoreManager;
     int score = 0;
 
