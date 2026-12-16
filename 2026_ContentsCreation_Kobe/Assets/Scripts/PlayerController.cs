@@ -55,8 +55,10 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        
-        PlayerMovement();
+        if (isFreeze == false)
+        {
+            PlayerMovement();
+        }
     }
     private void FixedUpdate()
     {
