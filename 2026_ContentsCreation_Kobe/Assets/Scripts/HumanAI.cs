@@ -50,19 +50,13 @@ public class HumanAI : MonoBehaviour
         }
     }
 
-    private void Update()
+    void Update()
     {
         switch (humanStates)
         {
         case HumanStates.Hidden:
             seManager.PlayHiddenHuman(source);
-
-            if (gameObject == playerController.GetTargetHuman())
-            {
-                humanStates = HumanStates.Flee;
-                playerController.ResetTargetHuman();
-                ChangeInvincibleMode();
-            }
+            ToFlee();
             break;
 
         case HumanStates.Patrol:
@@ -73,13 +67,7 @@ public class HumanAI : MonoBehaviour
                 StartCoroutine(PatrolRoutine());
                 isPatrolling = true;
             }
-            if (gameObject == playerController.GetTargetHuman())
-            {
-                humanStates = HumanStates.Flee;
-                playerController.ResetTargetHuman();
-                ChangeInvincibleMode();
-                humanStates = HumanStates.Flee;
-            }
+            ToFlee();
             break;
 
         case HumanStates.Flee:
@@ -98,33 +86,7 @@ public class HumanAI : MonoBehaviour
             break;
 
         case HumanStates.Escaped:
-            if (isDespawned == true)
-            {
-                gameObject.SetActive(false);
-                respawnTime = spawnSystem.RespawnTimer();
-
-                if (respawnTime <= 0)
-                {
-                    spawnSystem.Respawn();
-                    ChangeInvincibleMode();
-                    gameObject.SetActive(true);
-                    isDespawned = false;
-
-                    if (CompareTag("Human"))
-                    {
-                        SetRandomDestination(); // 再度目的地設定し、コルーチンの影響を無効に
-                        humanStates = HumanStates.Patrol;
-                    }
-                    else if (CompareTag("HiddenHuman"))
-                    {
-                        humanStates = HumanStates.Hidden;
-                    }
-                }
-            }
-            else
-            {
-                isDespawned = true;
-            }
+            spawnSystem.Respawn(this);
             break;
             }
     }
@@ -236,5 +198,42 @@ public class HumanAI : MonoBehaviour
         return;
     }
 
+    void ToFlee()
+    {
+        if (gameObject == playerController.GetTargetHuman())
+        {
+            playerController.ResetTargetHuman();
+            ChangeInvincibleMode();
+            humanStates = HumanStates.Flee;
+        }
+    }
+
+    // 生み出したオブジェクトに変数を渡す
+    public void Initialize(Transform[] _destinations, Transform[] exit_points, SEManager se_manager, 
+        PlayerController player_controller, SpawnSystem spawn_system)
+    {
+        destinations = _destinations;
+        exitPoints = exit_points;
+        seManager = se_manager;
+        playerController = player_controller;
+        spawnSystem = spawn_system;
+    }
+
+    public void ResetState()
+    {
+        isInvincible = false;
+        isFleeing = false;
+        isPatrolling = false;
+
+        if (CompareTag("Human"))
+        {
+            humanStates = HumanStates.Patrol;
+            SetRandomDestination();
+        }
+        else if (CompareTag("HiddenHuman"))
+        {
+            humanStates = HumanStates.Hidden;
+        }
+    }
 }
 

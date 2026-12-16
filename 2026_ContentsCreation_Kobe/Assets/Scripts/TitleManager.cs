@@ -62,7 +62,7 @@ public class TitleManager : MonoBehaviour
 
         if (Gamepad.current.bButton.wasPressedThisFrame)
         {
-            Sele
+            SelectButton();
         }
     }
 
@@ -96,6 +96,7 @@ public class TitleManager : MonoBehaviour
         {
             case ButtonType.START:
                 Debug.Log("ÉQÅ[ÉÄäJén");
+                SceneManager.LoadScene("PlayScene");
                 break;
 
             case ButtonType.EXIT:

@@ -1,34 +1,39 @@
 using UnityEngine;
-
+using System.Collections;
 public class SpawnSystem : MonoBehaviour
 {
     int[] spawnNum;
     int peopleNum = 6;
-    float respawnTimer;
+    int normalHumanNum = 4;
     bool[] isUsed4H;
     bool[] isUsed4HH;
 
     [SerializeField] Transform[] spawnPos4H;
     [SerializeField] Transform[] spawnPos4HH;
     [SerializeField] Transform[] respawnPos;
-    [SerializeField] GameObject[] human;
+    [SerializeField] GameObject humanPrefab;
+    [SerializeField] GameObject hiddenHumanPrefab;
 
-    private void Start()
+    [SerializeField] Transform[] destinations;
+    [SerializeField] Transform[] exitPoints;
+    [SerializeField] SEManager seManager;
+    [SerializeField] PlayerController playerController;
+
+    void Start()
     {
         isUsed4H = new bool[spawnPos4H.Length];
         isUsed4HH = new bool[spawnPos4HH.Length];
-        spawnNum = new int[peopleNum];;
-        for (int i = 0; i < peopleNum; i++)
-        {
-            respawnTimer = 3.0f;
-        }
+        spawnNum = new int[peopleNum];
+        FirstSpawn();
     }
 
     public void FirstSpawn()
     {
         for (int i = 0; i < spawnNum.Length; i++)
         {
-            if (human[i].CompareTag("Human"))
+            GameObject obj;
+
+            if (i < normalHumanNum)
             {
                 do
                 {
@@ -36,9 +41,9 @@ public class SpawnSystem : MonoBehaviour
                 }
                 while (isUsed4H[spawnNum[i]] == true); // falseのところに値が入れれるまで繰り返す
                 isUsed4H[spawnNum[i]] = true;
-                human[i].transform.position = spawnPos4H[spawnNum[i]].position; // 位置更新
+                obj = Instantiate(humanPrefab, spawnPos4H[spawnNum[i]].position, Quaternion.identity);
             }
-            else if (human[i].CompareTag("HiddenHuman"))
+            else
             {
                 do
                 {
@@ -46,31 +51,36 @@ public class SpawnSystem : MonoBehaviour
                 }
                 while (isUsed4HH[spawnNum[i]] == true);
                 isUsed4HH[spawnNum[i]] = true;
-                human[i].transform.position = spawnPos4HH[spawnNum[i]].position;
+                obj = Instantiate(hiddenHumanPrefab, spawnPos4HH[spawnNum[i]].position, Quaternion.identity);
             }
+            HumanAI humanAI = obj.GetComponent<HumanAI>();
+            humanAI.Initialize(destinations, exitPoints, seManager, playerController, this);
         }
     }
 
-    public float RespawnTimer()
+    public void Respawn(HumanAI _human)
     {
-        respawnTimer -= Time.deltaTime;
-        return respawnTimer;
+        StartCoroutine(RespawnCoroutine(_human));
     }
 
-    public void Respawn()
+    private IEnumerator RespawnCoroutine(HumanAI _human)
     {
-        for (int i = 0; i < human.Length; i++)
+        _human.gameObject.SetActive(false);
+
+        yield return new WaitForSeconds(3.0f);
+
+        if (_human.CompareTag("Human"))
         {
-            if (human[i].CompareTag("Human"))
-            {
-                human[i].transform.position = respawnPos[Random.Range(0, respawnPos.Length)].position;
-            }
-            else if (human[i].CompareTag("HiddenHuman"))
-            {
-                human[i].transform.position = spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
-            }
-            respawnTimer = 3.0f;
+            _human.transform.position =
+                respawnPos[Random.Range(0, respawnPos.Length)].position;
         }
-    }
+        else if (_human.CompareTag("HiddenHuman"))
+        {
+            _human.transform.position =
+                spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
+        }
 
+        _human.gameObject.SetActive(true);
+        _human.ResetState();
+    }
 }
