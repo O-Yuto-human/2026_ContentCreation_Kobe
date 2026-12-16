@@ -1,10 +1,9 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    int minutes = 0;
-    int seconds = 0;
     int lifeCount = 3;
 
     [SerializeField] GameObject cameraObject = null;
@@ -36,13 +35,6 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         playerLookingController.PlayerLooking();
-
-        (minutes, seconds) = timerManager.TimerCalc(); // タプルで二個値が返ってきた
-
-        if (minutes <= 0 && seconds <= 0)
-        {
-            sceneController.ChangeScene();
-        }
     }
 
     void QuitGame()
@@ -56,29 +48,38 @@ public class GameManager : MonoBehaviour
         #endif
     }
 
+    // イベントへの関数登録
     void OnEnable()
     {
         parentOutLook.OnPlayerFound += OnPlayerFound;
+        timerManager.OnTimeUp += OnTimeUp;
     }
 
+    // 登録削除
     void OnDisable()
     {
         parentOutLook.OnPlayerFound -= OnPlayerFound;
+        timerManager.OnTimeUp -= OnTimeUp;
     }
 
     // プレイヤーが見つかった時に呼び出す関数(複数参照するので、GameManager管理)
     void OnPlayerFound()
     {
         lifeCount--;
-        if (lifeCount == 2 || lifeCount == 1)
+        if (lifeCount > 0)
         {
             playerController.WasFound(lifeCount);
         }
-        if (lifeCount == 0)
+        else
         {
             sceneController.ChangeScene();
         }
         seManager.PlayDetected();
         lifeUI.Life(lifeCount);
+    }
+
+    void OnTimeUp()
+    {
+        sceneController.ChangeScene();
     }
 }
