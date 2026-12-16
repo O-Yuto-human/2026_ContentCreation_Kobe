@@ -18,12 +18,11 @@ public class HumanAI : MonoBehaviour
     int exitNum = 0;
     float escapeSpeed = 6.0f;
     float normalSpeed = 1.0f;
-    float respawnTime;
     bool isInvincible = false;
 
-    bool isDespawned;
+    bool canStartFleeCoroutine = true;
+    bool canStartPatrolCoroutine = true;
     bool isFleeing;
-    bool isPatrolling;
 
     [SerializeField] Transform[] destinations; // 目的地
     [SerializeField] Transform[] exitPoints;
@@ -31,6 +30,7 @@ public class HumanAI : MonoBehaviour
     [SerializeField] PlayerController playerController = null;
     [SerializeField] SpawnSystem spawnSystem = null;
 
+    Coroutine patrolCoroutine;
     NavMeshAgent navMeshAgent;
     AudioSource source;
 
@@ -62,26 +62,27 @@ public class HumanAI : MonoBehaviour
         case HumanStates.Patrol:
             seManager.PlayWalkHuman(source);
 
-            if (!isPatrolling && HumanMoveSystem() != -1)
+            if (HumanMoveSystem() != -1 && canStartPatrolCoroutine)
             {
-                StartCoroutine(PatrolRoutine());
-                isPatrolling = true;
+                patrolCoroutine = StartCoroutine(PatrolCoroutine());
             }
             ToFlee();
             break;
 
         case HumanStates.Flee:
-            if (!isFleeing)
+            if (isFleeing)
             {
+                if (IsEscaped())
+                {
+                    humanStates = HumanStates.Escaped;
+                }
+            }
+            if (canStartFleeCoroutine)
+            {
+                canStartFleeCoroutine = false;
                 seManager.PlayHumanReaction(source);
                 StartCoroutine(FleeCoroutine()); // コルーチンを含んだ逃走処理開始
-                isFleeing = true;
                 seManager.PlayEscapeHuman(source);
-            }
-            if (IsEscaped())
-            {
-                isFleeing = false;
-                humanStates = HumanStates.Escaped;
             }
             break;
 
@@ -122,13 +123,16 @@ public class HumanAI : MonoBehaviour
     public IEnumerator PatrolCoroutine()
     {
         navMeshAgent.isStopped = true;
+        canStartPatrolCoroutine = false;
 
         yield return new WaitForSeconds(5.0f);
 
         navMeshAgent.isStopped = false;
 
-        // num = Random.Range(0, destinations.Length);
+        canStartPatrolCoroutine = true;
         SetRandomDestination();
+        patrolCoroutine = null;
+
     }
 
     // 逃げにつなげる処理
@@ -139,9 +143,11 @@ public class HumanAI : MonoBehaviour
 
         yield return new WaitForSeconds(1.0f); // yield 処理を一時中断、呼び出し元に制御を返す
 
+        isFleeing = true;
         navMeshAgent.isStopped = false;
         navMeshAgent.speed = escapeSpeed;
 
+        
         exitNum = Random.Range(0, exitPoints.Length);
         navMeshAgent.SetDestination(exitPoints[exitNum].position);
     }
@@ -179,23 +185,19 @@ public class HumanAI : MonoBehaviour
         }
     }
 
-    // HumanAI.csで設定したコルーチンを受け取って、終わったかチェック
-
-    private IEnumerator PatrolRoutine()
-    {
-        yield return StartCoroutine(PatrolCoroutine());
-
-        isPatrolling = false;
-    }
-
     public void Flee() // トラップ用
     {
         if (humanStates == HumanStates.Patrol || humanStates == HumanStates.Hidden)
         {
-            humanStates = HumanStates.Flee;
+            if (patrolCoroutine != null)
+            {
+                StopCoroutine(patrolCoroutine);
+                patrolCoroutine = null;
+            }
+
             ChangeInvincibleMode();
+            humanStates = HumanStates.Flee;
         }
-        return;
     }
 
     void ToFlee()
@@ -203,8 +205,7 @@ public class HumanAI : MonoBehaviour
         if (gameObject == playerController.GetTargetHuman())
         {
             playerController.ResetTargetHuman();
-            ChangeInvincibleMode();
-            humanStates = HumanStates.Flee;
+            Flee();
         }
     }
 
@@ -222,8 +223,9 @@ public class HumanAI : MonoBehaviour
     public void ResetState()
     {
         isInvincible = false;
+        canStartFleeCoroutine = true;
+        canStartPatrolCoroutine = true;
         isFleeing = false;
-        isPatrolling = false;
 
         if (CompareTag("Human"))
         {
