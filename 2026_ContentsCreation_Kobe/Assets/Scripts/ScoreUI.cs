@@ -8,14 +8,13 @@ public class ScoreUI : MonoBehaviour
 
     [SerializeField]
     ScoreManager scoreManager;
-    int score = 0;
+  
 
     
     void Update()
     {
-        score += scoreManager.GetScore();
-
-        scoreUI.text = "Score:" + score;
+         
+        scoreUI.text = "Score:" + scoreManager.GetScore();
 
     }  
     
