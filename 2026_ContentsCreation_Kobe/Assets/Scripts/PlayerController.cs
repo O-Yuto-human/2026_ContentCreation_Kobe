@@ -52,16 +52,21 @@ public class PlayerController : MonoBehaviour
         }*/
 
     }
+
     private void Update()
     {
-        PlayerMovement();        
+        
+        PlayerMovement();
+    }
+    private void FixedUpdate()
+    {
+        Move();
     }
 
     public void PlayerMovement() //GameManagerÇ©ÇÁåƒÇ—èoÇµ
     {
         if (isFreeze == false)
         {
-            Move();
             FindTarget();
 
             if(currentTarget != null)
