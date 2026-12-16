@@ -32,11 +32,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        playerLookingController.PlayerLooking();
-    }
-
     void QuitGame()
     {
         // ƒAƒvƒŠ‚ğI—¹

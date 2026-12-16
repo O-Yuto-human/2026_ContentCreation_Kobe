@@ -879,6 +879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   cameraObject: {fileID: 1468969309}
+  scoreManager: {fileID: 1594237808}
 --- !u!136 &328678297
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3973,6 +3974,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreUI
   scoreUI: {fileID: 363759077}
+  scoreManager: {fileID: 1594237808}
 --- !u!1 &1468969309
 GameObject:
   m_ObjectHideFlags: 0
@@ -4460,6 +4462,7 @@ GameObject:
   - component: {fileID: 1594237805}
   - component: {fileID: 1594237804}
   - component: {fileID: 1594237807}
+  - component: {fileID: 1594237808}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4482,9 +4485,7 @@ MonoBehaviour:
   cameraObject: {fileID: 1468969309}
   playerController: {fileID: 328678296}
   playerLookingController: {fileID: 1468969314}
-  scoreUI: {fileID: 1467809303}
   parentOutLook: {fileID: 1083319683}
-  navMeshRoute: {fileID: 1083319678}
   lifeUI: {fileID: 197079263}
   seManager: {fileID: 485894902}
   timerManager: {fileID: 2101374303}
@@ -4515,6 +4516,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7e886528d4432d4ab5f8f51e10e6514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
+--- !u!114 &1594237808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1594237802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680d9f0f036f8324f989f5398d5a6402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
 --- !u!1 &1634416583
 GameObject:
   m_ObjectHideFlags: 0
