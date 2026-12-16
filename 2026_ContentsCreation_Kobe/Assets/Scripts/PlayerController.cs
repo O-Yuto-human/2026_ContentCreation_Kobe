@@ -25,6 +25,8 @@ public class PlayerController : MonoBehaviour
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;
 
+    private Rigidbody rb;
+
     GameManager gameManager;
     [SerializeField]ScoreManager scoreManager;
 
@@ -32,8 +34,11 @@ public class PlayerController : MonoBehaviour
 
     bool isInvincible = false;
 
+
+
     private void Start()
     {
+        rb = GetComponent<Rigidbody>();   
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>(); 
         if (cameraObject == null)
         {
@@ -100,16 +105,9 @@ public class PlayerController : MonoBehaviour
 
             Vector3 moveDir = cameraRotation * moveVec;
 
-            Vector3 beforePosition = transform.position;
-
-            transform.position += moveDir * MOVE_SPEED * Time.deltaTime;    //移動処理
-
-            float actualDistance = Vector3.Distance(
-                beforePosition,
-                transform.position
+            rb.MovePosition(
+                rb.position + moveDir * MOVE_SPEED * Time.fixedDeltaTime
             );
-
-            float actualSpeed = actualDistance / Time.deltaTime;
 
             transform.forward = moveDir;
         }
