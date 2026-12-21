@@ -197,11 +197,9 @@ public class PlayerController : MonoBehaviour
         // ターゲットが存在しない場合は処理を中断
         if (currentTarget == null)
         {
-            Debug.Log("ターゲット無し");
             return;
         }
 
-        Debug.Log("Name:" + currentTarget);
         // プレイヤーと敵の距離を取得
         p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position);
 
@@ -241,10 +239,6 @@ public class PlayerController : MonoBehaviour
             }
             scoreManager.AddScore(addScore);
             targetHuman = currentTarget;
-        }
-        else
-        {
-            Debug.Log("範囲外");
         }
     }
 
