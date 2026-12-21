@@ -33,7 +33,7 @@ public class ParentOutLook : MonoBehaviour
 
     bool IsFound = false;
 
-    bool onCollisionEnter = false;
+    //bool onCollisionEnter = false;
 
     //private float originSpeed;//元のスピード
 
@@ -120,25 +120,29 @@ public class ParentOutLook : MonoBehaviour
 
             if (hit.transform == player && !playerController.IsInvincible())
             {
-               
-                // 親お化け停止
-                navMeshRoute.StopMove();
-                isStopping = true;
-
-
-                OnPlayerFound?.Invoke();
-
-                onCollisionEnter = true;
+                FieldProcess();
             }
 
         }
     }
 
+    void FieldProcess()
+    {
+        // 親お化け停止
+        navMeshRoute.StopMove();
+        isStopping = true;
+
+
+        OnPlayerFound?.Invoke();
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.transform == player && !playerController.IsInvincible())
+        if(collision.transform == player)
         {
-            OnPlayerFound?.Invoke();
+            return;
         }
+        return;
+        
     }
 }
