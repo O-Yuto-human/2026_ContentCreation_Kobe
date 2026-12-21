@@ -69,7 +69,7 @@ NavMeshProjectSettings:
     cost: 1
   - name: 
     cost: 1
-  m_LastAgentTypeID: -1372625422
+  m_LastAgentTypeID: 1479372276
   m_Settings:
   - serializedVersion: 3
     agentTypeID: 0
@@ -90,9 +90,9 @@ NavMeshProjectSettings:
     debug:
       m_Flags: 0
   - serializedVersion: 3
-    agentTypeID: -1372625422
-    agentRadius: 0.2
-    agentHeight: 1
+    agentTypeID: -334000983
+    agentRadius: 1
+    agentHeight: 2.5
     agentSlope: 45
     agentClimb: 0.4
     ledgeDropHeight: 0
@@ -109,4 +109,4 @@ NavMeshProjectSettings:
       m_Flags: 0
   m_SettingNames:
   - Humanoid
-  - New Agent
+  - Parent
