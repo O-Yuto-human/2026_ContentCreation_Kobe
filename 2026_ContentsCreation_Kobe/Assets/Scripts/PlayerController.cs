@@ -45,11 +45,6 @@ public class PlayerController : MonoBehaviour
             Debug.Log("カメラオブジェクトが設定されていません");
             QuitGame(); 
         }
-        /*if(Gamepad.current == null)
-        {
-            Debug.Log("コントローラーが接続されていません");
-            QuitGame();
-        }*/
 
     }
 
@@ -80,13 +75,7 @@ public class PlayerController : MonoBehaviour
             }
             
         }
-
-        //if (Gamepad.current.aButton.wasPressedThisFrame && currentTarget != null)
-        //{
     }
-
-
-
 
     void Move()
     {
@@ -118,7 +107,17 @@ public class PlayerController : MonoBehaviour
 
             transform.forward = moveDir;
         }
+        else
+        {
+            // 入力がない場合、物理演算による横方向の速度を停止
+            rb.linearVelocity = new Vector3(
+                0f,
+                rb.linearVelocity.y,
+                0f
+            );
+        }
     }
+
 
     //最も近いターゲットを探す
     void FindTarget()
