@@ -7,8 +7,7 @@ public class LifeUI : MonoBehaviour
 
     const int MAX_LIFE = 3;
 
-    [SerializeField] Sprite normalHeart; // 画像データを入れれる
-    [SerializeField] Sprite brokenHeart;
+    [SerializeField] Sprite life; // 画像データを入れれる
 
     public void Life(int _life)
     {
@@ -16,11 +15,11 @@ public class LifeUI : MonoBehaviour
         {
             if (i < _life)
             {
-                lifeImages[i].sprite = normalHeart; // 直で画像を突っ込む
+                lifeImages[i].sprite = life; // 直で画像を突っ込む
             }
             else
             {
-                lifeImages[i].sprite = brokenHeart;
+                lifeImages[i].sprite = life;
             }
         }
     }
