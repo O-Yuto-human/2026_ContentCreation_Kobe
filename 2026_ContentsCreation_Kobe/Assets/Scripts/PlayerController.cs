@@ -66,13 +66,12 @@ public class PlayerController : MonoBehaviour
         {
             FindTarget();
 
-            if(currentTarget != null)
-            {
+        
                 if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.bButton.wasPressedThisFrame)
                 {
                     Surprised();
                 }
-            }
+           
             
         }
     }
@@ -198,6 +197,7 @@ public class PlayerController : MonoBehaviour
         // ターゲットが存在しない場合は処理を中断
         if (currentTarget == null)
         {
+            Debug.Log("ターゲット無し");
             return;
         }
 
