@@ -24,9 +24,10 @@ public class GameResultText : MonoBehaviour
     private void Start()
     {
 
-        scoreManager.ResetScore();
-
         scoreManager = FindFirstObjectByType<ScoreManager>();
+
+
+        scoreManager.ResetScore();
 
         score = scoreManager.GetScore();
 
