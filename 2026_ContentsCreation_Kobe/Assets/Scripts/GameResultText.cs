@@ -14,26 +14,44 @@ public class GameResultText : MonoBehaviour
     ScoreManager scoreManager;
 
 
-    int score = 0;
+    int score;
+    int rank;
     string rankLetter;
+
+    float timer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        score = PlayerPrefs.GetInt("Score", 0);
+        // 保存したスコアを読み込む
+        int score = PlayerPrefs.GetInt("Score", 0);
 
+        // ランクを保存（必要なら）
         int rank = PlayerPrefs.GetInt("rank", 0);
+        
 
+        if (score >= 1000)
+            rank = 0; // S
+        else if (score >= 800)
+            rank = 1; // A
+        else if (score >= 600)
+            rank = 2; // B
+        else if (score >= 400)
+            rank = 3; // C
+        else
+            rank = 4; // D
+
+     
         switch (rank)
         {
             case 0: rankLetter = "S"; break;
             case 1: rankLetter = "A"; break;
             case 2: rankLetter = "B"; break;
             case 3: rankLetter = "C"; break;
-            default: rankLetter = "D"; break;
+            case 4: rankLetter = "D"; break;
+            default: rankLetter = "E"; break;
         }
     }
-
-    float timer;
+    
 
     void Update()
     {
@@ -48,5 +66,5 @@ public class GameResultText : MonoBehaviour
         {
             rankText.text = "Rank\n" + rankLetter;
         }
-    }
+    }   
 }
