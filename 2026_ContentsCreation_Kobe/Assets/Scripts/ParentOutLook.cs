@@ -130,6 +130,15 @@ public class ParentOutLook : MonoBehaviour
 
                 onCollisionEnter = true;
             }
+
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.transform == player && !playerController.IsInvincible())
+        {
+            OnPlayerFound?.Invoke();
         }
     }
 }
