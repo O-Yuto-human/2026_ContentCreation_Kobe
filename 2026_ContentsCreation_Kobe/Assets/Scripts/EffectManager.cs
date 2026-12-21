@@ -11,6 +11,11 @@ public class EffectManager : MonoBehaviour
     [SerializeField] GameObject effectPrefab = null;
     [SerializeField] Transform cameraObject = null;
 
+
+    // 最初に呼び出すときは、下二つ以降の関数を呼び出す
+    // 引数として渡す値は、エフェクトを出したいオブジェクトのTransform
+    // 呼び出し元で、変数としてreturnしたeffectの保存が必要
+    // エフェクトを消したくなったら、二個目のHideEffect()を、引数(上記で保存したeffect)指定して呼び出せば消える
     GameObject ShowEffect(Transform target_transform, Sprite _sprite)
     {
         GameObject effect = Instantiate(effectPrefab, target_transform.position, Quaternion.identity); // PrefabなのでInstantiateが必要
