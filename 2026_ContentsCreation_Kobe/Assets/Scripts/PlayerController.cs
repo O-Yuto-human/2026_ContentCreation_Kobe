@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
             PlayerMovement();
+        Debug.Log(p2eDistance);
     }
     private void FixedUpdate()
     {
