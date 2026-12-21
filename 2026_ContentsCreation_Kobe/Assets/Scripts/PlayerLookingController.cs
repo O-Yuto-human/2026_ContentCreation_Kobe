@@ -8,7 +8,7 @@ public class PlayerLookingController : MonoBehaviour
 
     // ƒJƒƒ‰İ’è
     const float DISTANCE = 1.5f;
-    const float SENSITIVITY = 0.3f;
+    const float SENSITIVITY = 1f;
 
     private float yRotation = 0.0f;
 
