@@ -28,9 +28,13 @@ public class ResultManager : MonoBehaviour
         
     }
 
+
     // Update is called once per frame
     void Update()
     {
+        if (Gamepad.current == null)
+            return;
+
         if (Gamepad.current.dpad.left.wasPressedThisFrame)
         {
             currentButton = ButtonType.Game;
@@ -43,7 +47,7 @@ public class ResultManager : MonoBehaviour
             MovingUI(currentButton);
         }
 
-        if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+        if (Gamepad.current.buttonEast.wasPressedThisFrame)
         {
             ChangeScene();
         }
@@ -87,3 +91,6 @@ public class ResultManager : MonoBehaviour
 
     }
 }
+
+    
+

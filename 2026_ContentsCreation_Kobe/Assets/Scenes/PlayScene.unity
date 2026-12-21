@@ -2153,6 +2153,7 @@ MonoBehaviour:
   - {fileID: 1450025837}
   - {fileID: 1067777336}
   life: {fileID: 21300000, guid: 0e609b03496edf243a3ba577f494b79c, type: 3}
+  life: {fileID: 0}
 --- !u!1 &862569979
 GameObject:
   m_ObjectHideFlags: 0
