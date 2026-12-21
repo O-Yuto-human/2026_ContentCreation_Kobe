@@ -9,18 +9,28 @@ public class LifeUI : MonoBehaviour
 
     [SerializeField] Sprite life; // ‰æ‘œƒf[ƒ^‚ğ“ü‚ê‚ê‚é
 
+    void Start()
+    {
+        Life(MAX_LIFE);
+    }
+
     public void Life(int _life)
     {
         for (int i = 0; i < MAX_LIFE; i++)
         {
+            lifeImages[i].sprite = life;
+            Color color = lifeImages[i].color;
+
             if (i < _life)
             {
-                lifeImages[i].sprite = life; // ’¼‚Å‰æ‘œ‚ğ“Ë‚Á‚Ş
+                color.a = 1.0f;
             }
             else
             {
-                lifeImages[i].sprite = life;
+                color.a = 0.3f;
             }
+
+            lifeImages[i].color = color;
         }
     }
 }
