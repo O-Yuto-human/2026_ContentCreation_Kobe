@@ -201,6 +201,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        Debug.Log("ターゲットあり");
         // プレイヤーと敵の距離を取得
         p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position);
 
