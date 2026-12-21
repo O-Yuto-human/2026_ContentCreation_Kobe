@@ -6,10 +6,10 @@ public class TrapManager : MonoBehaviour
 {
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
     const float EFFECTIVE_RANGE = 5.0f;     //効果範囲
+    const int TRAP_SCORE = 300;
 
 
-
-    private int addScore = 50;
+    private int addScore = 0;
 
     bool isCoolingDown = false; // クールタイム中かどうかのフラグ
 
@@ -72,7 +72,8 @@ public class TrapManager : MonoBehaviour
 
         // クールタイムを開始
         StartCoroutine(CooltimeRoutine());
-        return addScore * affectedHumans.Count;
+        addScore = TRAP_SCORE *affectedHumans.Count;
+        return addScore;
     }
 
     // クールタイムを管理するコルーチン
