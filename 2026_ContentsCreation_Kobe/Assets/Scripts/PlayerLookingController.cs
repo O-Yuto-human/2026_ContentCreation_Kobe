@@ -1,19 +1,24 @@
+
 using UnityEngine;
-using UnityEngine.InputSystem; // Input Systemを使うために必要
+using UnityEngine.InputSystem;
 
 public class PlayerLookingController : MonoBehaviour
 {
-    [SerializeField] private Transform player; // プレイヤーのオブジェクトを指定
-    const float DISTANCE = 2.0f; // プレイヤーからの距離
-    const float SENSITIVITY = 0.3f; // 視点感度
+    [SerializeField] private Transform player;
 
-    private float yRotation = 0.0f;   // 左右の回転角度
+    // カメラ設定
+    const float DISTANCE = 1.5f;
+    const float SENSITIVITY = 0.3f;
 
-    [SerializeField] private float fixedPitch = 20.0f; // 見下ろす角度
+    private float yRotation = 0.0f;
+
+    [SerializeField] private float fixedPitch = 20.0f;
+
+    private float cameraOffsetY = -0.5f;   //カメラの位置
+    private float lookTargetY = -0.3f;     //カメラの注視点
 
     void Start()
     {
-        // マウスカーソルを画面中央に固定し、不可視にする
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -21,37 +26,51 @@ public class PlayerLookingController : MonoBehaviour
     {
         PlayerLooking();
     }
-    public void PlayerLooking()   // GameManagerから呼び出し(必ずLateUpdateで呼び出すこと！)
+
+    public void PlayerLooking()
     {
         if (player == null) return;
 
         float inputX = 0f;
 
-        // ゲームパッドが接続されているか確認
+        // ゲームパッドの入力
         if (Gamepad.current != null)
         {
             Vector2 stickDelta = Gamepad.current.rightStick.ReadValue();
+
             inputX += stickDelta.x * SENSITIVITY * 2.0f;
 
-            if (Gamepad.current.leftTrigger.wasPressedThisFrame)    //左トリガーが押されている場合
+            // 左トリガーでプレイヤーの向きにカメラを合わせる
+            if (Gamepad.current.leftTrigger.wasPressedThisFrame)
             {
-                // カメラの左右角度を、プレイヤーが向いている方向（Y軸の回転）に強制的に合わせる
                 yRotation = player.eulerAngles.y;
-
             }
         }
-        // トリガーが押されていない（または右スティックが入力された）場合は通常の回転を反映
+
         yRotation += inputX;
 
-        // カメラの回転と位置を計算（通常の fixedPitch の高さを維持）
-        Quaternion rotation = Quaternion.Euler(fixedPitch, yRotation, 0.0f);
-        Vector3 targetPosition = player.position + Vector3.up * 1.0f; // プレイヤーの中心付近
+        // カメラの回転
+        Quaternion rotation = Quaternion.Euler(
+            fixedPitch,
+            yRotation,
+            0.0f
+        );
 
-        // プレイヤーを中心としたオフセット位置を計算
-        Vector3 offset = rotation * new Vector3(0.0f, 0.0f, -DISTANCE);
+        // カメラの基準位置
+        Vector3 targetPosition = player.position + Vector3.up * 0.5f;
+
+        // カメラのオフセット
+        Vector3 offset = rotation * new Vector3(0.0f, -0.7f, -DISTANCE);
+
+        // カメラ本体の高さを調整
+        offset += Vector3.up * cameraOffsetY;
+
+        // カメラの位置を更新
         transform.position = targetPosition + offset;
 
-        // 常にプレイヤーのほうを向かせる
-        transform.LookAt(targetPosition);
+        // カメラの注視点を設定
+        Vector3 lookTarget = player.position + Vector3.up * lookTargetY;
+
+        transform.LookAt(lookTarget);
     }
 }
