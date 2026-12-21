@@ -63,7 +63,7 @@ public class GameResultText : MonoBehaviour
 
         if (timer >= 4f)
         {
-            rankText.text = "Rank\n" + rankLetter;
+            rankText.text = "rank\n" + rankLetter;
         }
     }   
 }
