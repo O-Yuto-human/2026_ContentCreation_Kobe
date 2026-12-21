@@ -29,10 +29,13 @@ public class HumanAI : MonoBehaviour
     [SerializeField] SEManager seManager = null;
     [SerializeField] PlayerController playerController = null;
     [SerializeField] SpawnSystem spawnSystem = null;
+    [SerializeField] EffectManager effectManager = null;
+    [SerializeField] SpriteRenderer spriteRenderer = null;
 
     Coroutine patrolCoroutine;
     NavMeshAgent navMeshAgent;
     AudioSource source;
+    GameObject effect;
 
     private void Start()
     {
@@ -74,6 +77,7 @@ public class HumanAI : MonoBehaviour
             {
                 if (IsEscaped())
                 {
+                    effectManager.HideEffect(effect); // 一旦エフェクトリセット
                     humanStates = HumanStates.Escaped;
                 }
             }
@@ -140,13 +144,15 @@ public class HumanAI : MonoBehaviour
     public IEnumerator FleeCoroutine() // コルーチン 処理の途中で停止ができる。IEnumerator コルーチンを作るときに使う戻り値の型
     {
         navMeshAgent.isStopped = true;
+        effect = effectManager.ShowSurprised(transform);
 
         yield return new WaitForSeconds(1.0f); // yield 処理を一時中断、呼び出し元に制御を返す
 
+        effectManager.HideEffect(effect);
+        effect = effectManager.ShowPanicked(transform); // エフェクトをこちらでも保存
         isFleeing = true;
         navMeshAgent.isStopped = false;
         navMeshAgent.speed = escapeSpeed;
-
         
         exitNum = Random.Range(0, exitPoints.Length);
         navMeshAgent.SetDestination(exitPoints[exitNum].position);
@@ -164,7 +170,6 @@ public class HumanAI : MonoBehaviour
             navMeshAgent.speed = normalSpeed;
             return true;
         }
-
         return false;
     }
 
@@ -194,7 +199,6 @@ public class HumanAI : MonoBehaviour
                 StopCoroutine(patrolCoroutine);
                 patrolCoroutine = null;
             }
-
             ChangeInvincibleMode();
             humanStates = HumanStates.Flee;
         }
@@ -211,13 +215,14 @@ public class HumanAI : MonoBehaviour
 
     // 生み出したオブジェクトに変数を渡す
     public void Initialize(Transform[] _destinations, Transform[] exit_points, SEManager se_manager, 
-        PlayerController player_controller, SpawnSystem spawn_system)
+        PlayerController player_controller, EffectManager effect_manager, SpawnSystem spawn_system)
     {
         destinations = _destinations;
         exitPoints = exit_points;
         seManager = se_manager;
         playerController = player_controller;
         spawnSystem = spawn_system;
+        effectManager = effect_manager;
     }
 
     public void ResetState()

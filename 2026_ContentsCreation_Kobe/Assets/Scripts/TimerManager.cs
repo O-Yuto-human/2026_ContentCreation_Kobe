@@ -5,7 +5,7 @@ public class TimerManager : MonoBehaviour
 {
     int minutes = 0;
     int seconds = 0;
-    float timer = 300.0f;
+    float timer = 30.0f;
     bool hasPlayedTimeElapsed = false;
     bool hasPlayedTimeWarning = false;
 

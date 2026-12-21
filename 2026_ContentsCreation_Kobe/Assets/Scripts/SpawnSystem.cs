@@ -18,6 +18,7 @@ public class SpawnSystem : MonoBehaviour
     [SerializeField] Transform[] exitPoints;
     [SerializeField] SEManager seManager;
     [SerializeField] PlayerController playerController;
+    [SerializeField] EffectManager effectManager;
 
     void Start()
     {
@@ -54,7 +55,7 @@ public class SpawnSystem : MonoBehaviour
                 obj = Instantiate(hiddenHumanPrefab, spawnPos4HH[spawnNum[i]].position, Quaternion.identity);
             }
             HumanAI humanAI = obj.GetComponent<HumanAI>();
-            humanAI.Initialize(destinations, exitPoints, seManager, playerController, this);
+            humanAI.Initialize(destinations, exitPoints, seManager, playerController, effectManager,this);
         }
     }
 
