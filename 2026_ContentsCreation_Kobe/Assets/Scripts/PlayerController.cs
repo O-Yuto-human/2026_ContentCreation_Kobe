@@ -205,7 +205,7 @@ public class PlayerController : MonoBehaviour
         // ƒvƒŒƒCƒ„[‚Æ“G‚Ì‹——£‚ğæ“¾
         p2eDistance = Vector3.Distance(transform.position, currentTarget.transform.position);
 
-        if (p2eDistance <= 0.5f)
+        if (p2eDistance <= 1f)
         {
             // HumanAI‚ğæ“¾
             HumanAI human = currentTarget.GetComponent<HumanAI>();
