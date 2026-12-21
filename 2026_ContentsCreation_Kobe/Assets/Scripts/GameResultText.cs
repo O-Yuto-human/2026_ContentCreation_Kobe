@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 
 public class GameResultText : MonoBehaviour
@@ -22,24 +23,25 @@ public class GameResultText : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        // 保存したスコアを読み込む
-         score = PlayerPrefs.GetInt("Score", 0);
 
-        
-        
+        scoreManager.ResetScore();
 
+        scoreManager = FindFirstObjectByType<ScoreManager>();
+
+        score = scoreManager.GetScore();
+
+        // ランク判定
         if (score >= 1000)
-            rank = 0; // S
+            rank = 0;
         else if (score >= 800)
-            rank = 1; // A
+            rank = 1;
         else if (score >= 600)
-            rank = 2; // B
+            rank = 2;
         else if (score >= 400)
-            rank = 3; // C
+            rank = 3;
         else
-            rank = 4; // D
+            rank = 4;
 
-     
         switch (rank)
         {
             case 0: rankLetter = "S"; break;
@@ -47,10 +49,8 @@ public class GameResultText : MonoBehaviour
             case 2: rankLetter = "B"; break;
             case 3: rankLetter = "C"; break;
             case 4: rankLetter = "D"; break;
-            default: rankLetter = "E"; break;
         }
     }
-    
 
     void Update()
     {
