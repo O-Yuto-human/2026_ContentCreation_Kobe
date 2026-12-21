@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,17 +6,15 @@ using UnityEngine;
 public class TrapManager : MonoBehaviour
 {
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
-    const float EFFECTIVE_RANGE = 5.0f;     //効果範囲
+    const float EFFECTIVE_RANGE = 5.0f; // 効果範囲
     const int TRAP_SCORE = 300;
-
 
     private int addScore = 0;
 
-    bool isCoolingDown = false; // クールタイム中かどうかのフラグ
+    bool isCoolingDown = false; // クールタイム中かどうか
 
     void Start()
     {
-        GameObject playerObject = null;
     }
 
     // トラップを発動する関数
@@ -24,55 +23,80 @@ public class TrapManager : MonoBehaviour
         if (isCoolingDown)
         {
             Debug.Log("トラップは現在クールタイム中です");
-            return 0; // スコア加算なし
+            return 0;
         }
 
-        switch(trap_type)   //トラップの種類に応じて処理を分岐
-        {  
+        // トラップの種類に応じて処理を分岐
+        switch (trap_type)
+        {
             case "Phone":
                 Debug.Log("電話を鳴らした");
                 break;
+
             case "LightDown":
                 Debug.Log("照明を消した");
                 break;
+
             case "Coutellerie":
                 Debug.Log("カトラリーを動かした");
                 break;
         }
 
-        List<GameObject> targets = new List<GameObject>();  // ターゲットを格納するリスト
-        targets.AddRange(GameObject.FindGameObjectsWithTag("Human"));   // Humanタグのオブジェクトをリストに追加
+        // ターゲットを格納するリスト
+        List<GameObject> targets = new List<GameObject>();
 
-        List<GameObject> affectedHumans = new List<GameObject>();   // 範囲内にいた人間を格納するリスト
+        targets.AddRange(
+            GameObject.FindGameObjectsWithTag("Human")
+        );
+
+        // トラップの効果を受ける人間
+        List<GameObject> affectedHumans = new List<GameObject>();
 
         foreach (GameObject target in targets)
         {
-            float distance = Vector3.Distance(transform.position, target.transform.position);
-            if (distance <= EFFECTIVE_RANGE)
+            // 対象との距離を取得
+            float distance = Vector3.Distance(
+                transform.position,
+                target.transform.position
+            );
+
+            // HumanAIを取得
+            HumanAI humanAI = target.GetComponent<HumanAI>();
+
+            // 効果範囲内かつ透明化していない場合
+            if (distance <= EFFECTIVE_RANGE &&
+                humanAI != null &&
+                humanAI.ReturnInvincible() == false)
             {
                 affectedHumans.Add(target);
             }
-            
         }
 
+        // 効果を受けた人間に処理を実行
         foreach (GameObject target in affectedHumans)
         {
-            HumanReaction humanReaction = target.GetComponent<HumanReaction>();
-            
+            HumanReaction humanReaction =
+                target.GetComponent<HumanReaction>();
+
             if (humanReaction != null)
             {
                 humanReaction.GetTag(target.tag);
             }
 
             HumanAI humanAI = target.GetComponent<HumanAI>();
-            if (humanAI != null) {
+
+            if (humanAI != null)
+            {
                 humanAI.Flee();
             }
         }
 
         // クールタイムを開始
         StartCoroutine(CooltimeRoutine());
-        addScore = TRAP_SCORE *affectedHumans.Count;
+
+        // 対象人数に応じてスコアを加算
+        addScore = TRAP_SCORE * affectedHumans.Count;
+
         return addScore;
     }
 
@@ -81,7 +105,6 @@ public class TrapManager : MonoBehaviour
     {
         isCoolingDown = true;
 
-        // クールタイム時間待機
         yield return new WaitForSeconds(TRAP_COOLTIME);
 
         isCoolingDown = false;
