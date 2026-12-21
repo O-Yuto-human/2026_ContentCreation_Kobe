@@ -33,6 +33,8 @@ public class ParentOutLook : MonoBehaviour
 
     bool IsFound = false;
 
+    bool onCollisionEnter = false;
+
     //private float originSpeed;//元のスピード
 
 
@@ -124,9 +126,9 @@ public class ParentOutLook : MonoBehaviour
                 isStopping = true;
 
 
-                
                 OnPlayerFound?.Invoke();
 
+                onCollisionEnter = true;
             }
         }
     }
