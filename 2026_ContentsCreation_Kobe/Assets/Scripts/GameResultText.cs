@@ -16,7 +16,7 @@ public class GameResultText : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+
         scoreText.gameObject.SetActive(false);
         StartCoroutine(ShowResult());
         return;
@@ -28,7 +28,7 @@ public class GameResultText : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         int score = PlayerPrefs.GetInt("Score", 0);
-        scoreText.text =  "Score\n"+ score.ToString();
+        scoreText.text = "Score\n" + score.ToString();
 
         scoreText.gameObject.SetActive(true);
     }
