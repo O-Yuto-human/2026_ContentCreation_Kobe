@@ -23,10 +23,9 @@ public class GameResultText : MonoBehaviour
     private void Start()
     {
         // 保存したスコアを読み込む
-        int score = PlayerPrefs.GetInt("Score", 0);
+         score = PlayerPrefs.GetInt("Score", 0);
 
-        // ランクを保存（必要なら）
-        int rank = PlayerPrefs.GetInt("rank", 0);
+        
         
 
         if (score >= 1000)
