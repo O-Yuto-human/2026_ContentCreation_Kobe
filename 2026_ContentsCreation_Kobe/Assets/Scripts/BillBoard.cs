@@ -16,7 +16,7 @@ public class Billboard : MonoBehaviour
         transform.rotation = cameraTransform.rotation;
     }
 
-    public void SettingEffects(Transform target_transform,Transform camera_object)
+    public void SettingEffects(Transform target_transform,Transform camera_object) // それぞれの位置、カメラを表示位置の基準に
     {
         target = target_transform;
         cameraTransform = camera_object;
