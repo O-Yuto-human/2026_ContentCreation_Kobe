@@ -4,6 +4,11 @@ public class ScoreManager : MonoBehaviour
 {
     int score = 0;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
     //Œ»İ‚ÌƒXƒRƒA‚ğæ“¾
     public int GetScore()
     {
