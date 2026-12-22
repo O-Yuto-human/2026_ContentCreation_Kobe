@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class TimerUI : MonoBehaviour
 {
-    [SerializeField] TMP_Text timer;
+    [SerializeField] TextMeshProUGUI timerTextUI = null;
 
-    public void Timer(int _minute,int _second)
+    public void Timer(int _minute, int _second)
     {
-        timer.text = $"{_minute:D2}:{_second:D2}"; // D2:ç≈í·ìÒåÖ
+        timerTextUI.text = $"<size=70%>ÇÃÇ±ÇË</size>\n{_minute:D2}:{_second:D2}";
     }
 }
