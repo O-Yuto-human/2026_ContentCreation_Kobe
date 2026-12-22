@@ -8,38 +8,40 @@ public class PlayerController : MonoBehaviour
 
     //-------定数宣言-------
 
-    const float INTERACT_DISTANCE = 3.0f; //インタラクト可能な距離
-
-    const float INVINCIBLE_TIME = 5.0f;
+    private const float INTERACT_DISTANCE = 3.0f;   //インタラクト可能な距離
+    private const float INVINCIBLE_TIME = 5.0f;     //無敵時間
+    private const float MOVE_SPEED = 7.0f;    //移動速度
 
     //-------変数宣言-------
-    [SerializeField] private GameObject cameraObject = null;    // 視点移動用のカメラオブジェクト取得用
-    int addScore = 0; //スコア加算用の変数
+    [SerializeField] private GameObject cameraObject = null;    // 視点移動のカメラオブジェクト取得用
+    int addScore = 0;                   //スコア加算用の変数
 
-    float p2eDistance = 0.0f;            //プレイヤーと敵の距離
+    float p2eDistance = 0.0f;           //現在のプレイヤーと対象との距離
 
-    private float MOVE_SPEED = 7.0f;   //移動速度
 
+
+
+    bool isFreeze = false;              //プレイヤーの硬直判定を管理する変数(false = 移動可能)
+    bool isInvincible = false;          //無敵判定(false = 被弾可)
 
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
-    GameObject targetHuman = null;
+    GameObject targetHuman = null;      //インタラクト時のターゲット
 
-    private Rigidbody rb;
+    private Rigidbody rb;               //物理演算移用の変数
 
-    GameManager gameManager;
+    //参照型変数
+    [SerializeField]GameManager gameManager;
     [SerializeField]ScoreManager scoreManager;
-
-    bool isFreeze = false; //プレイヤーの硬直判定を管理する変数(初期値false = 移動可能)
-
-    bool isInvincible = false;
-
-
+    [SerializeField]EffectManager effectManager;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();   
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>(); 
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
+
+        //カメラがプレイヤーに付いていないとき、ゲームを終了する
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
@@ -50,61 +52,54 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-            PlayerMovement();
-        Debug.Log(p2eDistance);
+        //プレイヤーの操作をUpdateで回す
+        if (isFreeze == false)
+        {
+            if (Gamepad.current != null && Gamepad.current.bButton.wasPressedThisFrame)
+            {
+                Surprised();
+            }
+
+
+        }
     }
     private void FixedUpdate()
     {
+        //硬直中でないとき、FixedUpdate(物理演算使用の為)で移動を回す
         if (isFreeze == false)
         {
             Move();
         }
     }
 
-    public void PlayerMovement() //GameManagerから呼び出し
-    {
-        if (isFreeze == false)
-        {
-            FindTarget();
-
-        
-                if (Input.GetKeyDown(KeyCode.Space) ||Gamepad.current.bButton.wasPressedThisFrame)
-                {
-                    Surprised();
-                }
-           
-            
-        }
-    }
-
+    //プレイヤー移動関数
     void Move()
     {
-        Vector2 stick = Vector2.zero;
+        Vector2 stick = Vector2.zero;　//ゲームパッドのスティックを保存する変数
 
         if (Gamepad.current != null)
         {
+            //InputSystemで左スティックの入力を取得し、保存する
             stick = Gamepad.current.leftStick.ReadValue();
         }
 
-        Vector3 moveVec = new Vector3(stick.x, 0f, stick.y);
-        moveVec = Vector3.ClampMagnitude(moveVec, 1f);
+        Vector3 moveVec = new Vector3(stick.x, 0f, stick.y);    //スティック入力を3次元の移動ベクトルに変換
+        moveVec = Vector3.ClampMagnitude(moveVec, 1f);          //移動ベクトルの大きさを最大1に制限し、斜め移動時の速度を調整
 
-        if (moveVec.sqrMagnitude > 0.01f)
+        if (moveVec.sqrMagnitude > 0.01f)   //入力をあった時
         {
             if (cameraObject == null) return;
 
-            Quaternion cameraRotation = Quaternion.Euler(
-                0f,
-                cameraObject.transform.eulerAngles.y,
-                0f
-            );
+            //カメラのY軸回転のみを取得し、移動方向の基準となる回転情報を作成
+            Quaternion cameraRotation = Quaternion.Euler(0f,cameraObject.transform.eulerAngles.y,0f);
 
+            // カメラの向きを基準に移動ベクトルを変換
             Vector3 moveDir = cameraRotation * moveVec;
 
-            rb.MovePosition(
-                rb.position + moveDir * MOVE_SPEED * Time.fixedDeltaTime
-            );
+            // RigidbodyのMovePositionを使用して、物理演算に合わせてキャラクターを移動
+            rb.MovePosition(rb.position + moveDir * MOVE_SPEED * Time.fixedDeltaTime);
 
+            // キャラクターの正面方向を移動方向に合わせる
             transform.forward = moveDir;
         }
         else
@@ -122,7 +117,9 @@ public class PlayerController : MonoBehaviour
     //最も近いターゲットを探す
     void FindTarget()
     {
-        List<GameObject> targets = new List<GameObject>();
+        List<GameObject> targets = new List<GameObject>();  //インタラクト対象のオブジェクトを保存するリスト
+
+        //対象タグを持つオブジェクトの検索
         targets.AddRange(GameObject.FindGameObjectsWithTag("Human"));
         targets.AddRange(GameObject.FindGameObjectsWithTag("HiddenHuman"));
         targets.AddRange(GameObject.FindGameObjectsWithTag("Trap"));
@@ -180,6 +177,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //硬直動作
     private IEnumerator InvincibleCoroutine(float time)
     {
         isInvincible = true;
@@ -187,6 +185,8 @@ public class PlayerController : MonoBehaviour
         isInvincible = false;
     }
 
+
+    //無敵か否かを渡す関数
     public bool IsInvincible()
     {
         return isInvincible;
@@ -195,6 +195,7 @@ public class PlayerController : MonoBehaviour
     //驚かせる処理
     public void Surprised()
     {
+        FindTarget();
         // ターゲットが存在しない場合は処理を中断
         if (currentTarget == null)
         {
@@ -212,32 +213,34 @@ public class PlayerController : MonoBehaviour
             // 無敵状態なら処理を中断
             if (human != null && human.ReturnInvincible())
             {
-                Debug.Log("もう驚かしている");
+                //Debug.Log("もう驚かしている");
                 return;
             }
 
+            //タグで判別、追加するスコアを変える
             switch (currentTarget.tag)
             {
                 case "Human":
-                    Debug.Log("人間を驚かせた");
+                    //Debug.Log("人間を驚かせた");
                     addScore = 100;
                     break;
 
                 case "HiddenHuman":
-                    Debug.Log("隠れている人間を驚かせた");
+                    //Debug.Log("隠れている人間を驚かせた");
                     addScore = 200;
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
                     break;
 
                 case "Trap":
-                    Debug.Log("トラップを起動した");
+                    //Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
                     break;
                 default:
-                    Debug.Log("何も起こらなかった");
+                    Debug.Log("検索エラー");
                     addScore = 0;
                     break;
             }
+            //ScoreManager.csのAddScoreに、追加するスコアを渡す
             scoreManager.AddScore(addScore);
             targetHuman = currentTarget;
         }
