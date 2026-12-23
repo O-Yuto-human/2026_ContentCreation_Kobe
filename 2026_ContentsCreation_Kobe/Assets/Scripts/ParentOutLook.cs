@@ -14,6 +14,11 @@ public class ParentOutLook : MonoBehaviour
     [SerializeField] 
     PlayerController playerController = null;
 
+    [SerializeField]
+    private EffectManager effectManager;
+
+    private GameObject angryEffect;
+
    
     [Header("プレイヤー")]
 
@@ -32,10 +37,6 @@ public class ParentOutLook : MonoBehaviour
     private float timer = 0.0f;
 
     bool IsFound = false;
-
-   
-
-    bool　onTriggerEnter = false;
 
     //private float originSpeed;//元のスピード
 
@@ -61,6 +62,8 @@ public class ParentOutLook : MonoBehaviour
      void Update()
     {
         CheckSight();
+        ShowAngryMark();//エフェクトを表示させる関数
+        HideAngryMark();//エフェクトを削除させる関数
     }
 
 
@@ -141,23 +144,50 @@ public class ParentOutLook : MonoBehaviour
             }
         }
 
-
     }
+
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player") && !playerController.IsInvincible())
+        {
+            FieldProcess();
+        }
+    }
+   
 
     void FieldProcess()
     {
+        
         // 親お化け停止
         navMeshRoute.StopMove();
         isStopping = true;
 
+        if (angryEffect == null)
+        {
+            angryEffect = effectManager.ShowAngry(transform);
+        }
         OnPlayerFound?.Invoke();
     }
 
-    private void OnTriggerEnter(Collider other)
+    void ShowAngryMark()
     {
-       if(other.CompareTag("Player"))
-       {
-            FieldProcess();
-       }   
+        if (playerController.IsInvincible())
+        {
+            if (angryEffect == null)
+            {
+                angryEffect = effectManager.ShowAngry(transform);
+            }
+        }
     }
+
+    void HideAngryMark()
+    {
+        if (angryEffect != null)
+        {
+            effectManager.HideEffect(angryEffect);
+            angryEffect = null;
+        }
+    }
+    
 }

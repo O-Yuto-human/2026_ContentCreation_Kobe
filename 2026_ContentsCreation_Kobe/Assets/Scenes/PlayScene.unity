@@ -974,6 +974,7 @@ GameObject:
   - component: {fileID: 252930241}
   - component: {fileID: 252930240}
   - component: {fileID: 252930239}
+  - component: {fileID: 252930243}
   m_Layer: 0
   m_Name: Parent
   m_TagString: Untagged
@@ -1056,6 +1057,29 @@ Transform:
   - {fileID: 1887974952}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &252930243
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252930238}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &262578199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3707,7 +3731,6 @@ GameObject:
   - component: {fileID: 1192211191}
   - component: {fileID: 1192211193}
   - component: {fileID: 1192211192}
-  - component: {fileID: 1192211194}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -3787,29 +3810,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1192211190}
   m_Mesh: {fileID: 5481798897915559929, guid: 6dc212db175479f43b936d30e31472b6, type: 3}
---- !u!136 &1192211194
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1192211190}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.6669947
-  m_Height: 2.2613344
-  m_Direction: 1
-  m_Center: {x: 0.0040584803, y: -0.004118503, z: 1.7248946}
 --- !u!4 &1215920723 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2713992652199259000, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
@@ -5534,7 +5534,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
