@@ -33,6 +33,8 @@ public class ParentOutLook : MonoBehaviour
 
     bool IsFound = false;
 
+   
+
     //bool onCollisionEnter = false;
 
     //private float originSpeed;//元のスピード
@@ -84,7 +86,10 @@ public class ParentOutLook : MonoBehaviour
             return;
         }
 
-        Vector3 direction = player.position - transform.position;
+        Vector3 eyePos = transform.position + Vector3.up * 1.5f;
+        Vector3 targetPos = player.position + Vector3.up * 1.0f;
+
+        Vector3 direction = targetPos - eyePos;
 
 
         // 距離判定
@@ -112,9 +117,12 @@ public class ParentOutLook : MonoBehaviour
         RaycastHit hit;
 
         
-        Debug.DrawRay(transform.position, direction.normalized * SIGHT_DISTANCE, Color.red);
+        Debug.DrawRay(eyePos, direction.normalized * SIGHT_DISTANCE, Color.red);
 
-        if (Physics.Raycast(transform.position, direction.normalized, out hit, SIGHT_DISTANCE))
+
+        
+
+        if (Physics.Raycast(eyePos, direction.normalized, out hit, SIGHT_DISTANCE))
         {
             
 
