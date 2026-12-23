@@ -35,7 +35,7 @@ public class ParentOutLook : MonoBehaviour
 
    
 
-    //bool onCollisionEnter = false;
+    bool　onTriggerEnter = false;
 
     //private float originSpeed;//元のスピード
 
@@ -86,11 +86,28 @@ public class ParentOutLook : MonoBehaviour
             return;
         }
 
+        // プレイヤーのColliderを取得
+        CapsuleCollider playerCollider = player.GetComponent<CapsuleCollider>();
+
+        //親お化けの目の位置
         Vector3 eyePos = transform.position + Vector3.up * 1.5f;
-        Vector3 targetPos = player.position + Vector3.up * 1.0f;
+        Vector3 targetPos;
+
+       
+
+
+        if (playerCollider != null)
+        {
+            // Colliderの中心を狙う
+            targetPos = playerCollider.bounds.center;
+        }
+        else
+        {
+            // Colliderが無ければTransform位置
+            targetPos = player.position;
+        }
 
         Vector3 direction = targetPos - eyePos;
-
 
         // 距離判定
 
@@ -113,25 +130,20 @@ public class ParentOutLook : MonoBehaviour
 
         }
 
-        // Rayを飛ばして壁があるかや無敵になっていいかの判定
+
+        Debug.DrawRay(eyePos, direction.normalized * direction.magnitude, Color.red);
+
         RaycastHit hit;
 
-        
-        Debug.DrawRay(eyePos, direction.normalized * SIGHT_DISTANCE, Color.red);
-
-
-        
-
-        if (Physics.Raycast(eyePos, direction.normalized, out hit, SIGHT_DISTANCE))
+        if (Physics.Raycast(eyePos, direction.normalized, out hit, direction.magnitude))
         {
-            
-
             if (hit.transform == player && !playerController.IsInvincible())
             {
                 FieldProcess();
             }
-
         }
+
+
     }
 
     void FieldProcess()
@@ -140,17 +152,15 @@ public class ParentOutLook : MonoBehaviour
         navMeshRoute.StopMove();
         isStopping = true;
 
-
         OnPlayerFound?.Invoke();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if(collision.transform == player)
+        if (other.CompareTag("Player") && !playerController.IsInvincible())
         {
-            
+            FieldProcess();
         }
-        return;
         
     }
 }
