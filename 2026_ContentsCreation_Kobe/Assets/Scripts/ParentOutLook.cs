@@ -14,6 +14,11 @@ public class ParentOutLook : MonoBehaviour
     [SerializeField] 
     PlayerController playerController = null;
 
+    [SerializeField]
+    private EffectManager effectManager;
+
+    private GameObject angryEffect;
+
    
     [Header("プレイヤー")]
 
@@ -57,6 +62,8 @@ public class ParentOutLook : MonoBehaviour
      void Update()
     {
         CheckSight();
+        ShowAngryMark();//エフェクトを表示させる関数
+        HideAngryMark();//エフェクトを削除させる関数
     }
 
 
@@ -151,13 +158,36 @@ public class ParentOutLook : MonoBehaviour
 
     void FieldProcess()
     {
-        Debug.Log("検出");
+        
         // 親お化け停止
         navMeshRoute.StopMove();
         isStopping = true;
 
+        if (angryEffect == null)
+        {
+            angryEffect = effectManager.ShowAngry(transform);
+        }
         OnPlayerFound?.Invoke();
     }
 
+    void ShowAngryMark()
+    {
+        if (playerController.IsInvincible())
+        {
+            if (angryEffect == null)
+            {
+                angryEffect = effectManager.ShowAngry(transform);
+            }
+        }
+    }
+
+    void HideAngryMark()
+    {
+        if (angryEffect != null)
+        {
+            effectManager.HideEffect(angryEffect);
+            angryEffect = null;
+        }
+    }
     
 }
