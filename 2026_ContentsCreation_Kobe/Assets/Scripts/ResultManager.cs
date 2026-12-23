@@ -16,7 +16,7 @@ public class ResultManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-       // EventSystem.current.SetSelectedGameObject(playButton.gameObject);
+        EventSystem.current.SetSelectedGameObject(playButton.gameObject);
     }
 
 
@@ -40,6 +40,8 @@ public class ResultManager : MonoBehaviour
         {
             ChangeScene();
         }
+
+        UpdateButtonScale();
     }
 
     private void ChangeScene()
@@ -50,6 +52,21 @@ public class ResultManager : MonoBehaviour
         {
             button.onClick.Invoke();
         }
+    }
+
+    private void UpdateButtonScale()
+    {
+        GameObject selected = EventSystem.current.currentSelectedGameObject;
+
+        playButton.transform.localScale =
+            selected == playButton.gameObject
+            ? Vector3.one * 1.2f
+            : Vector3.one;
+
+        titleButton.transform.localScale =
+            selected == titleButton.gameObject
+            ? Vector3.one * 1.2f
+            : Vector3.one;
     }
 
     public void LoadPlayScene()
