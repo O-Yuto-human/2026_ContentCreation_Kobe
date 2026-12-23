@@ -14,9 +14,11 @@ public class TitleManager : MonoBehaviour
     ButtonType currentButton = ButtonType.START;
 
     Vector2 dPad;
-    [SerializeField] GameObject startButtonPrefab;
-    [SerializeField] GameObject exitButtonPrefab;
-    [SerializeField] GameObject helpButtonPrefab;
+    [SerializeField] RectTransform startButton;
+    [SerializeField] RectTransform exitButton;
+    [SerializeField] RectTransform helpButton;
+
+    [SerializeField] RectTransform ghost;
 
     GameObject currentPrefab = null;
 
@@ -68,25 +70,29 @@ public class TitleManager : MonoBehaviour
 
     void DisplayUI(ButtonType current_button)
     {
-        // 前のPrefabを削除
-        if (currentPrefab != null)
-        {
-            Destroy(currentPrefab);
-        }
+        RectTransform target = null;
 
         switch (current_button)
         {
             case ButtonType.START:
-                currentPrefab = Instantiate(startButtonPrefab,new Vector3(0, -1, -1),Quaternion.identity);
+                target = startButton;
                 break;
 
             case ButtonType.HELP:
-                currentPrefab = Instantiate(helpButtonPrefab,new Vector3(-1, -1, -1),Quaternion.identity);
+                target = helpButton;
                 break;
 
             case ButtonType.EXIT:
-                currentPrefab = Instantiate(exitButtonPrefab,new Vector3(1, -1, -1),Quaternion.identity);
+                target = exitButton;
                 break;
+        }
+
+        if (target != null)
+        {
+            ghost.gameObject.SetActive(true);
+
+            // 選択中のボタンの位置におばけを移動
+            ghost.position = target.position;
         }
     }
 
