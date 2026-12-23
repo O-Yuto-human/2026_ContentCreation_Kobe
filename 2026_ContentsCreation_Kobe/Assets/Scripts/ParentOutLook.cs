@@ -35,7 +35,7 @@ public class ParentOutLook : MonoBehaviour
 
    
 
-    //bool onCollisionEnter = false;
+    bool　onTriggerEnter = false;
 
     //private float originSpeed;//元のスピード
 
@@ -89,6 +89,7 @@ public class ParentOutLook : MonoBehaviour
         // プレイヤーのColliderを取得
         CapsuleCollider playerCollider = player.GetComponent<CapsuleCollider>();
 
+        //親お化けの目の位置
         Vector3 eyePos = transform.position + Vector3.up * 1.5f;
         Vector3 targetPos;
 
@@ -154,13 +155,12 @@ public class ParentOutLook : MonoBehaviour
         OnPlayerFound?.Invoke();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if(collision.transform == player)
+        if (other.CompareTag("Player") && !playerController.IsInvincible())
         {
-            
+            FieldProcess();
         }
-        return;
         
     }
 }
