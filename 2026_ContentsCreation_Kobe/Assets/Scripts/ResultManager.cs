@@ -2,30 +2,21 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEditor;
 
 public class ResultManager : MonoBehaviour
 {
-    public enum ButtonType
-    {
-        Game,
-        Title,
-    }
-
-   
-
-    Vector2 dPad;
-    [SerializeField] GameObject gameSelectPrefab;
-    [SerializeField] GameObject titleSelectPrefab;
-
-    private GameObject currentPrefab;
-    private ButtonType currentButton = ButtonType.Game;
+    [Header("UI")]
+    [SerializeField] private Button playButton;
+    [SerializeField] private Button titleButton;
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        
+        EventSystem.current.SetSelectedGameObject(playButton.gameObject);
     }
 
 
@@ -37,60 +28,33 @@ public class ResultManager : MonoBehaviour
 
         if (Gamepad.current.dpad.left.wasPressedThisFrame)
         {
-            currentButton = ButtonType.Game;
-            MovingUI(currentButton);
+            EventSystem.current.SetSelectedGameObject(playButton.gameObject);
         }
 
         if (Gamepad.current.dpad.right.wasPressedThisFrame)
         {
-            currentButton = ButtonType.Title;
-            MovingUI(currentButton);
+            EventSystem.current.SetSelectedGameObject(titleButton.gameObject);
         }
 
         if (Gamepad.current.buttonEast.wasPressedThisFrame)
         {
-            ChangeScene();
+            Button button = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
+
+            if (button != null)
+            {
+                button.onClick.Invoke();
+            }
         }
     }
 
-    void MovingUI(ButtonType button)
+    public void LoadPlayScene()
     {
-        if (currentPrefab != null)
-        {
-            Destroy(currentPrefab);
-        }
-
-        switch (button)
-        {
-            case ButtonType.Game:
-                currentPrefab = Instantiate(gameSelectPrefab, new Vector3(1, -1, -1), Quaternion.identity);
-                break;
-
-            case ButtonType.Title:
-                currentPrefab = Instantiate(titleSelectPrefab, new Vector3(-1, -1, -1), Quaternion.identity);
-                break;
-        }
-
+        SceneManager.LoadScene("PlayScene");
     }
 
-    void ChangeScene()
+    public void LoadTitleScene()
     {
-        switch (currentButton)
-        {
-            case ButtonType.Game:
-                SceneManager.LoadScene("PlayScene");
-                Debug.Log("ゲーム画面へ");
-                break;
-
-            case ButtonType.Title:
-                SceneManager.LoadScene("TitleScene");
-                Debug.Log("タイトル画面へ");
-                break;
-
-        }
-
+        SceneManager.LoadScene("TitleScene");
     }
+
 }
-
-    
-
