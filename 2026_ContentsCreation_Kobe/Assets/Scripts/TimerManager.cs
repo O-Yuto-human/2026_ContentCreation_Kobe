@@ -5,7 +5,7 @@ public class TimerManager : MonoBehaviour
 {
     int minutes = 0;
     int seconds = 0;
-    float timer = 300.0f;
+    float timer = 180.0f;
     bool hasPlayedTimeElapsed = false;
     bool hasPlayedTimeWarning = false;
 
@@ -37,13 +37,13 @@ public class TimerManager : MonoBehaviour
             OnTimeUp?.Invoke(); // nullğŒ‰‰Zq ¶•Ó‚ªif(!null)¨‰E•ÓÀs
         }
 
-        if (timer <= 150 && !hasPlayedTimeElapsed)
+        if (timer <= 90 && !hasPlayedTimeElapsed)
         {
             seManager.PlayTimeElapsed();
             hasPlayedTimeElapsed = true;
         }
 
-        if (timer <= 60 && !hasPlayedTimeWarning)
+        if (timer <= 30 && !hasPlayedTimeWarning)
         {
             seManager.PlayTimeWarning();
             hasPlayedTimeWarning = true;
