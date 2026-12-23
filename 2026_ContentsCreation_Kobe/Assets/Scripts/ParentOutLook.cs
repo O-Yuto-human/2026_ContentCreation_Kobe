@@ -124,7 +124,7 @@ public class ParentOutLook : MonoBehaviour
 
         if (Physics.Raycast(eyePos, direction.normalized, out hit, SIGHT_DISTANCE))
         {
-            
+            Debug.Log($"Hit : {hit.transform.name}");
 
             if (hit.transform == player && !playerController.IsInvincible())
             {
