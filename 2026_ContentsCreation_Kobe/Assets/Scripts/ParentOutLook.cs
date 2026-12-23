@@ -142,7 +142,7 @@ public class ParentOutLook : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player") && !playerController.IsInvincible())
         {
             FieldProcess();
         }
@@ -151,6 +151,7 @@ public class ParentOutLook : MonoBehaviour
 
     void FieldProcess()
     {
+        Debug.Log("åüèo");
         // êeÇ®âªÇØí‚é~
         navMeshRoute.StopMove();
         isStopping = true;
