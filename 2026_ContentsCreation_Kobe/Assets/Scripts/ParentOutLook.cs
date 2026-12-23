@@ -33,10 +33,6 @@ public class ParentOutLook : MonoBehaviour
 
     bool IsFound = false;
 
-   
-
-    bool　onTriggerEnter = false;
-
     //private float originSpeed;//元のスピード
 
 
