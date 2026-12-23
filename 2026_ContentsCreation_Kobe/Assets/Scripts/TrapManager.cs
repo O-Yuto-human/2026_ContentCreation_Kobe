@@ -1,23 +1,27 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TrapManager : MonoBehaviour
 {
+    //ーー定数宣言ーーーー
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
     const float EFFECTIVE_RANGE = 5.0f; // 効果範囲
     const int TRAP_SCORE = 300;
 
-    private int addScore = 0;
 
+    //ーーー変数宣言ーーー
+    private int addScore = 0;   //追加するスコア
     bool isCoolingDown = false; // クールタイム中かどうか
 
-    void Start()
-    {
-    }
+    GameObject effect;
 
-    // トラップを発動する関数
+    //ーーー参照型変数宣言ーーー
+    [SerializeField]EffectManager effectManager;
+
+    // トラップを発動する
     public int TrapActivate(string trap_type)
     {
         if (isCoolingDown)
@@ -31,6 +35,7 @@ public class TrapManager : MonoBehaviour
         {
             case "Phone":
                 Debug.Log("電話を鳴らした");
+                PhoneActivate();
                 break;
 
             case "LightDown":
@@ -104,9 +109,21 @@ public class TrapManager : MonoBehaviour
     private IEnumerator CooltimeRoutine()
     {
         isCoolingDown = true;
-
+        
         yield return new WaitForSeconds(TRAP_COOLTIME);
 
         isCoolingDown = false;
+    }
+
+    void PhoneActivate()
+    {
+        float timer = 0.0f; 
+        effect = effectManager.ShowLandline(transform);
+        while (timer > 3.0f)
+        {
+            timer += Time.deltaTime;
+            effectManager.HideEffect(effect);
+        }
+
     }
 }
