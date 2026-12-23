@@ -42,14 +42,12 @@ public class ParentOutLook : MonoBehaviour
 
 
 
-    public event Action OnPlayerFound;//「プレイヤーを見つけた」ことを他のスクリプトへ通知するイベントのようなもの
+    public event Action OnPlayerFound;  //親お化けがプレイヤーを見つけた際のイベント
 
-    
 
-    
+
 
     void Start()
-
     {
 
         navMeshRoute = GetComponent<NavMeshRoute>();//NavMeshRouteを取得
@@ -157,10 +155,9 @@ public class ParentOutLook : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !playerController.IsInvincible())
-        {
+       if(other.CompareTag("Player"))
+       {
             FieldProcess();
-        }
-        
+       }   
     }
 }
