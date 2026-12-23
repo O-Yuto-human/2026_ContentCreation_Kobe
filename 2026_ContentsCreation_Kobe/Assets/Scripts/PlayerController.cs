@@ -137,15 +137,10 @@ public class PlayerController : MonoBehaviour
 
         float freezeTime = 0.0f;
 
-        if (life == 2)
+        if (life == 2 || life == 1)
         {
             freezeTime = 5.0f;
         }
-        else if (life == 1)
-        {
-            freezeTime = 10.0f;
-        }
-
 
         if (freezeTime > 0.0f)      
         {
