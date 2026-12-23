@@ -62,8 +62,6 @@ public class ParentOutLook : MonoBehaviour
      void Update()
     {
         CheckSight();
-        ShowAngryMark();//エフェクトを表示させる関数
-        HideAngryMark();//エフェクトを削除させる関数
     }
 
 
@@ -163,31 +161,21 @@ public class ParentOutLook : MonoBehaviour
         navMeshRoute.StopMove();
         isStopping = true;
 
-        if (angryEffect == null)
-        {
-            angryEffect = effectManager.ShowAngry(transform);
-        }
+        
+
         OnPlayerFound?.Invoke();
+
+        StartCoroutine(EffectCoroutine());
     }
 
-    void ShowAngryMark()
+    private IEnumerator EffectCoroutine()
     {
-        if (playerController.IsInvincible())
-        {
-            if (angryEffect == null)
-            {
-                angryEffect = effectManager.ShowAngry(transform);
-            }
-        }
+        angryEffect = effectManager.ShowAngry(transform);
+        yield return new WaitForSeconds(1.0f);
+
+        effectManager.HideEffect(angryEffect);
     }
 
-    void HideAngryMark()
-    {
-        if (angryEffect != null)
-        {
-            effectManager.HideEffect(angryEffect);
-            angryEffect = null;
-        }
-    }
     
+
 }
