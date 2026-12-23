@@ -20,6 +20,8 @@ public class HumanAI : MonoBehaviour
     float normalSpeed = 1.0f;
     bool isInvincible = false;
 
+    const int humanType = 2;
+
     bool canStartFleeCoroutine = true;
     bool canStartPatrolCoroutine = true;
     bool isFleeing;
@@ -31,6 +33,9 @@ public class HumanAI : MonoBehaviour
     [SerializeField] SpawnSystem spawnSystem = null;
     [SerializeField] EffectManager effectManager = null;
     [SerializeField] SpriteRenderer spriteRenderer = null;
+    [SerializeField] Animator animator = null;
+    [SerializeField] GameObject maleModel = null;
+    [SerializeField] GameObject femaleModel = null;
 
     Coroutine patrolCoroutine;
     NavMeshAgent navMeshAgent;
@@ -51,10 +56,17 @@ public class HumanAI : MonoBehaviour
         {
             humanStates = HumanStates.Hidden;
         }
+        RandomModel();
     }
 
     void Update()
     {
+
+        if (animator != null)
+        {
+            animator.SetBool("IsWalking", navMeshAgent.velocity.magnitude > 0.01f); // ˆÚ“®‘¬“x‚ğ‹‚ß‚é
+        }
+
         switch (humanStates)
         {
         case HumanStates.Hidden:
@@ -94,6 +106,23 @@ public class HumanAI : MonoBehaviour
             spawnSystem.Respawn(this);
             break;
             }
+    }
+
+    void RandomModel()
+    {
+        bool isMale = Random.Range(0, humanType) == 0; // Random‚Æif‚ğ“¯‚É
+
+        maleModel.SetActive(isMale);
+        femaleModel.SetActive(!isMale);
+
+        if (isMale)
+        {
+            animator = maleModel.GetComponent<Animator>();
+        }
+        else
+        {
+            animator = femaleModel.GetComponent<Animator>();
+        }
     }
 
     public int HumanMoveSystem()
@@ -231,6 +260,7 @@ public class HumanAI : MonoBehaviour
         canStartFleeCoroutine = true;
         canStartPatrolCoroutine = true;
         isFleeing = false;
+        RandomModel();
 
         if (CompareTag("Human"))
         {

@@ -336,10 +336,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1985473175}
     - target: {fileID: 7548801749471199241, guid: b0c1e06b09fec264396413b398df050c, type: 3}
-      propertyPath: destinations.Array.size
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 7548801749471199241, guid: b0c1e06b09fec264396413b398df050c, type: 3}
       propertyPath: 'exitPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1788718501}
@@ -447,8 +443,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: HiddenHuman
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7843464415906304601, guid: b0c1e06b09fec264396413b398df050c, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1018,6 +1013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParentOutLook
   navMeshRoute: {fileID: 0}
   playerController: {fileID: 1985473175}
+  effectManager: {fileID: 82534504}
   player: {fileID: 1985473179}
 --- !u!114 &252930241
 MonoBehaviour:
@@ -3428,11 +3424,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 3cd9ba7261b612f47ab76639e3f55aca, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 4be00c30e52168d4796412687a362b6f, type: 2}
+      objectReference: {fileID: 2100000, guid: bb9488765317c0a49ad602e7571f2574, type: 2}
     - target: {fileID: -7511558181221131132, guid: 3cd9ba7261b612f47ab76639e3f55aca, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: bb9488765317c0a49ad602e7571f2574, type: 2}
+      objectReference: {fileID: 2100000, guid: 4be00c30e52168d4796412687a362b6f, type: 2}
     - target: {fileID: 919132149155446097, guid: 3cd9ba7261b612f47ab76639e3f55aca, type: 3}
       propertyPath: m_Name
       value: HumanB
@@ -3604,10 +3600,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1985473175}
     - target: {fileID: 4580484891504188055, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
-      propertyPath: destinations.Array.size
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 4580484891504188055, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
       propertyPath: 'exitPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1788718501}
@@ -3671,20 +3663,7 @@ PrefabInstance:
       propertyPath: 'destinations.Array.data[12]'
       value: 
       objectReference: {fileID: 876041826}
-    - target: {fileID: 6001110197740138576, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6001110197740138576, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6001110197740138576, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3678095061520507770, guid: c08b1267dd5dc554d91dca21f5877462, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

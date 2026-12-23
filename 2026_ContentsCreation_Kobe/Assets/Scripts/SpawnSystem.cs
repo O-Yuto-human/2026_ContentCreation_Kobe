@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 public class SpawnSystem : MonoBehaviour
 {
     int[] spawnNum;
@@ -19,6 +20,10 @@ public class SpawnSystem : MonoBehaviour
     [SerializeField] SEManager seManager;
     [SerializeField] PlayerController playerController;
     [SerializeField] EffectManager effectManager;
+
+    // 人間をキーにして、スポーン地点の番号を保存できる連想配列
+    // キーの型、値の型
+    Dictionary<HumanAI, int> hiddenSpawnIndices = new Dictionary<HumanAI, int>();
 
     void Start()
     {
@@ -55,6 +60,11 @@ public class SpawnSystem : MonoBehaviour
                 obj = Instantiate(hiddenHumanPrefab, spawnPos4HH[spawnNum[i]].position, Quaternion.identity);
             }
             HumanAI humanAI = obj.GetComponent<HumanAI>();
+
+            if (i >= normalHumanNum)
+            {
+                hiddenSpawnIndices[humanAI] = spawnNum[i];
+            }
             humanAI.Initialize(destinations, exitPoints, seManager, playerController, effectManager,this);
         }
     }
@@ -66,6 +76,13 @@ public class SpawnSystem : MonoBehaviour
 
     private IEnumerator RespawnCoroutine(HumanAI _human)
     {
+        if (_human.CompareTag("HiddenHuman"))
+        {
+            int index = hiddenSpawnIndices[_human];
+
+            isUsed4HH[index] = false;
+        }
+
         _human.gameObject.SetActive(false);
 
         yield return new WaitForSeconds(3.0f);
@@ -77,10 +94,22 @@ public class SpawnSystem : MonoBehaviour
         }
         else if (_human.CompareTag("HiddenHuman"))
         {
-            _human.transform.position =
-                spawnPos4HH[Random.Range(0, spawnPos4HH.Length)].position;
-        }
+            int index;
 
+            do
+            {
+                index = Random.Range(0, spawnPos4HH.Length);
+            }
+            while (isUsed4HH[index]);
+
+            // 新しい地点を使用中に
+            isUsed4HH[index] = true;
+
+            // 使用地点の情報を更新
+            hiddenSpawnIndices[_human] = index;
+
+            _human.transform.position = spawnPos4HH[index].position;
+        }
         _human.gameObject.SetActive(true);
         _human.ResetState();
     }
