@@ -14,12 +14,9 @@ public class PlayerController : MonoBehaviour
 
     //-------変数宣言-------
     [SerializeField] private GameObject cameraObject = null;    // 視点移動のカメラオブジェクト取得用
-    int addScore = 0;                   //スコア加算用の変数
+    private int addScore = 0;                   //スコア加算用の変数
 
     float p2eDistance = 0.0f;           //現在のプレイヤーと対象との距離
-
-
-
 
     bool isFreeze = false;              //プレイヤーの硬直判定を管理する変数(false = 移動可能)
     bool isInvincible = false;          //無敵判定(false = 被弾可)
@@ -27,13 +24,14 @@ public class PlayerController : MonoBehaviour
     Vector3 enemyPos = Vector3.zero;    //敵の座標
     GameObject currentTarget = null;    //現在最も近いターゲット
     GameObject targetHuman = null;      //インタラクト時のターゲット
+    GameObject effect;
 
     private Rigidbody rb;               //物理演算移用の変数
 
     //参照型変数
-    [SerializeField]GameManager gameManager;
-    [SerializeField]ScoreManager scoreManager;
-    [SerializeField]EffectManager effectManager;
+    [SerializeField]GameManager gameManager = null;
+    [SerializeField]ScoreManager scoreManager = null;
+    [SerializeField]EffectManager effectManager = null;
 
     private void Start()
     {
@@ -59,8 +57,6 @@ public class PlayerController : MonoBehaviour
             {
                 Surprised();
             }
-
-
         }
     }
     private void FixedUpdate()
@@ -105,11 +101,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             // 入力がない場合、物理演算による横方向の速度を停止
-            rb.linearVelocity = new Vector3(
-                0f,
-                rb.linearVelocity.y,
-                0f
-            );
+            rb.linearVelocity = new Vector3(0f,rb.linearVelocity.y,0f);
         }
     }
 
@@ -142,6 +134,7 @@ public class PlayerController : MonoBehaviour
 
     public void WasFound(int life)
     {
+
         float freezeTime = 0.0f;
 
         if (life == 2)
@@ -156,16 +149,23 @@ public class PlayerController : MonoBehaviour
 
         if (freezeTime > 0.0f)      
         {
-            StartCoroutine(FreezeCoroutine(freezeTime));
-            Invincible(freezeTime + INVINCIBLE_TIME);
+            StartCoroutine(FreezeCoroutine(freezeTime));    //コルーチン処理(一時停止)
+            Invincible(freezeTime + INVINCIBLE_TIME);       //無敵時間
         }
     }
 
     // 一定時間プレイヤーを硬直させるコルーチン
     private IEnumerator FreezeCoroutine(float duration)
     {
+        effect = effectManager.ShowParentFoundOut(transform);
         isFreeze = true;
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(1.0f);
+        effectManager.HideEffect(effect);
+
+        effect = effectManager.ShowParentOutFoundDown(transform);    //エフェクト表示
+        yield return new WaitForSeconds(duration - 1);  //コルーチン動作(硬直時間 - １秒)
+        effectManager.HideEffect(effect);
+
         isFreeze = false;
     }
 

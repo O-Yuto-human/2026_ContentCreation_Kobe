@@ -100,7 +100,12 @@ public class TitleManager : MonoBehaviour
                 break;
 
             case ButtonType.EXIT:
-                Debug.Log("ゲーム終了");
+                Application.Quit();
+
+                // Unityエディタ上でのテストプレイ時でも自動で停止させる
+                #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
                 break;
 
             case ButtonType.HELP:
