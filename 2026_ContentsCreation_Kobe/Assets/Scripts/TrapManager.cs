@@ -19,7 +19,14 @@ public class TrapManager : MonoBehaviour
     GameObject effect;
 
     //ーーー参照型変数宣言ーーー
-    [SerializeField]EffectManager effectManager;
+    EffectManager effectManager;
+    SEManager seManager; 
+
+    private void Start()
+    {
+        effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
+        seManager = GameObject.Find("EffectManager").GetComponent<SEManager>();
+    }
 
     // トラップを発動する
     public int TrapActivate(string trap_type)
@@ -115,15 +122,24 @@ public class TrapManager : MonoBehaviour
         isCoolingDown = false;
     }
 
-    void PhoneActivate()
+    private void PhoneActivate()
     {
-        float timer = 0.0f; 
-        effect = effectManager.ShowLandline(transform);
-        while (timer > 3.0f)
-        {
-            timer += Time.deltaTime;
-            effectManager.HideEffect(effect);
-        }
+        StartCoroutine(PhoneActivateCoroutine());
+    }
 
+    private IEnumerator PhoneActivateCoroutine()
+    {
+        // 電話のエフェクトを表示
+        effect = effectManager.ShowLandline(transform);
+
+        // 3秒間待機
+        yield return new WaitForSeconds(3.0f);
+
+        // エフェクトを削除
+        if (effect != null)
+        {
+            effectManager.HideEffect(effect);
+            effect = null;
+        }
     }
 }
