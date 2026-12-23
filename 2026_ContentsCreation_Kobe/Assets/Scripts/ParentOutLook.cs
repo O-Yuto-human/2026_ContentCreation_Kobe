@@ -140,7 +140,7 @@ public class ParentOutLook : MonoBehaviour
     {
         if(collision.transform == player)
         {
-            return;
+            
         }
         return;
         

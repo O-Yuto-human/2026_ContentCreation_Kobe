@@ -16,7 +16,7 @@ public class ResultManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        EventSystem.current.SetSelectedGameObject(playButton.gameObject);
+       // EventSystem.current.SetSelectedGameObject(playButton.gameObject);
     }
 
 
@@ -38,12 +38,17 @@ public class ResultManager : MonoBehaviour
 
         if (Gamepad.current.buttonEast.wasPressedThisFrame)
         {
-            Button button = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
+            ChangeScene();
+        }
+    }
 
-            if (button != null)
-            {
-                button.onClick.Invoke();
-            }
+    private void ChangeScene()
+    {
+        Button button = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
+
+        if (button != null)
+        {
+            button.onClick.Invoke();
         }
     }
 
