@@ -25,16 +25,17 @@ public class TimerManager : MonoBehaviour
         timerUI.Timer(minutes, seconds);
     }
 
-    void TimerCalc() // タプル(2個値を返す)
+    void TimerCalc()
     {
         if (timer > 0)
         {
             timer -= Time.deltaTime;
-        }
-        else if (timer <= 0)
-        {
-            timer = 0;
-            OnTimeUp?.Invoke(); // null条件演算子 左辺がif(!null)→右辺実行
+
+            if (timer <= 0)
+            {
+                timer = 0;
+                OnTimeUp?.Invoke(); // null条件演算子 左辺がif(!null)→右辺実行
+            }
         }
 
         if (timer <= 90 && !hasPlayedTimeElapsed)

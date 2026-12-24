@@ -39,6 +39,14 @@ public class SEManager : MonoBehaviour
         _source.Play();
     }
 
+    public void StopWalkHuman(AudioSource _source)
+    {
+        if (_source.clip == walkHuman)
+        {
+            _source.Stop();
+        }
+    }
+
     public void PlayStartle(AudioSource _source)
     {
         _source.PlayOneShot(startle[Random.Range(0, startle.Length)]);
