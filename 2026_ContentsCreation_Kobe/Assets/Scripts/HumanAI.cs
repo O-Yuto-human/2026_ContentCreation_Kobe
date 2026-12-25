@@ -65,7 +65,9 @@ public class HumanAI : MonoBehaviour
     {
         if (animator != null)
         {
-            animator.SetBool("IsWalking", navMeshAgent.velocity.magnitude > 0.01f); // 移動速度を求める
+            bool isMoving = navMeshAgent.velocity.magnitude > 0.01f; // 移動速度
+            animator.SetBool("IsWalking", humanStates == HumanStates.Patrol && isMoving);
+            animator.SetBool("IsRunning", humanStates == HumanStates.Flee && isFleeing);
         }
 
         switch (humanStates)
@@ -187,6 +189,7 @@ public class HumanAI : MonoBehaviour
     public IEnumerator FleeCoroutine() // コルーチン 処理の途中で停止ができる。IEnumerator コルーチンを作るときに使う戻り値の型
     {
         navMeshAgent.isStopped = true;
+        animator.SetTrigger("Surprised");
         effect = effectManager.ShowSurprised(transform);
 
         yield return new WaitForSeconds(1.0f); // yield 処理を一時中断、呼び出し元に制御を返す
@@ -298,6 +301,11 @@ public class HumanAI : MonoBehaviour
         isFleeing = false;
         stuckTimer = 0;
         RandomModel();
+
+        animator.Rebind(); // Animatorのバインドを再構築し、アニメーションの状態を初期化
+        animator.SetBool("IsWalking", false);
+        animator.SetBool("IsRunning", false);
+        animator.ResetTrigger("Surprised");
 
         if (CompareTag("Human"))
         {
