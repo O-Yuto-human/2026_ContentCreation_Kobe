@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]GameManager gameManager = null;
     [SerializeField]ScoreManager scoreManager = null;
     [SerializeField]EffectManager effectManager = null;
+    [SerializeField]SEManager soundManager = null; 
 
     private void Start()
     {
@@ -216,18 +217,16 @@ public class PlayerController : MonoBehaviour
             switch (currentTarget.tag)
             {
                 case "Human":
-                    //Debug.Log("人間を驚かせた");
                     addScore = 100;
+                    //soundManager.PlayStartle();
                     break;
 
                 case "HiddenHuman":
-                    //Debug.Log("隠れている人間を驚かせた");
                     addScore = 200;
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
                     break;
 
                 case "Trap":
-                    //Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
                     break;
                 default:
