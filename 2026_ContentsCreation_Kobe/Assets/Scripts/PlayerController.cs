@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 
     private const float INTERACT_DISTANCE = 3.0f;   //インタラクト可能な距離
     private const float INVINCIBLE_TIME = 5.0f;     //無敵時間
-    private const float MOVE_SPEED = 7.0f;    //移動速度
+    private const float MOVE_SPEED = 4.0f;    //移動速度
 
     //-------変数宣言-------
     [SerializeField] private GameObject cameraObject = null;    // 視点移動のカメラオブジェクト取得用
