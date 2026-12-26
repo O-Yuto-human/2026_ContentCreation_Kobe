@@ -4,7 +4,7 @@ using UnityEngine;
 public class ScoreUI : MonoBehaviour
 {
     [SerializeField]
-    private TMP_Text scoreUI;
+    private TextMeshProUGUI scoreUI = null;
 
     [SerializeField]
     ScoreManager scoreManager;
@@ -14,7 +14,7 @@ public class ScoreUI : MonoBehaviour
     void Update()
     {
          
-        scoreUI.text = "Score:" + scoreManager.GetScore();
+        scoreUI.text = "Score" + scoreManager.GetScore();
 
     }  
     
