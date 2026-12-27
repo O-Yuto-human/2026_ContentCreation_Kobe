@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] LifeUI lifeUI = null;
     [SerializeField] SEManager seManager = null;
     [SerializeField] TimerManager timerManager = null;
+    [SerializeField] ControllerManager controllerManager = null;
 
     SceneController sceneController;
 
@@ -27,24 +29,8 @@ public class GameManager : MonoBehaviour
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");
-            QuitGame();
+            controllerManager.QuitGame();
         }
-        if (Gamepad.current == null)
-        {
-            Debug.Log("コントローラーが接続されていません");
-            QuitGame();
-        }
-    }
-
-    void QuitGame()
-    {
-        // アプリを終了
-        Application.Quit();
-
-        // Unityエディタ上でのテストプレイ時でも自動で停止させる
-        #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-        #endif
     }
 
     // イベントへの関数登録
