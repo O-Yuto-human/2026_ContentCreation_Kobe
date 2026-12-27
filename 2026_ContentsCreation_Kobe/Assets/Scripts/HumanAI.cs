@@ -14,10 +14,11 @@ public class HumanAI : MonoBehaviour
 
     HumanStates humanStates;
 
-    int num = 0;
+    int num = -1;
     int exitNum = 0;
-    float escapeSpeed = 6.0f;
-    float normalSpeed = 1.0f;
+    float escapeSpeed = 6;
+    float normalSpeed = 3;
+    float stuckTimer = 0;
     bool isInvincible = false;
 
     const int humanType = 2;
@@ -57,14 +58,16 @@ public class HumanAI : MonoBehaviour
             humanStates = HumanStates.Hidden;
         }
         RandomModel();
+        navMeshAgent.speed = normalSpeed;
     }
 
     void Update()
     {
-
         if (animator != null)
         {
-            animator.SetBool("IsWalking", navMeshAgent.velocity.magnitude > 0.01f); // 移動速度を求める
+            bool isMoving = navMeshAgent.velocity.magnitude > 0.01f; // 移動速度
+            animator.SetBool("IsWalking", humanStates == HumanStates.Patrol && isMoving);
+            animator.SetBool("IsRunning", humanStates == HumanStates.Flee && isFleeing);
         }
 
         switch (humanStates)
@@ -75,12 +78,20 @@ public class HumanAI : MonoBehaviour
             break;
 
         case HumanStates.Patrol:
-            seManager.PlayWalkHuman(source);
+                if (navMeshAgent.velocity.magnitude > 0.01f)
+                {
+                    seManager.PlayWalkHuman(source);
+                }
+                else
+                {
+                    seManager.StopWalkHuman(source);
+                }
 
             if (HumanMoveSystem() != -1 && canStartPatrolCoroutine)
-            {
-                patrolCoroutine = StartCoroutine(PatrolCoroutine());
-            }
+                {
+                    patrolCoroutine = StartCoroutine(PatrolCoroutine());
+                }
+            CheckStuck();
             ToFlee();
             break;
 
@@ -134,7 +145,6 @@ public class HumanAI : MonoBehaviour
             navMeshAgent.remainingDistance <=   // 目的地までの残りの距離
             navMeshAgent.stoppingDistance)      // 目的地に到着したとみなす距離
         {
-            num = Random.Range(0, destinations.Length); // 将来性を踏まえて、数字ではなく変数で
             return num;
         }
         else
@@ -147,7 +157,13 @@ public class HumanAI : MonoBehaviour
 
     public void SetRandomDestination()
     {
-        num = Random.Range(0, destinations.Length);
+        int nextNum = Random.Range(0, destinations.Length);
+
+        while(nextNum == num)
+        {
+            nextNum = Random.Range(0, destinations.Length);
+        }
+        num = nextNum;
         // NavMeshAgentに、指定した座標まで移動する目的地を設定する
         navMeshAgent.SetDestination(destinations[num].position);
     }
@@ -173,6 +189,7 @@ public class HumanAI : MonoBehaviour
     public IEnumerator FleeCoroutine() // コルーチン 処理の途中で停止ができる。IEnumerator コルーチンを作るときに使う戻り値の型
     {
         navMeshAgent.isStopped = true;
+        animator.SetTrigger("Surprised");
         effect = effectManager.ShowSurprised(transform);
 
         yield return new WaitForSeconds(1.0f); // yield 処理を一時中断、呼び出し元に制御を返す
@@ -200,6 +217,27 @@ public class HumanAI : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    void CheckStuck()
+    {
+        if (!navMeshAgent.pathPending &&
+            !navMeshAgent.isStopped &&
+            navMeshAgent.remainingDistance > navMeshAgent.stoppingDistance &&
+            navMeshAgent.velocity.magnitude < 0.01f)
+        {
+            stuckTimer += Time.deltaTime;
+            if ( stuckTimer >= 3.0f)
+            {
+                Debug.Log("スタック検知：目的地再設定", gameObject);
+                SetRandomDestination();
+                stuckTimer = 0;
+            }
+        }
+        else
+        {
+            stuckTimer = 0;
+        }
     }
 
     public bool ReturnInvincible()
@@ -256,11 +294,18 @@ public class HumanAI : MonoBehaviour
 
     public void ResetState()
     {
+        navMeshAgent.speed = normalSpeed;
         isInvincible = false;
         canStartFleeCoroutine = true;
         canStartPatrolCoroutine = true;
         isFleeing = false;
+        stuckTimer = 0;
         RandomModel();
+
+        animator.Rebind(); // Animatorのバインドを再構築し、アニメーションの状態を初期化
+        animator.SetBool("IsWalking", false);
+        animator.SetBool("IsRunning", false);
+        animator.ResetTrigger("Surprised");
 
         if (CompareTag("Human"))
         {

@@ -20,12 +20,12 @@ public class TrapManager : MonoBehaviour
 
     //ーーー参照型変数宣言ーーー
     EffectManager effectManager;
-    SEManager seManager; 
+    [SerializeField] SEManager soundManager; 
 
     private void Start()
     {
         effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
-        seManager = GameObject.Find("EffectManager").GetComponent<SEManager>();
+        //seManager = GameObject.Find("EffectManager").GetComponent<SEManager>();
     }
 
     // トラップを発動する
@@ -124,6 +124,7 @@ public class TrapManager : MonoBehaviour
 
     private void PhoneActivate()
     {
+        soundManager.PlayEvent1();
         StartCoroutine(PhoneActivateCoroutine());
     }
 

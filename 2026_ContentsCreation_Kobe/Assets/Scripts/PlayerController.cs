@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 
     private const float INTERACT_DISTANCE = 3.0f;   //インタラクト可能な距離
     private const float INVINCIBLE_TIME = 5.0f;     //無敵時間
-    private const float MOVE_SPEED = 7.0f;    //移動速度
+    private const float MOVE_SPEED = 4.0f;    //移動速度
 
     //-------変数宣言-------
     [SerializeField] private GameObject cameraObject = null;    // 視点移動のカメラオブジェクト取得用
@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]GameManager gameManager = null;
     [SerializeField]ScoreManager scoreManager = null;
     [SerializeField]EffectManager effectManager = null;
+    [SerializeField]SEManager soundManager = null; 
 
     private void Start()
     {
@@ -216,18 +217,16 @@ public class PlayerController : MonoBehaviour
             switch (currentTarget.tag)
             {
                 case "Human":
-                    //Debug.Log("人間を驚かせた");
                     addScore = 100;
+                    //soundManager.PlayStartle();
                     break;
 
                 case "HiddenHuman":
-                    //Debug.Log("隠れている人間を驚かせた");
                     addScore = 200;
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
                     break;
 
                 case "Trap":
-                    //Debug.Log("トラップを起動した");
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
                     break;
                 default:
