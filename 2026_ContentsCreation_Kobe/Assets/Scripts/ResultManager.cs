@@ -47,28 +47,21 @@ public class ResultManager : MonoBehaviour
         if (Gamepad.current == null)
             return;
 
-        if (canChangeScene)
-        {
-            if (Gamepad.current.dpad.left.wasPressedThisFrame)
-                EventSystem.current.SetSelectedGameObject(playButton.gameObject);
-
-            if (Gamepad.current.dpad.right.wasPressedThisFrame)
-                EventSystem.current.SetSelectedGameObject(titleButton.gameObject);
-
-            if (Gamepad.current.buttonEast.wasPressedThisFrame)
-                ChangeScene();
-        }
+        
     }
 
     private void ChangeScene()
     {
-        
-        Button button = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
+
+        GameObject selected = EventSystem.current.currentSelectedGameObject;
+
+        if (selected == null)
+            return;
+
+        Button button = selected.GetComponent<Button>();
 
         if (button != null)
-        {
             button.onClick.Invoke();
-        }
     }
 
     private void UpdateButtonState()
