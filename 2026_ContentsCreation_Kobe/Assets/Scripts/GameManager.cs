@@ -22,10 +22,7 @@ public class GameManager : MonoBehaviour
         sceneController = GetComponent<SceneController>();
         ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
 
-        if (scoreManager != null)
-        {
-            scoreManager.ResetScore();
-        }
+       
         if (cameraObject == null)
         {
             Debug.Log("カメラオブジェクトが設定されていません");

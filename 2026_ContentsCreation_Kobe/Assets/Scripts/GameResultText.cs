@@ -35,6 +35,7 @@ public class GameResultText : MonoBehaviour
             score = scoreManager.GetScore();
         }
         
+
         // ƒ‰ƒ“ƒN”»’è
         if (score >= 1000)
             rank = 0;

@@ -30,6 +30,7 @@ public class ScoreManager : MonoBehaviour
 
     public void ResetScore()
     {
+        Debug.Log("ResetScore");
         score = 0;
     }
 }

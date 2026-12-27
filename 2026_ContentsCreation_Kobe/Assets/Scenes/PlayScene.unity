@@ -3771,7 +3771,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreUI
   scoreUI: {fileID: 279654655}
-  scoreManager: {fileID: 719683095}
 --- !u!1001 &732641112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8982,6 +8981,10 @@ PrefabInstance:
     - target: {fileID: 926649631051300274, guid: 13491a2fd9464f141834803d271c0fcd, type: 3}
       propertyPath: m_Name
       value: ControllerManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 926649631051300274, guid: 13491a2fd9464f141834803d271c0fcd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3023938280454597295, guid: 13491a2fd9464f141834803d271c0fcd, type: 3}
       propertyPath: m_LocalPosition.x

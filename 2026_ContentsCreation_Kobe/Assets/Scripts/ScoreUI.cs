@@ -4,11 +4,9 @@ using UnityEngine;
 public class ScoreUI : MonoBehaviour
 {
     [SerializeField]
-    private TextMeshProUGUI scoreUI = null;
+    TextMeshProUGUI scoreUI = null;
 
-    [SerializeField]
-    ScoreManager scoreManager;
-
+    private ScoreManager scoreManager;
 
     void Start()
     {
@@ -16,7 +14,7 @@ public class ScoreUI : MonoBehaviour
     }
     void Update()
     {
-        if (scoreManager != null)
+        if (scoreManager == null)
             return;
 
 
