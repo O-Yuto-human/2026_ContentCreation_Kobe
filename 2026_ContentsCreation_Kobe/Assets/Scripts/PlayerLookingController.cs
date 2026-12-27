@@ -8,7 +8,7 @@ public class PlayerLookingController : MonoBehaviour
 
     // カメラ設定
     const float DISTANCE = 1.5f;
-    const float SENSITIVITY = 0.5f;
+    //const float SENSITIVITY = 0.5f;
 
     private float yRotation = 0.0f;
 
@@ -16,6 +16,8 @@ public class PlayerLookingController : MonoBehaviour
 
     private float cameraOffsetY = -0.5f;   //カメラの位置
     private float lookTargetY = -0.3f;     //カメラの注視点
+
+    [SerializeField]float SENSITIVITY = 0.5f;
 
     void Start()
     {
