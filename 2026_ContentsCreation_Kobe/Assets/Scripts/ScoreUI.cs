@@ -8,13 +8,19 @@ public class ScoreUI : MonoBehaviour
 
     [SerializeField]
     ScoreManager scoreManager;
-  
 
-    
+
+    void Start()
+    {
+        scoreManager = FindAnyObjectByType<ScoreManager>();
+    }
     void Update()
     {
-         
-        scoreUI.text = "スコア" + scoreManager.GetScore();
+        if (scoreManager != null)
+            return;
+            scoreUI.text = $"<size=70%>スコア</size>\n" + scoreManager.GetScore();
+        
+        
 
     }  
     

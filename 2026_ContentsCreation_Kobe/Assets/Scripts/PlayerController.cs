@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();   
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
-
+        scoreManager = FindAnyObjectByType<ScoreManager>();
         //カメラがプレイヤーに付いていないとき、ゲームを終了する
         if (cameraObject == null)
         {
@@ -228,7 +228,7 @@ public class PlayerController : MonoBehaviour
 
                 case "Trap":
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
-                    break;
+                    break;  
                 default:
                     Debug.Log("検索エラー");
                     addScore = 0;

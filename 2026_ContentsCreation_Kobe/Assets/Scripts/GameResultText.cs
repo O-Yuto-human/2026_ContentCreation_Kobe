@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 
 public class GameResultText : MonoBehaviour
@@ -27,9 +28,11 @@ public class GameResultText : MonoBehaviour
         scoreManager = FindFirstObjectByType<ScoreManager>();
 
 
-
-        score = scoreManager.GetScore();
-
+        if(scoreManager != null)
+        {
+            score = scoreManager.GetScore();
+        }
+        
         // ƒ‰ƒ“ƒN”»’è
         if (score >= 1000)
             rank = 0;
@@ -50,6 +53,8 @@ public class GameResultText : MonoBehaviour
             case 3: rankLetter = "C"; break;
             case 4: rankLetter = "D"; break;
         }
+
+       
     }
 
     void Update()
