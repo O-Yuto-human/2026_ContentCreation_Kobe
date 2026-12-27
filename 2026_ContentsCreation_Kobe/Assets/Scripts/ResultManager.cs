@@ -11,41 +11,58 @@ public class ResultManager : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button titleButton;
 
-
+    private float timer;
+    private bool canChangeScene = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        EventSystem.current.SetSelectedGameObject(playButton.gameObject);
+
+        EventSystem.current.SetSelectedGameObject(null);
+
+        playButton.gameObject.SetActive(false);
+        titleButton.gameObject.SetActive(false);
     }
 
 
     // Update is called once per frame
     void Update()
     {
-        if (Gamepad.current == null)
-            return;
+        timer += Time.deltaTime;
 
-        if (Gamepad.current.dpad.left.wasPressedThisFrame)
+        if (timer >= 4f && !canChangeScene)
         {
+            canChangeScene = true;
+
+            playButton.gameObject.SetActive(true);
+            titleButton.gameObject.SetActive(true);
+
             EventSystem.current.SetSelectedGameObject(playButton.gameObject);
         }
 
-        if (Gamepad.current.dpad.right.wasPressedThisFrame)
-        {
-            EventSystem.current.SetSelectedGameObject(titleButton.gameObject);
-        }
+        // ボタンの見た目は毎フレーム更新
+        UpdateButtonState();
 
-        if (Gamepad.current.buttonEast.wasPressedThisFrame)
-        {
-            ChangeScene();
-        }
+        // ここから先だけゲームパッド入力を処理
+        if (Gamepad.current == null)
+            return;
 
-        UpdateButtonScale();
+        if (canChangeScene)
+        {
+            if (Gamepad.current.dpad.left.wasPressedThisFrame)
+                EventSystem.current.SetSelectedGameObject(playButton.gameObject);
+
+            if (Gamepad.current.dpad.right.wasPressedThisFrame)
+                EventSystem.current.SetSelectedGameObject(titleButton.gameObject);
+
+            if (Gamepad.current.buttonEast.wasPressedThisFrame)
+                ChangeScene();
+        }
     }
 
     private void ChangeScene()
     {
+        
         Button button = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
 
         if (button != null)
@@ -54,23 +71,28 @@ public class ResultManager : MonoBehaviour
         }
     }
 
-    private void UpdateButtonScale()
+    private void UpdateButtonState()
     {
+        
+
         GameObject selected = EventSystem.current.currentSelectedGameObject;
 
+        // 拡大
         playButton.transform.localScale =
-            selected == playButton.gameObject
-            ? Vector3.one * 1.2f
-            : Vector3.one;
+            selected == playButton.gameObject ? Vector3.one * 1.2f : Vector3.one;
 
         titleButton.transform.localScale =
-            selected == titleButton.gameObject
-            ? Vector3.one * 1.2f
-            : Vector3.one;
+            selected == titleButton.gameObject ? Vector3.one * 1.2f : Vector3.one;
     }
 
     public void LoadPlayScene()
     {
+        ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
+
+        if (scoreManager != null)
+        {
+            scoreManager.ResetScore();
+        }
         SceneManager.LoadScene("PlayScene");
     }
 

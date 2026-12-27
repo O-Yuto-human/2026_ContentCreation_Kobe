@@ -21,6 +21,8 @@ public class GameResultText : MonoBehaviour
     string rankLetter;
 
     float timer;
+
+    public bool IsResultFinished { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -66,9 +68,10 @@ public class GameResultText : MonoBehaviour
             scoreText.text = "Score\n" + score;
         }
 
-        if (timer >= 4f)
+        if (timer >= 4f && !IsResultFinished)
         {
             rankText.text = "rank\n" + rankLetter;
+            IsResultFinished = true;
         }
     }   
 }

@@ -18,11 +18,9 @@ public class ScoreUI : MonoBehaviour
     {
         if (scoreManager != null)
             return;
-            scoreUI.text = $"<size=70%>スコア</size>\n" + scoreManager.GetScore();
-        
-        
 
-    }  
-    
-    
+
+        scoreUI.text = $"<size=70%>スコア</size>\n" + scoreManager.GetScore();
+
+    }
 }
