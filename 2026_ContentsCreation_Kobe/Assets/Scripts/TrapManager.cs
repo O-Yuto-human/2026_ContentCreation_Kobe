@@ -57,9 +57,8 @@ public class TrapManager : MonoBehaviour
         // ターゲットを格納するリスト
         List<GameObject> targets = new List<GameObject>();
 
-        targets.AddRange(
-            GameObject.FindGameObjectsWithTag("Human")
-        );
+        targets.AddRange(GameObject.FindGameObjectsWithTag("Human"));
+        targets.AddRange(GameObject.FindGameObjectsWithTag("HiddenHuman"));
 
         // トラップの効果を受ける人間
         List<GameObject> affectedHumans = new List<GameObject>();
