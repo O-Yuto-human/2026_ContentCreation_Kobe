@@ -14,7 +14,7 @@ public class ScoreUI : MonoBehaviour
     void Update()
     {
          
-        scoreUI.text = "Score" + scoreManager.GetScore();
+        scoreUI.text = "ÉXÉRÉA" + scoreManager.GetScore();
 
     }  
     
