@@ -33,8 +33,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField]GameManager gameManager = null;
     [SerializeField]ScoreManager scoreManager = null;
     [SerializeField]EffectManager effectManager = null;
-    [SerializeField]SEManager soundManager = null; 
+    [SerializeField]SEManager soundManager = null;
 
+    [SerializeField]InputActionReference interactAction;
     private void Start()
     {
         rb = GetComponent<Rigidbody>();   
@@ -52,16 +53,12 @@ public class PlayerController : MonoBehaviour
     }
 
     private void Update()
+{
+    if (interactAction.action.WasPressedThisFrame())
     {
-        //プレイヤーの操作をUpdateで回す
-        if (isFreeze == false)
-        {
-            if (Gamepad.current != null && Gamepad.current.bButton.wasPressedThisFrame)
-            {
-                Surprised();
-            }
-        }
+        Surprised();
     }
+}
     private void FixedUpdate()
     {
         //硬直中でないとき、FixedUpdate(物理演算使用の為)で移動を回す
