@@ -6,10 +6,10 @@ public class HumanAI : MonoBehaviour
 {
     enum HumanStates
     {
-        Hidden,
-        Patrol,
-        Flee,
-        Escaped
+        HIDDEN,
+        PATROL,
+        FLEE,
+        ESCAPED
     }
 
     HumanStates humanStates;
@@ -20,8 +20,9 @@ public class HumanAI : MonoBehaviour
     float normalSpeed = 3;
     float stuckTimer = 0;
     bool isInvincible = false;
+    bool isMale = false;
 
-    const int humanType = 2;
+    const int HUMAN_TYPE = 2;
 
     bool canStartFleeCoroutine = true;
     bool canStartPatrolCoroutine = true;
@@ -51,11 +52,11 @@ public class HumanAI : MonoBehaviour
         if (CompareTag("Human"))
         {
             SetRandomDestination();
-            humanStates = HumanStates.Patrol;
+            humanStates = HumanStates.PATROL;
         }
         else if (CompareTag("HiddenHuman"))
         {
-            humanStates = HumanStates.Hidden;
+            humanStates = HumanStates.HIDDEN;
         }
         RandomModel();
         navMeshAgent.speed = normalSpeed;
@@ -66,18 +67,18 @@ public class HumanAI : MonoBehaviour
         if (animator != null)
         {
             bool isMoving = navMeshAgent.velocity.magnitude > 0.01f; // 移動速度
-            animator.SetBool("IsWalking", humanStates == HumanStates.Patrol && isMoving);
-            animator.SetBool("IsRunning", humanStates == HumanStates.Flee && isFleeing);
+            animator.SetBool("IsWalking", humanStates == HumanStates.PATROL && isMoving);
+            animator.SetBool("IsRunning", humanStates == HumanStates.FLEE && isFleeing);
         }
 
         switch (humanStates)
         {
-        case HumanStates.Hidden:
+        case HumanStates.HIDDEN:
             seManager.PlayHiddenHuman(source);
             ToFlee();
             break;
 
-        case HumanStates.Patrol:
+        case HumanStates.PATROL:
                 if (navMeshAgent.velocity.magnitude > 0.01f)
                 {
                     seManager.PlayWalkHuman(source);
@@ -95,25 +96,25 @@ public class HumanAI : MonoBehaviour
             ToFlee();
             break;
 
-        case HumanStates.Flee:
+        case HumanStates.FLEE:
             if (isFleeing)
             {
                 if (IsEscaped())
                 {
                     effectManager.HideEffect(effect); // 一旦エフェクトリセット
-                    humanStates = HumanStates.Escaped;
+                    humanStates = HumanStates.ESCAPED;
                 }
             }
             if (canStartFleeCoroutine)
             {
                 canStartFleeCoroutine = false;
-                seManager.PlayHumanReaction(source);
+                seManager.PlayHumanReaction(source, isMale);
                 StartCoroutine(FleeCoroutine()); // コルーチンを含んだ逃走処理開始
                 seManager.PlayEscapeHuman(source);
             }
             break;
 
-        case HumanStates.Escaped:
+        case HumanStates.ESCAPED:
             spawnSystem.Respawn(this);
             break;
             }
@@ -121,7 +122,7 @@ public class HumanAI : MonoBehaviour
 
     void RandomModel()
     {
-        bool isMale = Random.Range(0, humanType) == 0; // Randomとifを同時に
+        isMale = Random.Range(0, HUMAN_TYPE) == 0; // Randomとifを同時に
 
         maleModel.SetActive(isMale);
         femaleModel.SetActive(!isMale);
@@ -259,7 +260,7 @@ public class HumanAI : MonoBehaviour
 
     public void Flee() // トラップ用
     {
-        if (humanStates == HumanStates.Patrol || humanStates == HumanStates.Hidden)
+        if (humanStates == HumanStates.PATROL || humanStates == HumanStates.HIDDEN)
         {
             if (patrolCoroutine != null)
             {
@@ -267,7 +268,7 @@ public class HumanAI : MonoBehaviour
                 patrolCoroutine = null;
             }
             ChangeInvincibleMode();
-            humanStates = HumanStates.Flee;
+            humanStates = HumanStates.FLEE;
         }
     }
 
@@ -309,12 +310,12 @@ public class HumanAI : MonoBehaviour
 
         if (CompareTag("Human"))
         {
-            humanStates = HumanStates.Patrol;
+            humanStates = HumanStates.PATROL;
             SetRandomDestination();
         }
         else if (CompareTag("HiddenHuman"))
         {
-            humanStates = HumanStates.Hidden;
+            humanStates = HumanStates.HIDDEN;
         }
     }
 }
