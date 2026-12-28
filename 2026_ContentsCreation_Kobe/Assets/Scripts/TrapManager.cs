@@ -8,13 +8,14 @@ public class TrapManager : MonoBehaviour
 {
     //ーー定数宣言ーーーー
     const float TRAP_COOLTIME = 10.0f; // クールタイム（秒）
-    const float EFFECTIVE_RANGE = 5.0f; // 効果範囲
     const int TRAP_SCORE = 300;
 
 
     //ーーー変数宣言ーーー
     private int addScore = 0;   //追加するスコア
     bool isCoolingDown = false; // クールタイム中かどうか
+
+    float effectiveRange = 0.0f; // 効果範囲
 
     bool isLightdownOn = true;
     [SerializeField] GameObject lightdownOn;
@@ -47,16 +48,20 @@ public class TrapManager : MonoBehaviour
         {
             case "Phone":
                 Debug.Log("電話を鳴らした");
+                effectiveRange = 3.5f;
                 PhoneActivate();
                 break;
 
             case "LightDown":
                 Debug.Log("照明を消した");
+                effectiveRange = 2.5f;
                 LightDownActivate();
                 break;
 
             case "Coutellerie":
                 Debug.Log("カトラリーを動かした");
+                effectiveRange = 3.0f;
+                CoutrellerieActivate();
                 break;
         }
 
@@ -81,7 +86,7 @@ public class TrapManager : MonoBehaviour
             HumanAI humanAI = target.GetComponent<HumanAI>();
 
             // 効果範囲内かつ透明化していない場合
-            if (distance <= EFFECTIVE_RANGE &&
+            if (distance <= effectiveRange &&
                 humanAI != null &&
                 humanAI.ReturnInvincible() == false)
             {
@@ -118,7 +123,6 @@ public class TrapManager : MonoBehaviour
     }
 
     // クールタイムを管理するコルーチン
-    // クールタイムを管理するコルーチン
     private IEnumerator CooltimeRoutine(string trapType)
     {
         isCoolingDown = true;
@@ -134,12 +138,26 @@ public class TrapManager : MonoBehaviour
         isCoolingDown = false;
     }
 
+    //ーーーー各トラップの関数ーーーー
     private void PhoneActivate()
     {
         soundManager.PlayEvent1();
         StartCoroutine(PhoneActivateCoroutine());
     }
 
+    private void LightDownActivate()
+    {
+        soundManager.PlayEvent2();
+        SetLightSwitch(false);  // スイッチをOFFにする
+    }
+
+    private void CoutrellerieActivate()
+    {
+        soundManager.PlayEvent3();
+    }
+
+
+    //ーーーー各トラップのコルーチンーーー
     private IEnumerator PhoneActivateCoroutine()
     {
         // 電話のエフェクトを表示
@@ -154,12 +172,6 @@ public class TrapManager : MonoBehaviour
             effectManager.HideEffect(effect);
             effect = null;
         }
-    }
-
-    private void LightDownActivate()
-    {
-        // スイッチをOFFにする
-        SetLightSwitch(false);
     }
 
     //スイッチのON/OFF切り替え
