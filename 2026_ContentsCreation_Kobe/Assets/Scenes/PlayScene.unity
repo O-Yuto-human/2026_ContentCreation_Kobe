@@ -8130,8 +8130,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  lightdownOn: {fileID: 0}
-  lightdownOff: {fileID: 0}
+  lightdownOn: {fileID: 182403581}
+  lightdownOff: {fileID: 344376463}
   soundManager: {fileID: 1270256131}
 --- !u!1 &1863989407
 GameObject:
