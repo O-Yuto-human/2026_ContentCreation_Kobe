@@ -24,7 +24,7 @@ public class ParentOutLook : MonoBehaviour
 
     [SerializeField] private Transform player;//プレイヤーの位置情報を所得するため
 
-    
+    [SerializeField] private Transform effectPos;
     private const float SIGHT_ANGLE = 100f;//親お化けの視野角判定を所得するため
 
     
@@ -170,7 +170,7 @@ public class ParentOutLook : MonoBehaviour
 
     private IEnumerator EffectCoroutine()
     {
-        angryEffect = effectManager.ShowAngry(transform);
+        angryEffect = effectManager.ShowAngry(effectPos);
         yield return new WaitForSeconds(1.0f);
 
         effectManager.HideEffect(angryEffect);
