@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();   
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
-        scoreManager = FindAnyObjectByType<ScoreManager>();
+        scoreManager = ScoreManager.Instance;
         
         //カメラがプレイヤーに付いていないとき、ゲームを終了する
         if (cameraObject == null)
@@ -56,7 +56,9 @@ public class PlayerController : MonoBehaviour
 {
     if (interactAction.action.WasPressedThisFrame() && isFreeze == false)
     {
-        Surprised();
+            Debug.Log("Interact");
+            if(!isFreeze)
+            Surprised();    
     }
 }
     private void FixedUpdate()
@@ -204,6 +206,7 @@ public class PlayerController : MonoBehaviour
     //驚かせる処理
     public void Surprised()
     {
+        Debug.Log("Surprised");
         FindTarget();
         // ターゲットが存在しない場合は処理を中断
         if (currentTarget == null)

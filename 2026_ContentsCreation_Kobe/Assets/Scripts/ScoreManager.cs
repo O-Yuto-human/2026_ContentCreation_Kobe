@@ -8,7 +8,10 @@ public class ScoreManager : MonoBehaviour
 
     private void Awake()
     {
-        if(Instance != null)
+
+        Debug.Log($"ScoreManager Awake : {GetInstanceID()}");
+
+        if (Instance != null)
         {
             Destroy(gameObject);
             return;
@@ -27,6 +30,7 @@ public class ScoreManager : MonoBehaviour
     public void AddScore(int add_score)
     {
         score += add_score;
+        Debug.Log($"AddScore {score}");
     }
 
     public void ResetScore()

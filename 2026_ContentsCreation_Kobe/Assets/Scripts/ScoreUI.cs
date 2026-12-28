@@ -10,7 +10,8 @@ public class ScoreUI : MonoBehaviour
 
     void Start()
     {
-        scoreManager = FindAnyObjectByType<ScoreManager>();
+        scoreManager = ScoreManager.Instance;
+        Debug.Log(scoreManager);
     }
     void Update()
     {
