@@ -9,14 +9,6 @@ public class SceneController : MonoBehaviour
         switch (currentSceneName)
         {
             case "TitleScene":
-                // 新しいゲーム開始なのでスコアをリセット
-                ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
-                if (scoreManager != null)
-                {
-                    scoreManager.ResetScore();
-                }
-
-
                 SceneManager.LoadScene("PlayScene");
                 break;
 
