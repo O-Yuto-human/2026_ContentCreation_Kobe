@@ -122,15 +122,6 @@ public class TitleManager : MonoBehaviour
         {
             case ButtonType.START:
                 Debug.Log("ÉQÅ[ÉÄäJén");
-
-                ScoreManager scoreManager =
-                    FindFirstObjectByType<ScoreManager>();
-
-                if (scoreManager != null)
-                {
-                    scoreManager.ResetScore();
-                }
-
                 SceneManager.LoadScene("PlayScene");
                 break;
 
