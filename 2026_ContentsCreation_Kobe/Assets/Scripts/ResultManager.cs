@@ -49,7 +49,7 @@ public class ResultManager : MonoBehaviour
 
         
 
-        if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+        if (Gamepad.current.buttonEast.wasPressedThisFrame)
         {
             ChangeScene();
         }
