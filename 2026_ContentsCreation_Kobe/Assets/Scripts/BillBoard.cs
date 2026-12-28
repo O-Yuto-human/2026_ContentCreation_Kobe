@@ -5,7 +5,7 @@ public class Billboard : MonoBehaviour
     [SerializeField] Transform cameraTransform;
     [SerializeField] Transform target;
 
-    float height = 0.5f;
+    float height = 0.3f;
     float offsetX = 0.5f;
 
     void LateUpdate()
