@@ -1088,6 +1088,7 @@ MonoBehaviour:
   playerController: {fileID: 1985473175}
   effectManager: {fileID: 82534504}
   player: {fileID: 1985473179}
+  effectPos: {fileID: 1755804811}
 --- !u!114 &252930241
 MonoBehaviour:
   m_ObjectHideFlags: 0
