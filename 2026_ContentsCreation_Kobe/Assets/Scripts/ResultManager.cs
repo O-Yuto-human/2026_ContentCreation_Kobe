@@ -47,8 +47,7 @@ public class ResultManager : MonoBehaviour
         if (Gamepad.current == null)
             return;
 
-        if (Gamepad.current == null)
-            return;
+        
 
         if (Gamepad.current.buttonSouth.wasPressedThisFrame)
         {

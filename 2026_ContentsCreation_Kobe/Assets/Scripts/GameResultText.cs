@@ -66,12 +66,12 @@ public class GameResultText : MonoBehaviour
 
         if (timer >= 2f)
         {
-            scoreText.text = "Score\n" + score;
+            scoreText.text = score.ToString();
         }
 
         if (timer >= 4f && !IsResultFinished)
         {
-            rankText.text = "rank\n" + rankLetter;
+            rankText.text = rankLetter;
             IsResultFinished = true;
         }
     }   
