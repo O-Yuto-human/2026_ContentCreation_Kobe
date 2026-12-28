@@ -3326,8 +3326,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  lightdownOn: {fileID: 0}
-  lightdownOff: {fileID: 0}
+  lightdownOn: {fileID: 182403581}
+  lightdownOff: {fileID: 344376463}
   soundManager: {fileID: 1270256131}
 --- !u!23 &703842153
 MeshRenderer:
@@ -5652,9 +5652,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  lightdownOn: {fileID: 0}
-  lightdownOff: {fileID: 0}
-  soundManager: {fileID: 0}
+  lightdownOn: {fileID: 182403581}
+  lightdownOff: {fileID: 344376463}
+  soundManager: {fileID: 1270256131}
 --- !u!1 &1208977505 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e20ed6bca5da10846906f0deef480be4, type: 3}
