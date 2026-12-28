@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SocialPlatforms.Impl;
+using static Unity.VisualScripting.Member;
 public class PlayerController : MonoBehaviour
 {
 
@@ -40,6 +41,7 @@ public class PlayerController : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
         scoreManager = FindAnyObjectByType<ScoreManager>();
+        
         //カメラがプレイヤーに付いていないとき、ゲームを終了する
         if (cameraObject == null)
         {
@@ -218,7 +220,8 @@ public class PlayerController : MonoBehaviour
             {
                 case "Human":
                     addScore = 100;
-                    //soundManager.PlayStartle();
+                    AudioSource source = currentTarget.GetComponent<AudioSource>();
+                    soundManager.PlayStartle(source);
                     break;
 
                 case "HiddenHuman":
