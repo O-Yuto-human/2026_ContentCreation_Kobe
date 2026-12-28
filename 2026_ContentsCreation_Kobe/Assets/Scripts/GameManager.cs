@@ -22,7 +22,6 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         sceneController = GetComponent<SceneController>();
-        ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
 
        
         if (cameraObject == null)
