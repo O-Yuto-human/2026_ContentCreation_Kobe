@@ -302,6 +302,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: O_015_LinenRoom_01_02
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4753553f8b9663e4e89db5ee7168dea6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -402,6 +406,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e20ed6bca5da10846906f0deef480be4, type: 3}
       propertyPath: m_Name
       value: O_007_Bed_01_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e20ed6bca5da10846906f0deef480be4, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -802,6 +810,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLookingController
   player: {fileID: 1985473179}
+  cameraRadius: 0.2
+  collisionOffset: 0.1
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 12
   fixedPitch: 20
   SENSITIVITY: 0.5
 --- !u!114 &212974332
@@ -1213,10 +1226,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8c1f517a35c29745b1a546905083cc2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 938658239}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8c1f517a35c29745b1a546905083cc2, type: 3}
 --- !u!1 &264479441
 GameObject:
@@ -1257,6 +1267,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8700617353114198275, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.527569
@@ -1298,8 +1312,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8068073526183931155, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8068073526183931155, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7480854062587003116, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6754674874353905211, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -1807970279642858887, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -1660384031183063813, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1321,10 +1351,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: O_001_Contents_Field_01_04
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2511811754567536238, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 83019c6505506dd408b46f4cc77dfe29, type: 2}
+    - target: {fileID: 2550463727306718371, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5100068591777345685, guid: a54a7aed7869a1e4f9f2af7e793f64a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3523,11 +3561,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &723815837 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e8c1f517a35c29745b1a546905083cc2, type: 3}
-  m_PrefabInstance: {fileID: 262578199}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &725499815
 GameObject:
   m_ObjectHideFlags: 0
@@ -3844,10 +3877,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: O_013_Kitchen_01_02
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2171129302355280991, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6e832bd4997c7a948ae916069d029dc6, type: 2}
+    - target: {fileID: 2186417485223912021, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3231804662316791005, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.27
@@ -3855,6 +3896,10 @@ PrefabInstance:
     - target: {fileID: 3231804662316791005, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5815930058960889454, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8772816161781367536, guid: 26558f368b8f32c49948100fb3b4cec5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -4436,21 +4481,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8c1f517a35c29745b1a546905083cc2, type: 3}
   m_PrefabInstance: {fileID: 262578199}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &938658239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723815837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrapManager
-  lightdownOn: {fileID: 0}
-  lightdownOff: {fileID: 0}
-  soundManager: {fileID: 0}
 --- !u!1 &940204435
 GameObject:
   m_ObjectHideFlags: 0
@@ -6114,6 +6144,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: e20ed6bca5da10846906f0deef480be4, type: 3}
       propertyPath: m_Name
       value: O_007_Bed_01_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e20ed6bca5da10846906f0deef480be4, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

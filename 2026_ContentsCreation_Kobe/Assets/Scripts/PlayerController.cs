@@ -107,11 +107,12 @@ public class PlayerController : MonoBehaviour
 
 
     //最も近いターゲットを探す
+
     void FindTarget()
     {
-        List<GameObject> targets = new List<GameObject>();  //インタラクト対象のオブジェクトを保存するリスト
+        List<GameObject> targets = new List<GameObject>();
 
-        //対象タグを持つオブジェクトの検索
+        // インタラクト対象を検索
         targets.AddRange(GameObject.FindGameObjectsWithTag("Human"));
         targets.AddRange(GameObject.FindGameObjectsWithTag("HiddenHuman"));
         targets.AddRange(GameObject.FindGameObjectsWithTag("Trap"));
@@ -119,18 +120,31 @@ public class PlayerController : MonoBehaviour
         GameObject nearest = null;
         float maxDistance = INTERACT_DISTANCE;
 
-        foreach(var t in targets)
+        foreach (var t in targets)
         {
-            float distance = Vector3.Distance(transform.position, t.transform.position);
+            // HumanAIを取得
+            HumanAI human = t.GetComponent<HumanAI>();
 
-            if(distance < maxDistance) //距離が最大距離より近い場合
+            // すでに驚かせた人は候補から除外
+            if (human != null && human.ReturnInvincible())
             {
-                nearest = t; //最も近いオブジェクトを更新
-                maxDistance = distance; //最大距離を更新
+                continue;
+            }
+
+            // プレイヤーとの距離を取得
+            float distance = Vector3.Distance(transform.position,t.transform.position);
+
+            // 最も近い有効なターゲットを選択
+            if (distance < maxDistance)
+            {
+                nearest = t;
+                maxDistance = distance;
             }
         }
-        currentTarget = nearest; //最も近いオブジェクトを現在のターゲットとして設定
+
+        currentTarget = nearest;
     }
+
 
     public void WasFound(int life)
     {
