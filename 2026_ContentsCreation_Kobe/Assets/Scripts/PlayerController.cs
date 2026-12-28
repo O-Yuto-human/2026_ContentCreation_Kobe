@@ -54,7 +54,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
 {
-    if (interactAction.action.WasPressedThisFrame())
+    if (interactAction.action.WasPressedThisFrame() && isFreeze == false)
     {
         Surprised();
     }
