@@ -105,17 +105,17 @@ public class SEManager : MonoBehaviour
         audioSource.PlayOneShot(coolTime);
     }
 
-    public void PlayPhone()
+    public void PlayEvent1()
     {
         audioSource.PlayOneShot(phone);
     }
 
-    public void PlayLight()
+    public void PlayEvent2()
     {
         audioSource.PlayOneShot(lightSwitch);
     }
 
-    public void PlayCoutellerie()
+    public void PlayEvent3()
     {
         audioSource.PlayOneShot(coutellerie);
     }

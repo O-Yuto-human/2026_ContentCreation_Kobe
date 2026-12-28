@@ -13,7 +13,6 @@ public class ControllerManager : MonoBehaviour
         {
             if (previousPlayGame)
             {
-                Debug.Log("コントローラーが接続されていません");
                 errorPanel.gameObject.SetActive(true);
                 Time.timeScale = 0;
                 previousPlayGame = false;

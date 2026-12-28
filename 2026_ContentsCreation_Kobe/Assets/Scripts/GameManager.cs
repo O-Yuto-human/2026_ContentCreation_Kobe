@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     int lifeCount = 3;
+    bool isPause = false;
 
     [SerializeField] GameObject cameraObject = null;
     [SerializeField] PlayerController playerController = null;
@@ -14,6 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] SEManager seManager = null;
     [SerializeField] TimerManager timerManager = null;
     [SerializeField] ControllerManager controllerManager = null;
+    [SerializeField] GameObject pausePanel = null;
 
     SceneController sceneController;
 
@@ -27,6 +29,33 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("カメラオブジェクトが設定されていません");
             controllerManager.QuitGame();
+        }
+    }
+
+    void Update()
+    {
+        if (Gamepad.current == null)
+        {
+            return;
+        }
+
+        if (!isPause && (Gamepad.current.startButton.wasPressedThisFrame ||
+            Keyboard.current.escapeKey.wasPressedThisFrame))
+        {
+            pausePanel.gameObject.SetActive(true);
+            Time.timeScale = 0;
+            isPause = true;
+        }
+        else if (isPause)
+        {
+            if (Gamepad.current.buttonSouth.wasPressedThisFrame ||
+                Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                pausePanel.gameObject.SetActive(false);
+                Time.timeScale = 1;
+                isPause = false;
+            }
+
         }
     }
 
