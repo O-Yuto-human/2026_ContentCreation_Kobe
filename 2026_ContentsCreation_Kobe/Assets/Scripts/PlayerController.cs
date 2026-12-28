@@ -218,6 +218,7 @@ public class PlayerController : MonoBehaviour
         {
             // HumanAI‚ğæ“¾
             HumanAI human = currentTarget.GetComponent<HumanAI>();
+            AudioSource source = currentTarget.GetComponent<AudioSource>();
 
             // –³“Gó‘Ô‚È‚çˆ—‚ğ’†’f
             if (human != null && human.ReturnInvincible())
@@ -231,18 +232,18 @@ public class PlayerController : MonoBehaviour
             {
                 case "Human":
                     addScore = 100;
-                    AudioSource source = currentTarget.GetComponent<AudioSource>();
                     soundManager.PlayStartle(source);
                     break;
 
                 case "HiddenHuman":
                     addScore = 200;
                     currentTarget.GetComponent<HumanReaction>().GetTag(currentTarget.tag);
+                    soundManager.PlayStartle(source);
                     break;
 
                 case "Trap":
                     addScore = currentTarget.GetComponent<TrapManager>().TrapActivate(currentTarget.name);
-                    break;  
+                    break;
                 default:
                     Debug.Log("ŒŸõƒGƒ‰[");
                     addScore = 0;
