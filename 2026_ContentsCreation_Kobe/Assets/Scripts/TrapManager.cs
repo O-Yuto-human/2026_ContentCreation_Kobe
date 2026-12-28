@@ -16,6 +16,10 @@ public class TrapManager : MonoBehaviour
     private int addScore = 0;   //追加するスコア
     bool isCoolingDown = false; // クールタイム中かどうか
 
+    bool isLightdownOn = true;
+    [SerializeField] GameObject lightdownOn;
+    [SerializeField] GameObject lightdownOff;
+
     GameObject effect;
 
     //ーーー参照型変数宣言ーーー
@@ -25,7 +29,8 @@ public class TrapManager : MonoBehaviour
     private void Start()
     {
         effectManager = GameObject.Find("EffectManager").GetComponent<EffectManager>();
-        //seManager = GameObject.Find("EffectManager").GetComponent<SEManager>();
+
+        SetLightSwitch(isLightdownOn);
     }
 
     // トラップを発動する
@@ -47,6 +52,7 @@ public class TrapManager : MonoBehaviour
 
             case "LightDown":
                 Debug.Log("照明を消した");
+                LightDownActivate();
                 break;
 
             case "Coutellerie":
@@ -103,7 +109,7 @@ public class TrapManager : MonoBehaviour
         }
 
         // クールタイムを開始
-        StartCoroutine(CooltimeRoutine());
+        StartCoroutine(CooltimeRoutine(trap_type));
 
         // 対象人数に応じてスコアを加算
         addScore = TRAP_SCORE * affectedHumans.Count;
@@ -112,11 +118,18 @@ public class TrapManager : MonoBehaviour
     }
 
     // クールタイムを管理するコルーチン
-    private IEnumerator CooltimeRoutine()
+    // クールタイムを管理するコルーチン
+    private IEnumerator CooltimeRoutine(string trapType)
     {
         isCoolingDown = true;
-        
+
         yield return new WaitForSeconds(TRAP_COOLTIME);
+
+        // LightDownの場合、クールタイム終了時にONへ戻す
+        if (trapType == "LightDown")
+        {
+            SetLightSwitch(true);
+        }
 
         isCoolingDown = false;
     }
@@ -141,5 +154,20 @@ public class TrapManager : MonoBehaviour
             effectManager.HideEffect(effect);
             effect = null;
         }
+    }
+
+    private void LightDownActivate()
+    {
+        // スイッチをOFFにする
+        SetLightSwitch(false);
+    }
+
+    //スイッチのON/OFF切り替え
+    private void SetLightSwitch(bool isOn)
+    {
+        isLightdownOn = isOn;
+
+        lightdownOn.SetActive(isOn);
+        lightdownOff.SetActive(!isOn);
     }
 }

@@ -764,6 +764,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &182403581 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d08f4890bf203a548bb6dde7ff94cfd8, type: 3}
+  m_PrefabInstance: {fileID: 1473103502}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &212974330
 GameObject:
   m_ObjectHideFlags: 0
@@ -2148,6 +2153,11 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &344376463 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1b06b2d06e5579242a6e52b25fd435be, type: 3}
+  m_PrefabInstance: {fileID: 1550909707}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &353684094
 GameObject:
   m_ObjectHideFlags: 0
@@ -3316,6 +3326,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
+  lightdownOn: {fileID: 0}
+  lightdownOff: {fileID: 0}
   soundManager: {fileID: 1270256131}
 --- !u!23 &703842153
 MeshRenderer:
@@ -4436,6 +4448,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
+  lightdownOn: {fileID: 0}
+  lightdownOff: {fileID: 0}
   soundManager: {fileID: 0}
 --- !u!1 &940204435
 GameObject:
@@ -5638,6 +5652,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
+  lightdownOn: {fileID: 0}
+  lightdownOff: {fileID: 0}
   soundManager: {fileID: 0}
 --- !u!1 &1208977505 stripped
 GameObject:
@@ -8080,6 +8096,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
+  lightdownOn: {fileID: 0}
+  lightdownOff: {fileID: 0}
   soundManager: {fileID: 1270256131}
 --- !u!1 &1863989407
 GameObject:
@@ -8114,8 +8132,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1110888121}
   - {fileID: 2079760127}
+  - {fileID: 1110888121}
   m_Father: {fileID: 388038923}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1863989409
@@ -8130,6 +8148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45afc8daf1e3045ad178283095265c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapManager
+  lightdownOn: {fileID: 182403581}
+  lightdownOff: {fileID: 344376463}
   soundManager: {fileID: 1270256131}
 --- !u!23 &1863989411
 MeshRenderer:
