@@ -11,12 +11,14 @@ public class SEManager : MonoBehaviour
     [SerializeField] AudioClip escapeHuman;       // 人間逃走
     [SerializeField] AudioClip hiddenHuman;       // 隠れている人間の音
     [SerializeField] AudioClip freezePlayer;      // プレイヤーの硬直
-    [SerializeField] AudioClip event1;            // 電話
-    [SerializeField] AudioClip event2;            // 消灯
-    [SerializeField] AudioClip event3;            // カトラリーポルターガイスト
+    [SerializeField] AudioClip phone;            // 電話
+    [SerializeField] AudioClip lightSwitch;            // 消灯
+    [SerializeField] AudioClip coutellerie;            // カトラリーポルターガイスト
     [SerializeField] AudioClip timeElapsed;       // 一定時間経過
     [SerializeField] AudioClip timeWarning;       // 残り時間僅か
     [SerializeField] AudioClip coolTime;          // クールタイム中のアクション
+
+    int humanModel = 2;
 
     // それぞれのオブジェクトから鳴らすときのみ、それぞれのAudioSourceを引数としてもらう
     // ループさせるときのみ、loop = true,Play()　それ以外はPlayOneShot();
@@ -52,9 +54,16 @@ public class SEManager : MonoBehaviour
         _source.PlayOneShot(startle[Random.Range(0, startle.Length)]);
     }
 
-    public void PlayHumanReaction(AudioSource _source)
+    public void PlayHumanReaction(AudioSource _source, bool is_male)
     {
-        _source.PlayOneShot(humanReaction[Random.Range(0, humanReaction.Length)]);
+        if (is_male)
+        {
+            _source.PlayOneShot(humanReaction[Random.Range(0, humanModel)]);
+        }
+        else
+        {
+            _source.PlayOneShot(humanReaction[Random.Range(humanModel, humanReaction.Length)]);
+        }
     }
 
     public void PlayEscapeHuman(AudioSource _source)
@@ -96,19 +105,19 @@ public class SEManager : MonoBehaviour
         audioSource.PlayOneShot(coolTime);
     }
 
-    public void PlayEvent1()
+    public void PlayPhone()
     {
-        audioSource.PlayOneShot(event1);
+        audioSource.PlayOneShot(phone);
     }
 
-    public void PlayEvent2()
+    public void PlayLight()
     {
-        audioSource.PlayOneShot(event2);
+        audioSource.PlayOneShot(lightSwitch);
     }
 
-    public void PlayEvent3()
+    public void PlayCoutellerie()
     {
-        audioSource.PlayOneShot(event3);
+        audioSource.PlayOneShot(coutellerie);
     }
 }
 
