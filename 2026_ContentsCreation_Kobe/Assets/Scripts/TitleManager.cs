@@ -30,13 +30,18 @@ public class TitleManager : MonoBehaviour
 
     int currentVideoIndex = 0;
 
+    // ヘルプ画面を開いているか
+    bool isHelpOpen = false;
+
     // ----- 初期化 -----
     private void Start()
     {
-        DisplayUI(currentButton);
+        // タイトル画面を表示
+        helpWindow.gameObject.SetActive(false);
 
-        // ヘルプ画面は最初は非表示
-        //helpWindow.gameObject.SetActive(false);
+        isHelpOpen = false;
+
+        DisplayUI(currentButton);
     }
 
     // ----- 更新処理 -----
@@ -44,8 +49,36 @@ public class TitleManager : MonoBehaviour
     {
         if (Gamepad.current == null) return;
 
-        // 左選択
-        if (Gamepad.current.dpad.left.wasPressedThisFrame)
+        // ヘルプ画面表示中
+        if (isHelpOpen)
+        {
+            // Lトリガー：動画1
+            if (Gamepad.current.leftTrigger.wasPressedThisFrame)
+            {
+                ChangeHelpVideo(0);
+            }
+
+            // Rトリガー：動画2
+            if (Gamepad.current.rightTrigger.wasPressedThisFrame)
+            {
+                ChangeHelpVideo(1);
+            }
+
+            // ×ボタン：タイトル画面に戻る
+            if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+            {
+                CloseHelp();
+            }
+
+            return;
+        }
+
+        // ----- タイトル画面 -----
+
+        // 左スティック左右で選択
+        float stickX = Gamepad.current.leftStick.ReadValue().x;
+
+        if (Gamepad.current.leftStick.left.wasPressedThisFrame)
         {
             int index = (int)currentButton;
             index--;
@@ -56,8 +89,7 @@ public class TitleManager : MonoBehaviour
             DisplayUI(currentButton);
         }
 
-        // 右選択
-        if (Gamepad.current.dpad.right.wasPressedThisFrame)
+        if (Gamepad.current.leftStick.right.wasPressedThisFrame)
         {
             int index = (int)currentButton;
             index++;
@@ -68,24 +100,11 @@ public class TitleManager : MonoBehaviour
             DisplayUI(currentButton);
         }
 
-        // 決定
-        if (Gamepad.current.bButton.wasPressedThisFrame)
+        // Aボタン：決定
+        if (Gamepad.current.buttonEast.wasPressedThisFrame)
         {
             SelectButton();
         }
-
-        // ヘルプ画面が表示されているときだけ動画を切り替える
-        //if (helpWindow.gameObject.activeSelf)
-        //{
-        //    if (Gamepad.current.leftTrigger.wasPressedThisFrame)
-        //    {
-        //        ChangeHelpVideo(0);
-        //    }
-        //    else if (Gamepad.current.rightTrigger.wasPressedThisFrame)
-        //    {
-        //        ChangeHelpVideo(1);
-        //    }
-        //}
     }
 
     // ----- 選択中のUI表示 -----
@@ -122,6 +141,14 @@ public class TitleManager : MonoBehaviour
         {
             case ButtonType.START:
                 Debug.Log("ゲーム開始");
+
+                ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
+
+                if (scoreManager != null)
+                {
+                    scoreManager.ResetScore();
+                }
+
                 SceneManager.LoadScene("PlayScene");
                 break;
 
@@ -137,34 +164,58 @@ public class TitleManager : MonoBehaviour
 
             case ButtonType.HELP:
                 Debug.Log("遊び方");
-
-                //ShowHelp();
+                ShowHelp();
                 break;
         }
     }
 
     // ----- ヘルプ画面表示 -----
-    /*private void ShowHelp()
+    private void ShowHelp()
     {
+        isHelpOpen = true;
+
         helpWindow.gameObject.SetActive(true);
 
-        // 最初は動画1を再生
         ChangeHelpVideo(0);
+    }
+
+    // ----- ヘルプ画面を閉じる -----
+    private void CloseHelp()
+    {
+        isHelpOpen = false;
+
+        videoPlayer.Stop();
+
+        helpWindow.gameObject.SetActive(false);
+
+        DisplayUI(currentButton);
     }
 
     // ----- ヘルプ動画切り替え -----
     private void ChangeHelpVideo(int index)
     {
+        if (helpVideos == null) return;
         if (index < 0 || index >= helpVideos.Length) return;
+        if (helpVideos[index] == null) return;
 
         currentVideoIndex = index;
 
         videoPlayer.Stop();
 
-        videoPlayer.clip = helpVideos[currentVideoIndex];
+        // 再生準備完了時の処理を登録
+        videoPlayer.prepareCompleted -= OnVideoPrepared;
+        videoPlayer.prepareCompleted += OnVideoPrepared;
 
+        videoPlayer.clip = helpVideos[index];
         videoPlayer.isLooping = true;
 
-        videoPlayer.Play();
-    }*/
+        // 動画の準備を開始
+        videoPlayer.Prepare();
+    }
+
+    private void OnVideoPrepared(VideoPlayer vp)
+    {
+        vp.prepareCompleted -= OnVideoPrepared;
+        vp.Play();
+    }
 }
